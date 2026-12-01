@@ -1,0 +1,48 @@
+/* ==========================================================
+   Tipografia — regras do sistema
+   Famílias: Space Grotesk (títulos e números) · Manrope (corpo e rótulos)
+   Pesos: somente 500 e 600. Sem itálico, sem negrito sintético.
+   Fontes empacotadas localmente (woff2), sem CDN.
+   ========================================================== */
+@font-face{font-family:"Space Grotesk";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/space-grotesk-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Manrope";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/manrope-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/manrope-latin-600-normal.woff2") format("woff2")}
+
+:root{
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Manrope",system-ui,sans-serif;
+  --font:var(--font-body);
+}
+html{font-synthesis:none}
+body{font-family:var(--font-body);font-weight:500}
+b,strong,th,h1,h2,h3,h4,h5,h6{font-weight:600}
+i,em,cite,address{font-style:normal}
+button,input,select,textarea,option{font-family:var(--font-body);font-weight:500}
+.btn,.chip,.gbtn{font-weight:600}
+code,pre,kbd,samp{font-family:var(--font-body);font-weight:500;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* Títulos e números: Space Grotesk */
+.t-display,.t-h1,.t-h2,.t-h3,section>h2,h2.grp,.intro h1,.brand .name,
+.stat .val,.val,.score,.gtitle,.rew b,.kv b,.hero h1,.modal b.t-h2,.num{font-family:var(--font-display);font-weight:600}
+
+/* Rótulos pequenos: CAIXA ALTA, tracking 0,18em */
+.t-cap,.badge,.tabs a,.tbl th,.nav h6,h4.sub,.stat .lbl,.kv span,.rew span,.nav-b a,.pw,
+.segmented button,.kbd,.ver,.lbl-caps{text-transform:uppercase;letter-spacing:.18em;font-weight:600}
+.t-cap,h4.sub,.nav h6{font-size:11px}
+.badge{font-size:10px;padding:0 12px;gap:8px}
+.tabs a{font-size:12px}
+.tbl th{font-size:11px}
+.stat .lbl{font-size:11px}
+.kv span,.rew span{font-size:10px}
+.nav-b a{font-size:8.5px;letter-spacing:.18em;min-width:0}
+.pw{font-size:10px}
+.segmented button{font-size:12px;padding:0 14px}
+.kbd{font-size:10px}
+.ver{font-size:11px}
+.veh .badge{font-size:9px;padding:0 8px;letter-spacing:.18em}
+.chips .chip{letter-spacing:0}
+
+/* Algarismos tabulares: placar, contadores, tabelas */
+.val,.score,.rew b,.kv b,.tbl td,.pager a,.delta,.gpill,.avatar,.stat,.toast,.num,.crumbs,.progress,.t-small b{
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
