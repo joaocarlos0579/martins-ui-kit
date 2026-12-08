@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 100 608 680" width="160" height="179" role="img" aria-label="Carregando">
+  <title>Carregando</title>
+  <style>
+    .bird { animation: bob 3.2s ease-in-out infinite; transform-origin: 440px 420px; }
+    .bird polygon {
+      stroke: #111; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0;
+      animation: draw 3.2s cubic-bezier(.65,0,.35,1) infinite both;
+    }
+    .bird .eye { fill: #111; stroke: none; fill-opacity: 0; animation: eye 3.2s ease infinite both; }
+    .ripple { fill: none; stroke: #2478B5; stroke-width: 4; opacity: 0; transform-origin: 365px 735px; animation: ripple 3.2s ease-out infinite; }
+    .r2 { animation-delay: .25s; }
+    .r3 { animation-delay: .5s; }
+
+    .d1 { animation-delay: 0s !important; }  .d2 { animation-delay: .06s !important; }
+    .d3 { animation-delay: .12s !important; } .d4 { animation-delay: .18s !important; }
+    .d5 { animation-delay: .24s !important; } .d6 { animation-delay: .30s !important; }
+    .d7 { animation-delay: .36s !important; } .d8 { animation-delay: .42s !important; }
+    .d9 { animation-delay: .48s !important; } .d10 { animation-delay: .54s !important; }
+    .d11 { animation-delay: .60s !important; } .d12 { animation-delay: .66s !important; }
+
+    @keyframes draw {
+      0%        { stroke-dashoffset: 1; fill-opacity: 0; opacity: 1; }
+      30%       { stroke-dashoffset: 0; fill-opacity: 0; }
+      45%       { stroke-dashoffset: 0; fill-opacity: 1; }
+      78%       { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; }
+      92%, 100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 0; }
+    }
+    @keyframes eye {
+      0%, 40%   { fill-opacity: 0; transform: scaleY(1); }
+      46%       { fill-opacity: 1; }
+      60%       { transform: scaleY(1); }
+      63%       { transform: scaleY(.1); }
+      66%       { transform: scaleY(1); }
+      78%       { fill-opacity: 1; }
+      92%, 100% { fill-opacity: 0; }
+    }
+    @keyframes bob {
+      0%, 45%   { transform: translateY(0) rotate(0deg); }
+      60%       { transform: translateY(-10px) rotate(-2deg); }
+      75%       { transform: translateY(0) rotate(0deg); }
+      88%       { transform: translateY(40px) rotate(6deg); }
+      100%      { transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes ripple {
+      0%, 84%   { opacity: 0; transform: scale(.2); }
+      88%       { opacity: .9; }
+      100%      { opacity: 0; transform: scale(1.4); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bird, .ripple, .bird polygon, .bird .eye { animation: none; }
+      .bird polygon { stroke-dashoffset: 0; fill-opacity: 1; }
+      .bird .eye { fill-opacity: 1; }
+    }
+  </style>
+
+  <ellipse class="ripple"    cx="365" cy="735" rx="90" ry="14"/>
+  <ellipse class="ripple r2" cx="365" cy="735" rx="90" ry="14"/>
+  <ellipse class="ripple r3" cx="365" cy="735" rx="90" ry="14"/>
+
+  <g class="bird">
+    <polygon class="d1"  pathLength="1" fill="#E1F0FB" points="335,545 410,555 365,712"/>
+    <polygon class="d2"  pathLength="1" fill="#2478B5" points="440,330 335,545 340,470"/>
+    <polygon class="d3"  pathLength="1" fill="#4BA3E3" points="440,330 410,555 335,545"/>
+    <polygon class="d4"  pathLength="1" fill="#00C8E6" points="440,330 340,470 385,395"/>
+    <polygon class="d5"  pathLength="1" fill="#F26B1D" points="440,330 508,450 410,555"/>
+    <polygon class="d6"  pathLength="1" fill="#FF8A3D" points="440,330 505,378 508,450"/>
+    <polygon class="d7"  pathLength="1" fill="#4BA3E3" points="372,235 185,112 240,255"/>
+    <polygon class="d8"  pathLength="1" fill="#2478B5" points="372,235 240,255 292,342"/>
+    <polygon class="d9"  pathLength="1" fill="#E1F0FB" points="372,235 292,342 385,395"/>
+    <polygon class="d10" pathLength="1" fill="#00C8E6" points="372,235 385,395 432,345"/>
+    <polygon class="d11" pathLength="1" fill="#2478B5" points="440,330 498,268 560,314 562,354 505,378"/>
+    <polygon class="d12" pathLength="1" fill="#F5B400" points="560,314 704,334 562,354"/>
+    <polygon class="eye" points="530,325 543,331 530,338" style="transform-origin:535px 331px"/>
+  </g>
+</svg>
