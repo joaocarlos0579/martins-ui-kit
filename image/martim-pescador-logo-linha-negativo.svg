@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 108 608 608">
+  <title>Martins</title>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" shape-rendering="geometricPrecision">
+    <polygon points="335,545 410,555 365,712"/>
+    <polygon points="440,330 505,378 508,450"/>
+    <polygon points="440,330 508,450 410,555"/>
+    <polygon points="440,330 410,555 335,545"/>
+    <polygon points="440,330 335,545 340,470"/>
+    <polygon points="440,330 340,470 385,395"/>
+    <polygon points="440,330 498,268 560,314 562,354 505,378"/>
+    <polygon points="560,314 704,334 562,354"/>
+    <polygon points="372,235 185,112 240,255"/>
+    <polygon points="372,235 240,255 292,342"/>
+    <polygon points="372,235 292,342 385,395"/>
+    <polygon points="372,235 385,395 432,345"/>
+    <polygon points="530,325 543,331 530,338" fill="#FFFFFF"/>
+  </g>
+</svg>
