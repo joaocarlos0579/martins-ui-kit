@@ -40,7 +40,7 @@ code,pre,kbd,samp{font-family:var(--font-body);font-weight:500;font-variant-nume
 .segmented button{font-size:12px;padding:0 14px}
 .kbd{font-size:10px}
 .ver{font-size:11px}
-.veh .badge{font-size:9px;padding:0 8px;letter-spacing:.18em}
+.lrow .badge{font-size:9px;padding:0 8px;letter-spacing:.18em}
 .chips .chip{letter-spacing:0}
 
 /* Algarismos tabulares: placar, contadores, tabelas */

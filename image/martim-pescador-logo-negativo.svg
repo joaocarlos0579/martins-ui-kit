@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 108 608 608">
+  <title>Martins</title>
+  <g stroke-width="1.2" stroke-linejoin="round" shape-rendering="geometricPrecision">
+    <polygon points="335,545 410,555 365,712" fill="#FFFFFF" stroke="#FFFFFF"/>
+    <polygon points="440,330 505,378 508,450" fill="#FF8A3D" stroke="#FF8A3D"/>
+    <polygon points="440,330 508,450 410,555" fill="#F26B1D" stroke="#F26B1D"/>
+    <polygon points="440,330 410,555 335,545" fill="#4BA3E3" stroke="#4BA3E3"/>
+    <polygon points="440,330 335,545 340,470" fill="#2478B5" stroke="#2478B5"/>
+    <polygon points="440,330 340,470 385,395" fill="#00C8E6" stroke="#00C8E6"/>
+    <polygon points="440,330 505,378 515,345" fill="#F5B400" stroke="#F5B400"/>
+    <polygon points="498,268 560,314 440,330" fill="#00C8E6" stroke="#00C8E6"/>
+    <polygon points="440,330 560,314 515,345" fill="#2478B5" stroke="#2478B5"/>
+    <polygon points="560,314 562,354 515,345" fill="#F26B1D" stroke="#F26B1D"/>
+    <polygon points="515,345 562,354 505,378" fill="#E1F0FB" stroke="#E1F0FB"/>
+    <polygon points="530,325 543,331 530,338" fill="#FFFFFF" stroke="#FFFFFF"/>
+    <polygon points="560,314 704,334 562,354" fill="#FFFFFF" stroke="#FFFFFF"/>
+    <polygon points="372,235 185,112 240,255" fill="#4BA3E3" stroke="#4BA3E3"/>
+    <polygon points="372,235 240,255 292,342" fill="#2478B5" stroke="#2478B5"/>
+    <polygon points="372,235 292,342 385,395" fill="#FFFFFF" stroke="#FFFFFF"/>
+    <polygon points="372,235 385,395 432,345" fill="#00C8E6" stroke="#00C8E6"/>
+  </g>
+</svg>

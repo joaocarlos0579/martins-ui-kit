@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UI Kit Flat 2.0 · Design System</title>
+<link rel="icon" type="image/svg+xml" href="image/martim-pescador-logo.svg">
 <link rel="stylesheet" href="kit.css">
 <link rel="stylesheet" href="phone.css">
 <link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="campos/campos.css">
 <style>
 .app{display:grid;grid-template-columns:288px 1fr;min-height:100vh}
 .side{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:2px solid var(--blue-100);padding:24px 18px;display:flex;flex-direction:column;gap:18px}
@@ -22,6 +24,7 @@
 .nav a{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;border-radius:var(--r-sm);color:var(--text);text-decoration:none;font-weight:600;font-size:14px}
 .nav a:hover{background:var(--blue-50)}
 .nav a.on{background:var(--blue-100);color:var(--blue-700)}
+.nav a.nav-ext .i{margin-left:auto;font-size:15px;color:var(--text-2)}
 .nav a.on::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--accent);margin-left:-8px;margin-right:4px}
 .main{min-width:0}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 40px;background:rgba(242,248,253,.9);backdrop-filter:blur(8px);border-bottom:2px solid var(--blue-100)}
@@ -135,13 +138,16 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
   .g3,.g4{grid-template-columns:repeat(2,1fr)}.soc,.dash{grid-template-columns:1fr}.dash .sb{display:none}
 }
 @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.hero{padding:28px}}
+.snip{margin:18px 0 0;padding:14px 16px;background:var(--blue-900);color:#E1F0FB;border-radius:var(--r-md);font:12px/1.65 ui-monospace,Consolas,monospace;overflow:auto;white-space:pre}
+.cal-box{display:inline-block;max-width:100%;overflow:auto;border:2px solid var(--card-bd);border-radius:var(--r-md);background:#fff;box-shadow:var(--sh2)}
+.campo-out{display:block;margin-top:14px;font-size:13px;color:var(--text-2)}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side" id="side">
     <div class="brand">
-      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3l16 9v20L22 41 6 32V12z" fill="#2478B5"/><path d="M22 13l8 4.5v9L22 31l-8-4.5v-9z" fill="#8EC9F2"/><circle cx="31" cy="12" r="5" fill="#FF8A3D"/></svg>
+      <img src="image/martim-pescador-logo.svg" width="44" height="44" alt="">
       <div><span class="name">Martins</span><small>Design System</small></div>
     </div>
     <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" placeholder="Buscar..." autocomplete="off"><span class="kbd">Ctrl + K</span></label>
@@ -189,10 +195,10 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
   <div class="grid g2">
     <div class="demo"><div class="t-cap" style="margin-bottom:12px">Pastel · categorias, fundos e ilustrações</div>
       <div class="grid g2" style="gap:10px">
-        <div class="ptile" style="background:var(--pastel-sky)"><svg class="i"><use href="#i-truck"/></svg>Veículos</div>
-        <div class="ptile" style="background:var(--pastel-mint)"><svg class="i"><use href="#i-checkc"/></svg>Entregas</div>
-        <div class="ptile" style="background:var(--pastel-lavender)"><svg class="i"><use href="#i-user"/></svg>Motoristas</div>
-        <div class="ptile" style="background:var(--pastel-peach)"><svg class="i"><use href="#i-fuel"/></svg>Combustível</div>
+        <div class="ptile" style="background:var(--pastel-sky)"><svg class="i"><use href="#i-bag"/></svg>Despensa</div>
+        <div class="ptile" style="background:var(--pastel-mint)"><svg class="i"><use href="#i-checkc"/></svg>Compras</div>
+        <div class="ptile" style="background:var(--pastel-lavender)"><svg class="i"><use href="#i-user"/></svg>Família</div>
+        <div class="ptile" style="background:var(--pastel-peach)"><svg class="i"><use href="#i-cart"/></svg>Mercado</div>
         <div class="ptile" style="background:var(--pastel-rose)"><svg class="i"><use href="#i-heart"/></svg>Favoritos</div>
         <div class="ptile" style="background:var(--pastel-cream)"><svg class="i"><use href="#i-star"/></svg>Avaliações</div>
       </div>
@@ -232,7 +238,7 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
     <div class="tok"><span class="t-h1" style="flex:1">Título 1 — 32</span><code>Space Grotesk · 600 · -1,5%</code></div>
     <div class="tok"><span class="t-h2" style="flex:1">Título 2 — 24</span><code>Space Grotesk · 600</code></div>
     <div class="tok"><span class="t-h3" style="flex:1">Título 3 — 18</span><code>Space Grotesk · 600</code></div>
-    <div class="tok"><span class="t-body" style="flex:1">Corpo — 16. Gestão de frota simples, rápida e confiável.</span><code>Manrope · 500</code></div>
+    <div class="tok"><span class="t-body" style="flex:1">Corpo — 16. Compras da casa simples, rápidas e organizadas.</span><code>Manrope · 500</code></div>
     <div class="tok"><span class="t-small" style="flex:1">Texto de apoio — 14</span><code>Manrope · 500 · #5C7285</code></div>
     <div class="tok"><span class="t-cap" style="flex:1">Legenda — 11</span><code>Manrope · 600 · caixa alta · 0,18em</code></div>
   </div>
@@ -241,7 +247,7 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
     <div class="grid" style="gap:16px">
       <div class="t-cap">Legenda · Nome do time</div>
       <div class="tabs"><a class="on">Fichas</a><a>Ranking</a><a>Histórico</a></div>
-      <div class="row"><span class="badge b-success">Em rota</span><span class="badge b-yellow">Novo</span><span class="badge b-accent">Fichas</span></div>
+      <div class="row"><span class="badge b-success">Em estoque</span><span class="badge b-yellow">Novo</span><span class="badge b-accent">Fichas</span></div>
     </div>
     <div class="t-small">Legendas, nomes de time, "FICHAS", abas e selos usam <b>CAIXA ALTA</b> com espaçamento entre letras de <code>0,18em</code>, peso 600 e tamanho de 10 a 12px.</div>
   </div>
@@ -330,7 +336,7 @@ TextStyle(fontFamily = Manrope,
       <button class="btn btn-primary">Primário</button><button class="btn btn-accent">Ação principal</button><button class="btn btn-yellow">Destaque</button><button class="btn btn-secondary">Secundário</button><button class="btn btn-outline">Contorno</button><button class="btn btn-ghost">Fantasma</button><button class="btn btn-danger">Excluir</button><button class="btn btn-success">Confirmar</button></div>
     <h4 class="t-cap">Tamanhos e ícones</h4><div class="row" style="margin:10px 0 22px">
       <button class="btn btn-accent btn-sm">Pequeno</button><button class="btn btn-accent">Médio</button><button class="btn btn-accent btn-lg">Grande</button>
-      <button class="btn btn-primary"><svg class="i"><use href="#i-plus"/></svg>Novo veículo</button>
+      <button class="btn btn-primary"><svg class="i"><use href="#i-plus"/></svg>Novo produto</button>
       <button class="btn btn-secondary btn-icon" aria-label="Notificações"><svg class="i"><use href="#i-bell"/></svg></button>
       <button class="btn btn-accent btn-icon" aria-label="Adicionar"><svg class="i"><use href="#i-plus"/></svg></button></div>
     <h4 class="t-cap">Estados</h4><div class="row" style="margin-top:10px">
@@ -371,13 +377,13 @@ TextStyle(fontFamily = Manrope,
 <section id="formularios" data-t="Formulários" data-g="Componentes">
   <h2>Formulários</h2><p class="lead">Campos de 44px de altura, contorno de 2px, foco com anel azul claro.</p>
   <div class="demo"><div class="grid g3">
-    <div class="field"><label>Placa</label><input class="input" placeholder="ABC-1D23"></div>
-    <div class="field"><label>Buscar motorista</label><div class="input-wrap"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Nome ou CPF"></div></div>
-    <div class="field"><label>Tipo de veículo</label><select class="select"><option>Caminhão toco</option><option>Carreta</option><option>Utilitário</option></select></div>
+    <div class="field"><label>CEP</label><input class="input" placeholder="00000-000"></div>
+    <div class="field"><label>Buscar contato</label><div class="input-wrap"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Nome ou telefone"></div></div>
+    <div class="field"><label>Categoria</label><select class="select"><option>Mercearia</option><option>Hortifruti</option><option>Limpeza</option></select></div>
     <div class="field"><label>Com erro</label><input class="input is-error" value="12.345"><span class="hint err">Valor fora do intervalo permitido.</span></div>
-    <div class="field"><label>Válido</label><input class="input is-ok" value="ABC-1D23"><span class="hint ok">Placa válida.</span></div>
+    <div class="field"><label>Válido</label><input class="input is-ok" value="80010-010"><span class="hint ok">CEP válido.</span></div>
     <div class="field"><label>Desabilitado</label><input class="input" value="Somente leitura" disabled style="background:var(--blue-50)"></div>
-    <div class="field" style="grid-column:span 3"><label>Observações</label><textarea class="textarea" placeholder="Descreva a ocorrência"></textarea></div>
+    <div class="field" style="grid-column:span 3"><label>Observações</label><textarea class="textarea" placeholder="Algum recado para quem vai às compras?"></textarea></div>
   </div>
   <div class="row" style="margin-top:22px;gap:28px">
     <label class="check"><input type="checkbox" checked>Aceitar termos</label>
@@ -387,43 +393,124 @@ TextStyle(fontFamily = Manrope,
     <label class="row" style="gap:10px"><span class="switch"><input type="checkbox" checked></span>Notificações</label>
     <div class="segmented" id="seg"><button class="on">Dia</button><button>Semana</button><button>Mês</button></div>
   </div>
-  <div style="margin-top:22px;max-width:360px"><label class="t-small" style="font-weight:600;color:var(--text)">Limite de velocidade: <span id="sv">80</span> km/h</label>
+  <div style="margin-top:22px;max-width:360px"><label class="t-small" style="font-weight:600;color:var(--text)">Tempo de preparo: <span id="sv">80</span> min</label>
     <input type="range" class="slider" id="sl" min="40" max="120" value="80" style="margin-top:10px;--v:50%"></div></div>
+</section>
+
+<!-- CAMPOS: montados por campos/campos.js (gerado dos componentes React com npm run build:campos) -->
+<section id="data-hora" data-t="Data e hora" data-g="Componentes">
+  <h2>Data e hora</h2><p class="lead">Campos com máscara para data, hora, data e hora, competência e período. O texto é sempre editável e o calendário abre pelo ícone. H preenche hoje (ou agora); com o campo completo, digitar troca só o dígito sob o cursor.</p>
+  <div class="demo"><div class="grid g3">
+    <div data-campo="data" data-label="Data da compra" data-value="2026-12-08" data-name="data_compra"></div>
+    <div data-campo="hora" data-label="Hora do lembrete"></div>
+    <div data-campo="data-hora" data-label="Entrega" data-clearable></div>
+    <div data-campo="competencia" data-label="Mês da conta"></div>
+    <div data-campo="periodo" data-label="Período das férias" data-max-range="30" data-hint="Até 30 dias."></div>
+    <div data-campo="hora" data-seconds data-label="Hora exata"></div>
+    <div data-campo="data" data-label="Data do gasto" data-max="hoje" data-hint="Não aceita data futura."></div>
+    <div data-campo="data-hora" data-ampm data-label="Data e hora (12h)"></div>
+    <div data-campo="data-hora" data-seconds data-context="cadastro" data-label="Registrado em"></div>
+  </div>
+<pre class="snip">&lt;link rel="stylesheet" href="campos/campos.css"&gt;
+&lt;script src="campos/campos.js" defer&gt;&lt;/script&gt;
+
+&lt;div data-campo="data" data-label="Data da compra" data-name="data_compra"&gt;&lt;/div&gt;
+&lt;div data-campo="periodo" data-label="Férias" data-max-range="30"&gt;&lt;/div&gt;
+&lt;div data-campo="data" data-label="Data do gasto" data-max="hoje"&gt;&lt;/div&gt;
+&lt;div data-campo="data-hora" data-seconds data-context="cadastro" data-label="Registrado em"&gt;&lt;/div&gt;
+
+&lt;!-- tipos: data · hora · data-hora · competencia · periodo
+     data-name cria um input escondido com o valor (aaaa-mm-dd, HH:MM, aaaa-mm-ddTHH:MM...)
+     cada mudança dispara o evento "campo-change" no elemento --&gt;</pre></div>
+</section>
+
+<section id="calendario" data-t="Calendário" data-g="Componentes">
+  <h2>Calendário</h2><p class="lead">O painel que os campos de data abrem pelo ícone, também usável sozinho. Cinco modos, atalhos, navegação mês → ano e hora com segundos e AM/PM.</p>
+  <div class="demo">
+    <div class="row" style="gap:20px;flex-wrap:wrap;margin-bottom:18px">
+      <div class="segmented" id="cal-modo"><button class="on" data-v="date">Data</button><button data-v="month">Competência</button><button data-v="range">Período</button><button data-v="time">Hora</button><button data-v="datetime">Data e hora</button></div>
+      <label class="check"><input type="checkbox" id="cal-seg">Segundos</label>
+      <label class="check"><input type="checkbox" id="cal-ampm">12h (AM/PM)</label>
+    </div>
+    <div class="cal-box"><div id="cal" data-campo="calendario" data-mode="date"></div></div>
+    <span class="campo-out">Aplicado: <code id="cal-out">(nada)</code></span>
+<pre class="snip">&lt;div data-campo="calendario" data-mode="range" data-max="hoje"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  el.addEventListener('campo-change', (e) =&gt; console.log(e.detail.value));  // 2026-12-01/2026-12-15
+  MartinsCampos.mount(el, 'calendario', { mode: 'datetime', seconds: true });   // troca o modo
+&lt;/script&gt;</pre>
+  </div>
+</section>
+
+<section id="moeda" data-t="Moeda e cotação" data-g="Componentes">
+  <h2>Moeda e cotação</h2><p class="lead">Valor em dinheiro digitado como em caixa registradora. Em outra moeda, o campo pede a cotação e mostra quanto dá em real.</p>
+  <div class="demo"><div class="grid g3">
+    <div data-campo="moeda" data-label="Valor da compra" data-currencies="todas" data-currency="USD" data-value="1200" data-rate-group="viagem" id="moeda-1"></div>
+    <div data-campo="moeda" data-label="Preço" data-name="preco"></div>
+    <div data-campo="moeda" data-label="Com cotação própria" data-currencies="todas" data-currency="EUR" data-value="100" data-rate="5,6" data-rate-at="2026-12-08T09:30:00" data-rate-group="estados"></div>
+    <div data-campo="moeda" data-label="Valor da compra (grupo)" data-currencies="todas" data-rate-group="viagem-2" data-hint="Guarde a cotação do euro aqui..."></div>
+    <div data-campo="moeda" data-label="Taxa de entrega (grupo)" data-currencies="todas" data-rate-group="viagem-2" data-hint="...e este já nasce convertido."></div>
+    <div data-campo="moeda" data-label="Somente leitura" data-currencies="todas" data-currency="USD" data-value="1200" data-rate="5,45" data-readonly data-rate-group="leitura"></div>
+  </div>
+  <span class="campo-out">Evento do primeiro campo: <code id="moeda-out">digite um valor ou troque a moeda</code></span>
+<pre class="snip">&lt;div data-campo="moeda" data-label="Preço" data-name="preco"&gt;&lt;/div&gt;   &lt;!-- só real: R$ fixo --&gt;
+
+&lt;div data-campo="moeda" data-label="Valor da compra"
+     data-currencies="todas" data-currency="USD" data-value="1200" data-rate-group="viagem"&gt;&lt;/div&gt;
+
+&lt;!-- data-currencies também aceita a lista em JSON:
+     '[{"value":"BRL","label":"Real","symbol":"R$","default":true,"plural":"reais"},{"value":"USD","label":"Dólar americano","symbol":"US$"}]'
+     outros: data-rate, data-rate-at, data-rate-max, data-rate-date="false", data-rate-readonly, data-allow-negative --&gt;</pre></div>
+</section>
+
+<section id="numero" data-t="Número com setas" data-g="Componentes">
+  <h2>Número com setas</h2><p class="lead">Quantidades com setas para cima e para baixo. Segure a seta para repetir; no teclado, setas, PageUp/PageDown, Home e End.</p>
+  <div class="demo"><div class="grid g3">
+    <div data-campo="numero" data-label="Quantidade" data-min="0" data-max="99" data-suffix="un" data-value="2" data-name="quantidade"></div>
+    <div data-campo="numero" data-label="Peso" data-min="0" data-step="0.5" data-suffix="kg" data-value="1.5"></div>
+    <div data-campo="numero" data-label="Porções" data-min="1" data-max="12" data-value="4" data-hint="De 1 a 12."></div>
+    <div data-campo="numero" data-label="Desconto" data-min="0" data-max="100" data-step="5" data-suffix="%" data-value="10"></div>
+    <div data-campo="numero" data-label="Sem limites"></div>
+    <div data-campo="numero" data-label="Desabilitado" data-value="3" data-disabled></div>
+  </div>
+<pre class="snip">&lt;div data-campo="numero" data-label="Quantidade" data-min="0" data-max="99" data-suffix="un" data-name="quantidade"&gt;&lt;/div&gt;
+&lt;div data-campo="numero" data-label="Peso" data-min="0" data-step="0.5" data-suffix="kg"&gt;&lt;/div&gt;</pre></div>
 </section>
 
 <!-- FEEDBACK -->
 <section id="alertas" data-t="Alertas e feedback" data-g="Componentes">
   <h2>Alertas e feedback</h2><p class="lead">Cores padrão de sucesso, aviso, erro e informação, calibradas para a paleta. O texto usa o tom escuro da própria família, com contraste mínimo de 4,5:1 sobre o fundo suave.</p>
   <div class="grid g2">
-    <div class="alert a-success"><svg class="i"><use href="#i-checkc"/></svg><div><b>Sucesso</b>Manifesto emitido e enviado ao motorista.</div><button class="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="alert a-success"><svg class="i"><use href="#i-checkc"/></svg><div><b>Sucesso</b>Lista de compras enviada para a família.</div><button class="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="alert a-info"><svg class="i"><use href="#i-info"/></svg><div><b>Informação</b>Nova versão do aplicativo disponível.</div><button class="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <div class="alert a-warning"><svg class="i"><use href="#i-alert"/></svg><div><b>Atenção</b>Revisão do veículo ABC-1D23 vence em 5 dias.</div><button class="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <div class="alert a-danger"><svg class="i"><use href="#i-xc"/></svg><div><b>Erro</b>Não foi possível sincronizar com a seguradora.</div><button class="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="alert a-warning"><svg class="i"><use href="#i-alert"/></svg><div><b>Atenção</b>O leite integral vence em 5 dias.</div><button class="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="alert a-danger"><svg class="i"><use href="#i-xc"/></svg><div><b>Erro</b>Não foi possível sincronizar com o mercado.</div><button class="x" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
   </div>
   <h4 class="sub">Toast</h4>
-  <div class="row"><div class="toast"><span class="dot" style="background:var(--success-500)"><svg class="i"><use href="#i-check"/></svg></span>Rota salva com sucesso<button class="btn btn-ghost btn-sm">Desfazer</button></div>
+  <div class="row"><div class="toast"><span class="dot" style="background:var(--success-500)"><svg class="i"><use href="#i-check"/></svg></span>Lista salva com sucesso<button class="btn btn-ghost btn-sm">Desfazer</button></div>
   <div class="toast"><span class="dot" style="background:var(--danger-500)"><svg class="i"><use href="#i-x"/></svg></span>Falha ao enviar</div></div>
   <h4 class="sub">Badges e chips</h4>
-  <div class="demo"><div class="row"><span class="badge b-success">Em rota</span><span class="badge b-info">Agendado</span><span class="badge b-warning">Manutenção</span><span class="badge b-danger">Parado</span><span class="badge b-accent">Novo</span><span class="badge b-yellow">Destaque</span><span class="badge b-neutral">Inativo</span>
-  <span class="chip on">Todos</span><span class="chip">Em rota</span><span class="chip">Parados</span></div></div>
+  <div class="demo"><div class="row"><span class="badge b-success">Em estoque</span><span class="badge b-info">Na lista</span><span class="badge b-warning">Acabando</span><span class="badge b-danger">Em falta</span><span class="badge b-accent">Novo</span><span class="badge b-yellow">Destaque</span><span class="badge b-neutral">Inativo</span>
+  <span class="chip on">Todos</span><span class="chip">Na lista</span><span class="chip">Em falta</span></div></div>
   <h4 class="sub">Progresso</h4>
-  <div class="demo grid g3"><div><div class="t-small" style="margin-bottom:6px">Entrega · 62%</div><div class="progress" style="--w:62%"><i></i></div></div><div><div class="t-small" style="margin-bottom:6px">Meta mensal · 85%</div><div class="progress acc" style="--w:85%"><i></i></div></div><div><div class="t-small" style="margin-bottom:6px">Checklist · 100%</div><div class="progress ok" style="--w:100%"><i></i></div></div></div>
+  <div class="demo grid g3"><div><div class="t-small" style="margin-bottom:6px">Compra do mês · 62%</div><div class="progress" style="--w:62%"><i></i></div></div><div><div class="t-small" style="margin-bottom:6px">Meta mensal · 85%</div><div class="progress acc" style="--w:85%"><i></i></div></div><div><div class="t-small" style="margin-bottom:6px">Checklist · 100%</div><div class="progress ok" style="--w:100%"><i></i></div></div></div>
 </section>
 
 <!-- CARDS -->
 <section id="cards" data-t="Cards" data-g="Componentes">
   <h2>Cards</h2><p class="lead">Superfície branca, raio de 16px. Elevados na versão com sombra, contornados na versão sem sombra.</p>
   <div class="grid g4">
-    <div class="card"><div class="stat"><div class="ico ico-blue"><svg class="i"><use href="#i-truck"/></svg></div><span class="val">128</span><span class="lbl">Veículos ativos</span><span><span class="delta up">+6,2%</span></span></div></div>
-    <div class="card"><div class="stat"><div class="ico ico-acc"><svg class="i"><use href="#i-fuel"/></svg></div><span class="val">3,4k</span><span class="lbl">Litros no mês</span><span><span class="delta dn">-2,1%</span></span></div></div>
-    <div class="card"><div class="stat"><div class="ico ico-yellow"><svg class="i"><use href="#i-star"/></svg></div><span class="val">4,8</span><span class="lbl">Avaliação dos motoristas</span><span><span class="delta up">+0,2</span></span></div></div>
-    <div class="card"><div class="stat"><div class="ico ico-ok"><svg class="i"><use href="#i-checkc"/></svg></div><span class="val">97%</span><span class="lbl">Entregas no prazo</span><span><span class="delta up">+1,4%</span></span></div></div>
+    <div class="card"><div class="stat"><div class="ico ico-blue"><svg class="i"><use href="#i-bag"/></svg></div><span class="val">128</span><span class="lbl">Itens na despensa</span><span><span class="delta up">+6,2%</span></span></div></div>
+    <div class="card"><div class="stat"><div class="ico ico-acc"><svg class="i"><use href="#i-cart"/></svg></div><span class="val">R$ 3,4k</span><span class="lbl">Gasto no mês</span><span><span class="delta dn">-2,1%</span></span></div></div>
+    <div class="card"><div class="stat"><div class="ico ico-yellow"><svg class="i"><use href="#i-star"/></svg></div><span class="val">4,8</span><span class="lbl">Avaliação das receitas</span><span><span class="delta up">+0,2</span></span></div></div>
+    <div class="card"><div class="stat"><div class="ico ico-ok"><svg class="i"><use href="#i-checkc"/></svg></div><span class="val">97%</span><span class="lbl">Compras no orçamento</span><span><span class="delta up">+1,4%</span></span></div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><div class="card-hd"><b class="t-h3">Equipe de rota</b><span class="badge b-success">3 online</span></div>
-      <div class="row" style="gap:12px;margin-bottom:14px"><div class="avatar-grp"><div class="avatar">JM</div><div class="avatar acc">AL</div><div class="avatar" style="background:var(--blue-500);color:#fff">RS</div><div class="avatar" style="background:var(--blue-100)">+4</div></div><span class="t-small">7 motoristas hoje</span></div>
-      <div class="progress" style="--w:70%"><i></i></div><div class="t-small" style="margin-top:8px">70% das rotas concluídas</div></div>
-    <div class="card"><div class="card-hd"><b class="t-h3">Consumo semanal</b><span class="t-small">litros</span></div><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i class="hi" style="height:92%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:50%"></i></div></div>
+    <div class="card"><div class="card-hd"><b class="t-h3">Lista compartilhada</b><span class="badge b-success">3 online</span></div>
+      <div class="row" style="gap:12px;margin-bottom:14px"><div class="avatar-grp"><div class="avatar">JM</div><div class="avatar acc">AL</div><div class="avatar" style="background:var(--blue-500);color:#fff">RS</div><div class="avatar" style="background:var(--blue-100)">+4</div></div><span class="t-small">7 pessoas na lista</span></div>
+      <div class="progress" style="--w:70%"><i></i></div><div class="t-small" style="margin-top:8px">70% da lista já comprada</div></div>
+    <div class="card"><div class="card-hd"><b class="t-h3">Gastos da semana</b><span class="t-small">reais</span></div><div class="bars"><i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i class="hi" style="height:92%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:50%"></i></div></div>
   </div>
 </section>
 
@@ -431,8 +518,8 @@ TextStyle(fontFamily = Manrope,
 <section id="navegacao" data-t="Navegação" data-g="Componentes">
   <h2>Navegação</h2><p class="lead">Abas com marcador laranja, trilha de navegação e paginação.</p>
   <div class="demo grid" style="gap:24px">
-    <div class="tabs" id="tabs"><a class="on">Visão geral</a><a>Veículos</a><a>Motoristas</a><a>Relatórios</a></div>
-    <div class="crumbs"><span>Frota</span><svg class="i"><use href="#i-chevr"/></svg><span>Veículos</span><svg class="i"><use href="#i-chevr"/></svg><b>ABC-1D23</b></div>
+    <div class="tabs" id="tabs"><a class="on">Visão geral</a><a>Despensa</a><a>Listas de compras</a><a>Relatórios</a></div>
+    <div class="crumbs"><span>Casa</span><svg class="i"><use href="#i-chevr"/></svg><span>Despensa</span><svg class="i"><use href="#i-chevr"/></svg><b>Leite integral</b></div>
     <div class="pager"><a><svg class="i"><use href="#i-chevl"/></svg></a><a class="on">1</a><a>2</a><a>3</a><a>…</a><a>12</a><a><svg class="i"><use href="#i-chevr"/></svg></a></div>
   </div>
 </section>
@@ -440,11 +527,11 @@ TextStyle(fontFamily = Manrope,
 <!-- TABELA -->
 <section id="tabela" data-t="Tabela" data-g="Componentes">
   <h2>Tabela</h2><p class="lead">Cabeçalho em azul gelo, linhas separadas por filetes finos e estado de hover.</p>
-  <div class="table-wrap"><table class="tbl"><thead><tr><th>Placa</th><th>Motorista</th><th>Destino</th><th>Status</th><th></th></tr></thead><tbody>
-  <tr><td><b>ABC-1D23</b></td><td>João Martins</td><td>Curitiba, PR</td><td><span class="badge b-success">Em rota</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
-  <tr><td><b>QWE-4R56</b></td><td>Ana Lima</td><td>Joinville, SC</td><td><span class="badge b-warning">Manutenção</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
-  <tr><td><b>RTY-7U89</b></td><td>Rafael Souza</td><td>Londrina, PR</td><td><span class="badge b-danger">Parado</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
-  <tr><td><b>UIO-0P12</b></td><td>Marina Reis</td><td>Maringá, PR</td><td><span class="badge b-info">Agendado</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th>Produto</th><th>Quem compra</th><th>Onde comprar</th><th>Status</th><th></th></tr></thead><tbody>
+  <tr><td><b>Leite integral</b></td><td>João Martins</td><td>Mercado do Bairro</td><td><span class="badge b-success">Em estoque</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
+  <tr><td><b>Café torrado</b></td><td>Ana Lima</td><td>Atacado Econômico</td><td><span class="badge b-warning">Acabando</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
+  <tr><td><b>Arroz 5 kg</b></td><td>Rafael Souza</td><td>Atacado Econômico</td><td><span class="badge b-danger">Em falta</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
+  <tr><td><b>Banana prata</b></td><td>Marina Reis</td><td>Hortifruti Verde</td><td><span class="badge b-info">Na lista</span></td><td><button class="btn btn-ghost btn-sm">Detalhes</button></td></tr>
   </tbody></table></div>
 </section>
 
@@ -453,8 +540,8 @@ TextStyle(fontFamily = Manrope,
   <h2>Modal e tooltip</h2><p class="lead">Sobreposição azul marinho a 45% e painel com raio de 24px.</p>
   <div class="modal-bg"><div class="modal">
     <div class="ill ico-danger" style="background:var(--danger-100);color:var(--danger-800)"><svg class="i"><use href="#i-alert"/></svg></div>
-    <b class="t-h2">Excluir veículo?</b>
-    <p class="t-small" style="margin:6px 0 20px">O veículo ABC-1D23 e seu histórico de manutenção serão removidos. Esta ação não pode ser desfeita.</p>
+    <b class="t-h2">Excluir produto?</b>
+    <p class="t-small" style="margin:6px 0 20px">O leite integral e o histórico de compras dele serão removidos. Esta ação não pode ser desfeita.</p>
     <div class="row" style="justify-content:flex-end"><button class="btn btn-ghost">Cancelar</button><button class="btn btn-danger">Excluir</button></div></div></div>
   <div class="demo" style="margin-top:16px;padding-top:56px"><div class="row" style="gap:48px"><span class="tip" style="margin-left:80px"><span>Atualizado há 2 min</span><button class="btn btn-secondary btn-icon"><svg class="i"><use href="#i-clock"/></svg></button></span></div></div>
 </section>
@@ -463,13 +550,13 @@ TextStyle(fontFamily = Manrope,
 <section id="dashboard" data-t="Padrão: dashboard" data-g="Padrões">
   <h2>Padrão: dashboard</h2><p class="lead">Composição de referência para sistemas web: menu escuro à esquerda, cards de indicadores e uma única ação em laranja.</p>
   <div class="dash">
-    <div class="sb"><div class="brand" style="padding:6px 6px 16px"><svg width="30" height="30" viewBox="0 0 44 44"><path d="M22 3l16 9v20L22 41 6 32V12z" fill="#4BA3E3"/><circle cx="31" cy="12" r="5" fill="#FF8A3D"/></svg><span class="name" style="font-size:18px">Martins</span></div>
-      <a class="on"><svg class="i"><use href="#i-home"/></svg>Início</a><a><svg class="i"><use href="#i-truck"/></svg>Veículos</a><a><svg class="i"><use href="#i-pin"/></svg>Rotas</a><a><svg class="i"><use href="#i-chart"/></svg>Relatórios</a><a><svg class="i"><use href="#i-sliders"/></svg>Ajustes</a></div>
+    <div class="sb"><div class="brand" style="padding:6px 6px 16px"><img src="image/martim-pescador-logo-negativo.svg" width="30" height="30" alt=""><span class="name" style="font-size:18px">Martins</span></div>
+      <a class="on"><svg class="i"><use href="#i-home"/></svg>Início</a><a><svg class="i"><use href="#i-bag"/></svg>Despensa</a><a><svg class="i"><use href="#i-cart"/></svg>Listas</a><a><svg class="i"><use href="#i-chart"/></svg>Relatórios</a><a><svg class="i"><use href="#i-sliders"/></svg>Ajustes</a></div>
     <div style="padding:22px;display:flex;flex-direction:column;gap:16px">
-      <div class="row" style="justify-content:space-between"><div><b class="t-h2">Olá, João</b><div class="t-small">Resumo da frota hoje</div></div><button class="btn btn-accent"><svg class="i"><use href="#i-plus"/></svg>Nova rota</button></div>
-      <div class="alert a-warning"><svg class="i"><use href="#i-alert"/></svg><div><b>3 veículos com revisão próxima</b>Agende as manutenções para evitar paradas.</div></div>
-      <div class="grid g3"><div class="card"><div class="stat"><span class="lbl">Em rota</span><span class="val">86</span></div></div><div class="card"><div class="stat"><span class="lbl">Parados</span><span class="val">9</span></div></div><div class="card"><div class="stat"><span class="lbl">No prazo</span><span class="val">97%</span></div></div></div>
-      <div class="card"><div class="card-hd"><b>Entregas por dia</b><span class="badge b-info">Semana</span></div><div class="bars"><i style="height:50%"></i><i style="height:66%"></i><i style="height:42%"></i><i class="hi" style="height:95%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:48%"></i></div></div>
+      <div class="row" style="justify-content:space-between"><div><b class="t-h2">Olá, João</b><div class="t-small">Resumo da casa hoje</div></div><button class="btn btn-accent"><svg class="i"><use href="#i-plus"/></svg>Nova lista</button></div>
+      <div class="alert a-warning"><svg class="i"><use href="#i-alert"/></svg><div><b>3 produtos vencem esta semana</b>Use primeiro o que vence antes, para não desperdiçar.</div></div>
+      <div class="grid g3"><div class="card"><div class="stat"><span class="lbl">Na despensa</span><span class="val">86</span></div></div><div class="card"><div class="stat"><span class="lbl">Em falta</span><span class="val">9</span></div></div><div class="card"><div class="stat"><span class="lbl">No orçamento</span><span class="val">97%</span></div></div></div>
+      <div class="card"><div class="card-hd"><b>Itens comprados por dia</b><span class="badge b-info">Semana</span></div><div class="bars"><i style="height:50%"></i><i style="height:66%"></i><i style="height:42%"></i><i class="hi" style="height:95%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:48%"></i></div></div>
     </div>
   </div>
 </section>
@@ -478,9 +565,9 @@ TextStyle(fontFamily = Manrope,
 <section id="social" data-t="Site e redes sociais" data-g="Padrões">
   <h2>Site e redes sociais</h2><p class="lead">A mesma linguagem aplicada a peças de comunicação: círculos como elementos gráficos, cantos arredondados, um destaque laranja por peça.</p>
   <div class="soc">
-    <div class="post"><span class="badge b-accent nodot" style="align-self:flex-start">Frota</span><div><div class="t-h1" style="line-height:1.05">Sua frota<br>sempre<br>em movimento.</div></div><span style="font-weight:600;font-size:14px">martins.com.br</span></div>
+    <div class="post"><span class="badge b-accent nodot" style="align-self:flex-start">Casa</span><div><div class="t-h1" style="line-height:1.05">Sua despensa<br>sempre<br>em dia.</div></div><span style="font-weight:600;font-size:14px">martins.com.br</span></div>
     <div class="grid" style="gap:16px;align-content:start">
-      <div class="banner"><div><span class="badge b-yellow nodot" style="margin-bottom:6px">Novidade</span><div class="t-h2" style="margin:4px 0 12px">Controle de manutenção preventiva</div><button class="btn btn-accent">Saiba mais</button></div></div>
+      <div class="banner"><div><span class="badge b-yellow nodot" style="margin-bottom:6px">Novidade</span><div class="t-h2" style="margin:4px 0 12px">Avisos de validade da despensa</div><button class="btn btn-accent">Saiba mais</button></div></div>
       <div class="card row" style="gap:16px"><div class="avatar" style="width:64px;height:64px;font-size:22px;background:var(--blue-700);color:#fff;border:4px solid var(--orange-500)">M</div><div><b class="t-h3">@martins</b><div class="t-small">Perfil · avatar com aro laranja</div></div><button class="btn btn-primary btn-sm" style="margin-left:auto">Seguir</button></div>
     </div>
   </div>
@@ -495,48 +582,48 @@ TextStyle(fontFamily = Manrope,
   <div class="browser">
     <div class="bar"><i></i><i></i><i></i><div class="url"><svg class="i" style="font-size:13px"><use href="#i-lock"/></svg>martins.com.br</div></div>
     <div class="site-h">
-      <div class="brand"><svg width="34" height="34" viewBox="0 0 44 44"><path d="M22 3l16 9v20L22 41 6 32V12z" fill="#2478B5"/><path d="M22 13l8 4.5v9L22 31l-8-4.5v-9z" fill="#8EC9F2"/><circle cx="31" cy="12" r="5" fill="#FF8A3D"/></svg><span class="name" style="font-size:22px">Martins</span></div>
+      <div class="brand"><img src="image/martim-pescador-logo.svg" width="34" height="34" alt=""><span class="name" style="font-size:22px">Martins</span></div>
       <nav><b>Início</b><span>Soluções</span><span>Planos</span><span>Clientes</span><span>Contato</span></nav>
       <span style="flex:1"></span><button class="btn btn-ghost btn-sm">Entrar</button><button class="btn btn-accent btn-sm">Teste grátis</button>
     </div>
     <div class="site-hero">
-      <div><span class="badge b-yellow nodot" style="margin-bottom:14px">Novidade · Controle de manutenção</span>
-        <div class="t-display" style="font-size:44px">Gestão de frota<br>simples e rápida.</div>
-        <p class="t-body" style="color:var(--text-2);margin:14px 0 24px;max-width:440px">Acompanhe veículos, rotas e custos em um só lugar, com alertas que evitam paradas.</p>
+      <div><span class="badge b-yellow nodot" style="margin-bottom:14px">Novidade · Avisos de validade</span>
+        <div class="t-display" style="font-size:44px">Compras da casa<br>simples e rápidas.</div>
+        <p class="t-body" style="color:var(--text-2);margin:14px 0 24px;max-width:440px">Acompanhe despensa, listas e gastos em um só lugar, com avisos antes de faltar alguma coisa.</p>
         <div class="row"><button class="btn btn-accent btn-lg">Começar agora</button><button class="btn btn-outline btn-lg"><svg class="i"><use href="#i-play"/></svg>Ver demonstração</button></div></div>
       <div class="site-art"><i class="c1"></i><i class="c2"></i><i class="c3"></i>
-        <div class="card"><div class="card-hd"><b>Entregas hoje</b><span class="badge b-success">No prazo</span></div><div class="stat"><span class="val">97%</span><div class="progress ok" style="--w:97%"><i></i></div></div></div>
+        <div class="card"><div class="card-hd"><b>Compras no orçamento</b><span class="badge b-success">Este mês</span></div><div class="stat"><span class="val">97%</span><div class="progress ok" style="--w:97%"><i></i></div></div></div>
         <div class="card card2"><div class="row" style="gap:10px"><div class="ico ico-yellow" style="width:36px;height:36px;border-radius:12px;display:grid;place-content:center"><svg class="i"><use href="#i-star"/></svg></div><div><b>4,8</b><div class="t-small" style="font-size:12px">Avaliação</div></div></div></div></div>
     </div>
     <div class="site-feat">
-      <div class="card soft"><div class="stat"><div class="ico ico-blue"><svg class="i"><use href="#i-pin"/></svg></div><b class="t-h3">Rastreamento</b><span class="t-small">Posição e rota em tempo real.</span></div></div>
-      <div class="card soft"><div class="stat"><div class="ico ico-yellow"><svg class="i"><use href="#i-wrench"/></svg></div><b class="t-h3">Manutenção</b><span class="t-small">Revisões e alertas programados.</span></div></div>
-      <div class="card soft"><div class="stat"><div class="ico ico-acc"><svg class="i"><use href="#i-chart"/></svg></div><b class="t-h3">Relatórios</b><span class="t-small">Custos e desempenho por veículo.</span></div></div>
+      <div class="card soft"><div class="stat"><div class="ico ico-blue"><svg class="i"><use href="#i-pin"/></svg></div><b class="t-h3">Lojas por perto</b><span class="t-small">Mercados e feiras perto de você.</span></div></div>
+      <div class="card soft"><div class="stat"><div class="ico ico-yellow"><svg class="i"><use href="#i-clock"/></svg></div><b class="t-h3">Validade</b><span class="t-small">Avisos antes de o produto vencer.</span></div></div>
+      <div class="card soft"><div class="stat"><div class="ico ico-acc"><svg class="i"><use href="#i-chart"/></svg></div><b class="t-h3">Relatórios</b><span class="t-small">Gastos por categoria e por mês.</span></div></div>
     </div>
   </div>
 
   <h4 class="sub">Windows — aplicativo desktop</h4>
   <div class="win">
-    <div class="tb"><svg width="18" height="18" viewBox="0 0 44 44"><path d="M22 3l16 9v20L22 41 6 32V12z" fill="#2478B5"/><circle cx="31" cy="12" r="5" fill="#FF8A3D"/></svg><span>Martins — Gestão de frota</span><span class="sp"></span>
+    <div class="tb"><img src="image/martim-pescador-logo.svg" width="18" height="18" alt=""><span>Martins — Casa em dia</span><span class="sp"></span>
       <div class="ctl"><span><svg viewBox="0 0 14 14"><path d="M2 7h10"/></svg></span><span><svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" rx="1"/></svg></span><span><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span></div></div>
     <div class="win-body">
-      <div class="win-nav"><a class="on"><svg class="i"><use href="#i-home"/></svg>Início</a><a><svg class="i"><use href="#i-truck"/></svg>Veículos</a><a><svg class="i"><use href="#i-user"/></svg>Motoristas</a><a><svg class="i"><use href="#i-pin"/></svg>Rotas</a><a><svg class="i"><use href="#i-wrench"/></svg>Manutenção</a><a><svg class="i"><use href="#i-chart"/></svg>Relatórios</a><span style="flex:1"></span><a><svg class="i"><use href="#i-sliders"/></svg>Configurações</a></div>
+      <div class="win-nav"><a class="on"><svg class="i"><use href="#i-home"/></svg>Início</a><a><svg class="i"><use href="#i-bag"/></svg>Despensa</a><a><svg class="i"><use href="#i-user"/></svg>Família</a><a><svg class="i"><use href="#i-cart"/></svg>Listas</a><a><svg class="i"><use href="#i-clock"/></svg>Validade</a><a><svg class="i"><use href="#i-chart"/></svg>Relatórios</a><span style="flex:1"></span><a><svg class="i"><use href="#i-sliders"/></svg>Configurações</a></div>
       <div class="win-main">
-        <div class="row" style="justify-content:space-between"><div><b class="t-h2">Veículos</b><div class="t-small">128 cadastrados</div></div><div class="input-wrap" style="width:260px"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Pesquisar" style="height:38px"></div></div>
-        <div class="cmd"><button class="btn btn-primary btn-sm"><svg class="i"><use href="#i-plus"/></svg>Novo</button><button class="btn btn-secondary btn-sm">Editar</button><button class="btn btn-outline btn-sm">Exportar</button><span style="flex:1"></span><div class="segmented"><button class="on">Todos</button><button>Em rota</button><button>Oficina</button></div></div>
+        <div class="row" style="justify-content:space-between"><div><b class="t-h2">Despensa</b><div class="t-small">128 itens</div></div><div class="input-wrap" style="width:260px"><svg class="i"><use href="#i-search"/></svg><input class="input" placeholder="Pesquisar" style="height:38px"></div></div>
+        <div class="cmd"><button class="btn btn-primary btn-sm"><svg class="i"><use href="#i-plus"/></svg>Novo</button><button class="btn btn-secondary btn-sm">Editar</button><button class="btn btn-outline btn-sm">Exportar</button><span style="flex:1"></span><div class="segmented"><button class="on">Todos</button><button>Na lista</button><button>Acabando</button></div></div>
         <div class="win-split">
-          <div class="table-wrap" style="box-shadow:none;border-color:var(--blue-200)"><table class="tbl"><thead><tr><th>Placa</th><th>Motorista</th><th>Status</th></tr></thead><tbody>
-            <tr><td><b>ABC-1D23</b></td><td>João Martins</td><td><span class="badge b-success">Em rota</span></td></tr>
-            <tr><td><b>QWE-4R56</b></td><td>Ana Lima</td><td><span class="badge b-yellow">Oficina</span></td></tr>
-            <tr><td><b>RTY-7U89</b></td><td>Rafael Souza</td><td><span class="badge b-danger">Parado</span></td></tr>
-            <tr><td><b>UIO-0P12</b></td><td>Marina Reis</td><td><span class="badge b-info">Agendado</span></td></tr></tbody></table></div>
-          <div class="card" style="box-shadow:none;border:2px solid var(--blue-200)"><div class="card-hd"><b class="t-h3">ABC-1D23</b><span class="badge b-success">Em rota</span></div>
-            <div class="t-small" style="margin-bottom:10px">Caminhão toco · 2022</div><div class="t-small" style="margin-bottom:4px">Rota: 62%</div><div class="progress acc" style="--w:62%;margin-bottom:14px"><i></i></div>
-            <div class="alert a-warning" style="padding:8px 10px;font-size:12px;margin-bottom:14px"><svg class="i"><use href="#i-alert"/></svg><div>Revisão em 5 dias</div></div><button class="btn btn-accent btn-block btn-sm">Abrir detalhes</button></div>
+          <div class="table-wrap" style="box-shadow:none;border-color:var(--blue-200)"><table class="tbl"><thead><tr><th>Produto</th><th>Quem compra</th><th>Status</th></tr></thead><tbody>
+            <tr><td><b>Leite integral</b></td><td>João Martins</td><td><span class="badge b-success">Em estoque</span></td></tr>
+            <tr><td><b>Café torrado</b></td><td>Ana Lima</td><td><span class="badge b-yellow">Acabando</span></td></tr>
+            <tr><td><b>Arroz 5 kg</b></td><td>Rafael Souza</td><td><span class="badge b-danger">Em falta</span></td></tr>
+            <tr><td><b>Banana prata</b></td><td>Marina Reis</td><td><span class="badge b-info">Na lista</span></td></tr></tbody></table></div>
+          <div class="card" style="box-shadow:none;border:2px solid var(--blue-200)"><div class="card-hd"><b class="t-h3">Leite integral</b><span class="badge b-success">Em estoque</span></div>
+            <div class="t-small" style="margin-bottom:10px">Laticínios · 1 L</div><div class="t-small" style="margin-bottom:4px">Estoque: 62%</div><div class="progress acc" style="--w:62%;margin-bottom:14px"><i></i></div>
+            <div class="alert a-warning" style="padding:8px 10px;font-size:12px;margin-bottom:14px"><svg class="i"><use href="#i-alert"/></svg><div>Vence em 5 dias</div></div><button class="btn btn-accent btn-block btn-sm">Abrir detalhes</button></div>
         </div>
       </div>
     </div>
-    <div class="sbar"><span style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:var(--success-500);display:block"></i>Sincronizado</span><span>128 veículos</span><span style="flex:1"></span><span>v2.0.0</span></div>
+    <div class="sbar"><span style="display:flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:var(--success-500);display:block"></i>Sincronizado</span><span>128 itens</span><span style="flex:1"></span><span>v2.0.0</span></div>
   </div>
 
   <h4 class="sub">Mobile — aplicativo e jogo</h4>
@@ -547,6 +634,7 @@ TextStyle(fontFamily = Manrope,
   </div>
 </div>
 
+<script src="campos/campos.js"></script>
 <script src="kit.js"></script>
 <script src="phones.js"></script>
 <script>
@@ -560,7 +648,7 @@ TextStyle(fontFamily = Manrope,
   sw('#sw-blue',[['Azul Névoa','#F2F8FD','Fundo geral'],['Azul Gelo','#E1F0FB','Superfícies, campos'],['Azul Bruma','#C5DFF3','Bordas, divisores'],['Azul Céu','#8EC9F2','Secundária, realces'],['Azul Aqua','#4BA3E3','Principal, informação'],['Azul Oceano','#2478B5','Ação, links, botão primário'],['Azul Marinho','#12324A','Texto e títulos']]);
   sw('#sw-orange',[['Laranja Pêssego','#FFE3CC','Fundo de destaque'],['Laranja Vivo','#FF8A3D','Ação principal (CTA)'],['Laranja Intenso','#F26B1D','Hover e estado ativo']]);
   sw('#sw-yellow',[['Amarelo Creme','#FFF4C7','Fundo de destaque, selos'],['Amarelo Sol','#FFDF6B','Ilustrações, realces'],['Amarelo Vivo','#FFC72C','Moedas, estrelas, destaque'],['Amarelo Mel','#F5B400','Hover e estado ativo'],['Amarelo Âmbar','#7A5A00','Texto sobre amarelo suave']]);
-  sw('#sw-pastel',[['Pastel Céu','#D4EAFB','Fundos azulados'],['Pastel Água','#C8F0F0','Tags, ilustrações'],['Pastel Menta','#CFF1E3','Sucesso suave, entregas'],['Pastel Limão','#EEF5C2','Realces, tags'],['Pastel Creme','#FFF1BF','Avaliações, novidades'],['Pastel Pêssego','#FFD9BF','Combustível, calor'],['Pastel Rosa','#FFD6E2','Favoritos, campanhas'],['Pastel Lavanda','#E2DAFA','Pessoas, categorias']]);
+  sw('#sw-pastel',[['Pastel Céu','#D4EAFB','Fundos azulados'],['Pastel Água','#C8F0F0','Tags, ilustrações'],['Pastel Menta','#CFF1E3','Sucesso suave, compras feitas'],['Pastel Limão','#EEF5C2','Realces, tags'],['Pastel Creme','#FFF1BF','Avaliações, novidades'],['Pastel Pêssego','#FFD9BF','Cozinha, calor'],['Pastel Rosa','#FFD6E2','Favoritos, campanhas'],['Pastel Lavanda','#E2DAFA','Pessoas, categorias']]);
   sw('#sw-vivid',[['Vibrante Azul','#1E7BFF','Dados, links em campanha'],['Vibrante Ciano','#00C8E6','Dados, ilustrações'],['Vibrante Verde','#1ECB8B','Dados, conquistas'],['Vibrante Lima','#A6E22E','Dados, jogos'],['Vibrante Amarelo','#FFC800','Moedas, destaque'],['Vibrante Laranja','#FF7A00','Campanhas, jogos'],['Vibrante Rosa','#FF3D8B','Campanhas, jogos'],['Vibrante Violeta','#7C4DFF','Dados, jogos']]);
   sw('#sw-sem',[['Sucesso','#2FB586','Confirmações'],['Sucesso suave','#DDF5EC','Fundo do alerta'],['Aviso','#F2B01E','Atenção'],['Aviso suave','#FFF2D1','Fundo do alerta'],['Erro','#E5555D','Falhas, exclusão'],['Erro forte','#C93A42','Botão destrutivo (texto branco)'],['Erro suave','#FDE3E4','Fundo do alerta'],['Informação','#4BA3E3','Avisos neutros'],['Info suave','#E1F0FB','Fundo do alerta']]);
   $('#radii').innerHTML=[['sm',8],['md',12],['lg',16],['xl',24],['pill',999]].map(function(r){return '<div class="tok"><div class="box" style="width:56px;height:36px;border-radius:'+r[1]+'px"></div><b>'+r[0]+'</b><code style="margin-left:auto">'+(r[1]==999?'999px':r[1]+'px')+'</code></div>'}).join('');
@@ -584,18 +672,21 @@ TextStyle(fontFamily = Manrope,
   secs.forEach(function(s){(groups[s.dataset.g]=groups[s.dataset.g]||[]).push(s)});
   var nav=$('#nav');
   nav.innerHTML=Object.keys(groups).map(function(g){return '<h6>'+g+'</h6>'+groups[g].map(function(s){return '<a href="#/'+s.id+'" data-id="'+s.id+'">'+s.dataset.t+'</a>'}).join('')}).join('');
-  var links=$$('#nav a');
+  /* grade de dados: só existe na demo React; o link abre a demo já na seção */
+  var tab=$('#nav a[data-id="tabela"]');
+  if(tab)tab.insertAdjacentHTML('afterend','<a class="nav-ext" href="react/demo-dist/index.html#/grade" title="Abre a demo React">Grade de dados <svg class="i"><use href="#i-arrow"/></svg></a>');
+  var links=$$('#nav a[data-id]');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.dataset.id===e.target.id)});$('#crumb').textContent=e.target.dataset.t}})},{rootMargin:'-20% 0px -70% 0px'});
   secs.forEach(function(s){io.observe(s)});
   links.forEach(function(l){l.addEventListener('click',function(){$('#side').classList.remove('open')})});
-  /* rotas por hash: #/inicio, #/cores, #/botoes ... */
+  /* endereços por hash: #/inicio, #/cores, #/botoes ... */
   function go(id,smooth){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:smooth?'smooth':'auto'})}
   document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#/"]');if(!a)return;e.preventDefault();var id=a.getAttribute('href').slice(2);go(id,true);try{history.replaceState(null,'','#/'+id)}catch(_){}});
   function fromHash(){var id=location.hash.replace(/^#\/?/,'');if(id)go(id,false)}
   window.addEventListener('hashchange',fromHash);
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(fromHash,60)});
   /* busca */
-  $('#q').addEventListener('input',function(e){var v=e.target.value.toLowerCase();links.forEach(function(l){l.style.display=l.textContent.toLowerCase().indexOf(v)>-1?'':'none'});$$('#nav h6').forEach(function(h){var n=h.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}h.style.display=any?'':'none'})});
+  $('#q').addEventListener('input',function(e){var v=e.target.value.toLowerCase();$$('#nav a').forEach(function(l){l.style.display=l.textContent.toLowerCase().indexOf(v)>-1?'':'none'});$$('#nav h6').forEach(function(h){var n=h.nextElementSibling,any=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')any=true;n=n.nextElementSibling}h.style.display=any?'':'none'})});
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').focus()}});
   $('#mb').onclick=function(){$('#side').classList.toggle('open')};
   /* sombra global */
@@ -603,6 +694,18 @@ TextStyle(fontFamily = Manrope,
   /* demos */
   $$('.segmented:not(#shtoggle) button').forEach(function(b){b.onclick=function(){$$('button',b.parentNode).forEach(function(x){x.classList.toggle('on',x===b)})}});
   $$('#tabs a').forEach(function(a){a.onclick=function(){$$('#tabs a').forEach(function(x){x.classList.toggle('on',x===a)})}});
+  /* campos (campos/campos.js): troca de modo do calendário e eventos */
+  (function(){
+    var C=window.MartinsCampos,el=$('#cal');if(!C||!el)return;
+    var st={mode:'date',seconds:false,ampm:false};
+    function draw(){C.mount(el,'calendario',st);$('#cal-out').textContent='(nada)'}
+    $$('#cal-modo button').forEach(function(b){b.addEventListener('click',function(){st.mode=b.dataset.v;draw()})});
+    $('#cal-seg').addEventListener('change',function(e){st.seconds=e.target.checked;draw()});
+    $('#cal-ampm').addEventListener('change',function(e){st.ampm=e.target.checked;draw()});
+    el.addEventListener('campo-change',function(e){$('#cal-out').textContent=e.detail.value||'(nada)'});
+    $('#moeda-1').addEventListener('campo-change',function(e){$('#moeda-out').textContent=JSON.stringify(e.detail)});
+    draw();
+  })();
   var sl=$('#sl');function u(){var p=(sl.value-sl.min)/(sl.max-sl.min)*100;sl.style.setProperty('--v',p+'%');$('#sv').textContent=sl.value}sl.oninput=u;u();
 })();
 </script>

@@ -24,5 +24,12 @@ A navegação usa hash, como `#/inicio`: `#/cores`, `#/tipografia`, `#/botoes`, 
 - `kit.css` — tokens de cor, forma e sombra, e componentes (inclui a família gold e a variante de botão amarela)
 - `type.css` — tipografia (Space Grotesk e Manrope, pesos 500 e 600)
 - `phone.css`, `phones.js`, `kit.js` — telas mobile e ícones
+- `campos/campos.js` e `campos/campos.css` — campos de data e hora, calendário, moeda e cotação e número com setas para páginas sem React (`<div data-campo="data" data-label="...">`). Gerados dos componentes React: `cd react && npm run build:campos`. Não edite à mão.
+- `image/` — logo (martim-pescador) e favicon
 - `fonts/` — fontes locais (woff2 para web; `android/` com ttf para `res/font/`)
 - `android/` — `values/colors.xml` (claro), `values-night/colors.xml` (escuro) e `MartinsColors.kt`
+
+## React
+
+A pasta `react/` traz os componentes em React + TypeScript e uma página de exemplos com as mesmas rotas do kit.
+Veja `react/README.md` (`cd react && npm install && npm run dev`).

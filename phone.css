@@ -26,10 +26,10 @@
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini .stat .val{font-size:22px}.mini .stat .ico{width:34px;height:34px;font-size:18px;margin-bottom:2px}
 .mini .card{padding:12px}
-.veh{display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border-radius:var(--r-lg);border:2px solid var(--card-bd);box-shadow:var(--sh1)}
-.veh .ico{width:38px;height:38px;border-radius:var(--r-md);display:grid;place-content:center;font-size:21px;flex:none}
-.veh b{font-size:14px;display:block;line-height:1.2;white-space:nowrap}.veh span.s{font-size:12px;color:var(--text-2);white-space:nowrap}
-.veh .badge{margin-left:auto;height:22px;font-size:11px;padding:0 8px}
+.lrow{display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border-radius:var(--r-lg);border:2px solid var(--card-bd);box-shadow:var(--sh1)}
+.lrow .ico{width:38px;height:38px;border-radius:var(--r-md);display:grid;place-content:center;font-size:21px;flex:none}
+.lrow b{font-size:14px;display:block;line-height:1.2;white-space:nowrap}.lrow span.s{font-size:12px;color:var(--text-2);white-space:nowrap}
+.lrow .badge{margin-left:auto;height:22px;font-size:11px;padding:0 8px}
 .chips{display:flex;gap:8px;overflow:hidden}
 .chips .chip{height:30px;font-size:12px;padding:0 12px;flex:none}
 .map{position:absolute;inset:0 0 auto 0;height:330px}
