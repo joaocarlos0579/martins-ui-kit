@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="140 108 608 608">
   <title>Martins</title>
   <g fill="#FFFFFF" stroke="#000000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" shape-rendering="geometricPrecision">
-    <polygon points="335,545 410,555 365,712"/>
+    <polygon points="335,545 410,555 291,690"/>
     <polygon points="440,330 505,378 508,450"/>
     <polygon points="440,330 508,450 410,555"/>
     <polygon points="440,330 410,555 335,545"/>

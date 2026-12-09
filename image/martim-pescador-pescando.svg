@@ -94,7 +94,7 @@
             <polygon points="372,235 292,342 385,395" fill="#12324A" stroke="#12324A"/>
             <polygon points="372,235 385,395 432,345" fill="#00C8E6" stroke="#00C8E6"/>
           </g>
-          <polygon points="335,545 410,555 365,712" fill="#12324A" stroke="#12324A"/>
+          <polygon points="335,545 410,555 291,690" fill="#12324A" stroke="#12324A"/>
             <polygon points="440,330 505,378 508,450" fill="#FF8A3D" stroke="#FF8A3D"/>
             <polygon points="440,330 508,450 410,555" fill="#F26B1D" stroke="#F26B1D"/>
             <polygon points="440,330 410,555 335,545" fill="#4BA3E3" stroke="#4BA3E3"/>
@@ -121,7 +121,7 @@
             <polygon points="372,235 385,395 432,345" fill="#00C8E6" stroke="#00C8E6"/>
           </g>
           <g class="tail">
-            <polygon points="335,545 410,555 365,712" fill="#12324A" stroke="#12324A"/>
+            <polygon points="335,545 410,555 291,690" fill="#12324A" stroke="#12324A"/>
           </g>
           <polygon points="440,330 505,378 508,450" fill="#FF8A3D" stroke="#FF8A3D"/>
             <polygon points="440,330 508,450 410,555" fill="#F26B1D" stroke="#F26B1D"/>

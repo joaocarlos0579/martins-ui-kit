@@ -3,7 +3,7 @@
   <rect width="800" height="800" fill="#FFFFFF"/>
   <g stroke-width="1.2" stroke-linejoin="round" shape-rendering="geometricPrecision">
     <!-- Cauda -->
-    <polygon points="335,545 410,555 365,712" fill="#12324A" stroke="#12324A"/>
+    <polygon points="335,545 410,555 291,690" fill="#12324A" stroke="#12324A"/>
 
     <!-- Corpo (leque a partir da nuca) -->
     <polygon points="440,330 505,378 508,450" fill="#FF8A3D" stroke="#FF8A3D"/>

@@ -59,7 +59,7 @@
   <ellipse class="ripple r3" cx="365" cy="735" rx="90" ry="14"/>
 
   <g class="bird">
-    <polygon class="d1"  pathLength="1" fill="#E1F0FB" points="335,545 410,555 365,712"/>
+    <polygon class="d1"  pathLength="1" fill="#E1F0FB" points="335,545 410,555 291,690"/>
     <polygon class="d2"  pathLength="1" fill="#2478B5" points="440,330 335,545 340,470"/>
     <polygon class="d3"  pathLength="1" fill="#4BA3E3" points="440,330 410,555 335,545"/>
     <polygon class="d4"  pathLength="1" fill="#00C8E6" points="440,330 340,470 385,395"/>
