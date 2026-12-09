@@ -1,0 +1,6 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { cx } from '../cx';
+/** Tabela do kit (`.table-wrap` + `.tbl`): cabeçalho azul gelo, filetes finos e hover. */
+export function Table({ columns, rows, rowKey, caption, empty = 'Nenhum registro encontrado.', className }) {
+    return (_jsx("div", { className: cx('table-wrap', className), children: _jsxs("table", { className: "tbl", children: [caption && _jsx("caption", { className: "mk-sr", children: caption }), _jsx("thead", { children: _jsx("tr", { children: columns.map((c) => (_jsx("th", { scope: "col", className: cx(c.align && `is-${c.align}`, c.width !== undefined && 'has-w'), style: c.width !== undefined ? { '--col-w': typeof c.width === 'number' ? `${c.width}px` : c.width } : undefined, children: c.header === '' ? _jsx("span", { className: "mk-sr", children: "A\u00E7\u00F5es" }) : c.header }, c.key))) }) }), _jsx("tbody", { children: rows.length === 0 ? (_jsx("tr", { children: _jsx("td", { colSpan: columns.length, className: "mk-tbl-empty", children: empty }) })) : rows.map((r, i) => (_jsx("tr", { children: columns.map((c) => (_jsx("td", { className: c.align && `is-${c.align}`, children: c.render ? c.render(r, i) : String(r[c.key] ?? '') }, c.key))) }, rowKey(r, i)))) })] }) }));
+}
