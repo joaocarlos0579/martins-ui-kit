@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Tema escuro. -->
-<resources>
-    <color name="gold">#FFFFC857</color>
-    <color name="on_gold">#FF2A1D02</color>
-    <color name="gold_soft">#FF4D3A0A</color>
-    <color name="gold_hover">#FFFFD47A</color>
-    <color name="gold_press">#FFE8AD34</color>
-</resources>

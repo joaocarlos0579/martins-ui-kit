@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Tema claro. Família gold: gold, on_gold e gold_soft já existentes; gold_hover e gold_press novos. -->
-<resources>
-    <color name="gold">#FF8F5A00</color>
-    <color name="on_gold">#FFFFFFFF</color>
-    <color name="gold_soft">#FFFAF0D8</color>
-    <color name="gold_hover">#FF764A00</color>
-    <color name="gold_press">#FF5E3B00</color>
-</resources>
