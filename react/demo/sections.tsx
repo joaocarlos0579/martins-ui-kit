@@ -8,6 +8,7 @@ import logoNegativo from '../../image/martim-pescador-logo-negativo.svg';
 import { DATAGRID_CODE, DataGridDemo } from './DataGridDemo';
 import { Example, Sub } from './frame';
 import { Calendario, DataHora, Moeda, Numero } from './campos';
+import { Cores, Forma, Gold, Mobile, Social, Sombras, Telas, Tipografia } from './referencia';
 
 /* ---------- Início ---------- */
 
@@ -546,12 +547,17 @@ export interface SectionDef { id: string; title: string; group: string; lead?: s
 
 export const SECTIONS: SectionDef[] = [
   { id: 'inicio', title: 'Início', group: 'Introdução', Body: Inicio },
+  { id: 'cores', title: 'Cores', group: 'Fundamentos', lead: 'Paleta principal em azuis claros, com laranja como acento de ação e amarelo como destaque secundário, mais cores semânticas ajustadas para conviver com o azul.', Body: Cores },
+  { id: 'tipografia', title: 'Tipografia', group: 'Fundamentos', lead: 'Duas famílias, dois pesos. Space Grotesk para títulos e números; Manrope para corpo e rótulos. Fontes empacotadas no projeto, sem CDN.', Body: Tipografia },
+  { id: 'forma', title: 'Raio e espaçamento', group: 'Fundamentos', lead: 'Cantos generosos e escala de espaçamento em múltiplos de 4.', Body: Forma },
+  { id: 'sombras', title: 'Sombras', group: 'Fundamentos', lead: 'Duas versões oficiais. Com sombra: profundidade suave tingida de azul. Sem sombra: contorno de 2px em azul bruma e cores chapadas. Use o seletor no topo da página para alternar todo o kit.', Body: Sombras },
   {
     id: 'grade', title: 'Grade de dados', group: 'Dados',
     lead: 'Grade completa para listas de cadastro e consulta: busca por coluna, filtros por coluna, ordenação, agrupamento por arraste, configuração de colunas, seleção com ações em massa, situação Ativo/Inativo, ações por linha, totais, paginação, detalhe e cards no celular.',
     Body: Grade,
   },
   { id: 'botoes', title: 'Botões', group: 'Componentes', lead: 'Um botão laranja por tela. Os demais usam azul.', Body: Botoes },
+  { id: 'gold', title: 'Botão amarelo (gold)', group: 'Componentes', lead: 'Variante amarela com tokens próprios para tema escuro e claro, estados e contraste calculado.', Body: Gold },
   { id: 'formularios', title: 'Formulários', group: 'Componentes', lead: 'Campos de 44px de altura, contorno de 2px, foco com anel azul claro. Todos controlados com useState.', Body: Formularios },
   { id: 'data-hora', title: 'Data e hora', group: 'Componentes', lead: 'Campos com máscara para data, hora, data e hora, competência e período. O texto é sempre editável; o calendário abre pelo ícone.', Body: DataHora },
   { id: 'calendario', title: 'Calendário', group: 'Componentes', lead: 'O painel que os campos de data abrem pelo ícone, também usável sozinho. Cinco modos, atalhos, limites e hora com segundos e AM/PM.', Body: Calendario },
@@ -563,4 +569,7 @@ export const SECTIONS: SectionDef[] = [
   { id: 'tabela', title: 'Tabela', group: 'Componentes', lead: 'Tabela simples, só de leitura. Para busca, filtros, seleção e paginação, use a Grade de dados.', Body: Tabela },
   { id: 'modal', title: 'Modal e tooltip', group: 'Componentes', lead: 'Modal real em portal: prende o foco, fecha com Esc e devolve o foco. No celular vira folha inferior.', Body: ModalTooltip },
   { id: 'dashboard', title: 'Padrão: dashboard', group: 'Padrões', lead: 'Composição de referência para sistemas web, montada só com os componentes acima.', Body: Dashboard },
+  { id: 'social', title: 'Site e redes sociais', group: 'Padrões', lead: 'A mesma linguagem aplicada a peças de comunicação: círculos como elementos gráficos, cantos arredondados, um destaque laranja por peça.', Body: Social },
+  { id: 'telas', title: 'Telas: web, Windows e mobile', group: 'Exemplos', lead: 'O mesmo kit aplicado em três plataformas: site na web, aplicativo para Windows e aplicativos para celular. Use o seletor de sombra no topo para alternar todos os exemplos.', Body: Telas },
+  { id: 'mobile', title: 'Telas mobile: aplicativo e jogo', group: 'Exemplos', lead: 'Aplicativo e jogo construídos apenas com os tokens e componentes do kit. Cada tela aparece em duas versões: com sombra e sem sombra.', Body: Mobile },
 ];

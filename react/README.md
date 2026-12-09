@@ -9,8 +9,8 @@ classes canônicas de `../kit.css` e `../type.css`, então ficam idênticos ao k
     npm install
     npm run dev          # http://localhost:5174/#/inicio
 
-Mesmas rotas do kit: `#/inicio`, `#/botoes`, `#/formularios`, `#/alertas`, `#/cards`, `#/navegacao`,
-`#/tabela`, `#/modal`, `#/dashboard` e `#/grade` (grade de dados). Cada exemplo tem o botão **Ver código**.
+Mesmas rotas do kit: `#/inicio`, `#/cores`, `#/tipografia`, `#/forma`, `#/sombras`, `#/botoes`, `#/gold`, `#/formularios`, `#/alertas`, `#/cards`, `#/navegacao`,
+`#/tabela`, `#/modal`, `#/dashboard`, `#/social`, `#/telas`, `#/mobile` e `#/grade` (grade de dados). Cada exemplo tem o botão **Ver código**.
 
 `npm run build:demo` gera a demo estática em `demo-dist/` (pode ser copiada para o servidor, como o kit).
 
@@ -37,7 +37,8 @@ import { Button, Card, Stat, ToastProvider, useToast } from '@martins/ui-kit-rea
 | Sobreposição | `Modal`, `Tooltip` |
 
 Seções do kit que são referência visual e não viram componente (cores, tipografia, raio e espaçamento,
-sombras, redes sociais, telas mobile) continuam só no `index.html`.
+sombras, botão gold, site e redes sociais, telas web/Windows/mobile) ficam em `demo/referencia.tsx`, portadas de
+`../index.html` e `../mobile.html` (as telas mobile usam `../phones.js` e `../phone.css`).
 
 ## Grade de dados (`DataGrid`)
 

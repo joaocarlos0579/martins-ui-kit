@@ -137,3 +137,12 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
 .dgd-group .t-cap{width:100%}
 .dgd-alt{margin:0 0 12px}.dgd-alt a{color:var(--blue-700);font-weight:600}
 .mk-demo-cal{display:inline-block;max-width:100%;overflow:auto;border:2px solid var(--card-bd);border-radius:var(--r-md);background:#fff;box-shadow:var(--sh2)}
+/* telas mobile, copiado do <style> de ../../mobile.html */
+.m-rowlbl{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
+.m-rowlbl .badge{height:28px;font-size:13px;padding:0 14px}
+.m-phones{display:grid;grid-template-columns:repeat(3,300px);gap:32px;justify-content:center}
+.m-stage{padding:28px 0;border-radius:var(--r-xl);overflow-x:auto}
+.m-stage.sh{background:linear-gradient(180deg,var(--blue-100),var(--blue-50))}
+.m-stage.fl{background:var(--blue-100)}
+@media(max-width:1300px){.m-phones{grid-template-columns:repeat(2,300px)}}
+@media(max-width:700px){.m-phones{grid-template-columns:300px}}
