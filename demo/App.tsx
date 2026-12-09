@@ -13,10 +13,17 @@ export function App() {
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [shadow, setShadow] = useState<'on' | 'off'>('on');
+  const [theme, setTheme] = useState<'martins' | 'teal'>(() => (localStorage.getItem('mk-demo-theme') === 'teal' ? 'teal' : 'martins'));
   const search = useRef<HTMLInputElement>(null);
 
   // Sombra global, como o seletor do kit.
   useEffect(() => { document.documentElement.setAttribute('data-shadow', shadow); }, [shadow]);
+
+  // Tema: Teal liga a classe tk no <html> e reveste todos os componentes.
+  useEffect(() => {
+    document.documentElement.classList.toggle('tk', theme === 'teal');
+    localStorage.setItem('mk-demo-theme', theme);
+  }, [theme]);
 
   // Endereço por hash: rola até a seção.
   useEffect(() => {
@@ -95,6 +102,13 @@ export function App() {
           <Button variant="secondary" iconOnly icon="menu" aria-label="Menu" className="menu-btn" onClick={() => setMenuOpen((o) => !o)} />
           <Breadcrumbs items={[{ label: 'Kit' }, { label: current.title }]} />
           <div className="row" style={{ gap: 12 }}>
+            <span className="t-small" style={{ fontWeight: 600 }}>Tema</span>
+            <Segmented
+              label="Tema"
+              value={theme}
+              onChange={setTheme}
+              options={[{ value: 'martins', label: 'Martins' }, { value: 'teal', label: 'Teal' }]}
+            />
             <span className="t-small" style={{ fontWeight: 600 }}>Sombras</span>
             <Segmented
               label="Sombras"

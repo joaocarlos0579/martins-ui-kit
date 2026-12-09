@@ -26,6 +26,19 @@
   --bg:var(--blue-50); --surface:var(--blue-100); --border:var(--blue-200);
   --text:var(--blue-900); --text-2:#5C7285; --white:#fff;
   --primary:var(--blue-700); --accent:var(--orange-500); --accent-hover:var(--orange-600);
+  /* Papéis de cor dos componentes (os valores são os mesmos de antes; existem para um tema poder trocar) */
+  --paper:var(--white);                 /* superfície de cartões, painéis, campos e menus */
+  --on-strong:var(--white);             /* texto e ícone sobre fundo forte */
+  --on-strong-muted:#D6E9F8;            /* texto secundário sobre fundo forte */
+  --on-strong-line:rgba(255,255,255,.2);  /* divisória e hover sobre fundo forte */
+  --on-strong-hover:rgba(255,255,255,.15);
+  --on-strong-track:rgba(255,255,255,.3); /* trilha do spinner branco */
+  --overlay:rgba(18,50,74,.45);         /* fundo atrás de modal, gaveta e painel */
+  --text-3:#8AA0B3;                     /* texto apagado */
+  --focus-glow:rgba(75,163,227,.22);    /* halo de foco dos campos */
+  --danger-50:#FFF8F8;                  /* fundo de campo com erro */
+  --row-stripe:#F7FBFE;                 /* listra de linha da grade */
+  --accent-text:#B8480C;                /* laranja legível em texto pequeno */
   /* Forma */
   --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:999px;
   --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;

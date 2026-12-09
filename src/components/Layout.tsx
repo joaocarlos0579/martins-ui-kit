@@ -180,7 +180,7 @@ export function EmptyState({ icon = 'inbox', title, description, actions, classN
       <span className="mk-empty-ico"><Icon name={icon} /></span>
       <b className="t-h3">{title}</b>
       {description && <p className="t-small">{description}</p>}
-      {actions && <div className="row mk-empty-actions">{actions}</div>}
+      {actions && <div className="mk-empty-actions">{actions}</div>}
     </div>
   );
 }

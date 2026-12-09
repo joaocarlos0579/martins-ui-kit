@@ -36,21 +36,26 @@ export interface SkeletonProps {
   style?: CSSProperties;
 }
 
+const css = (v: number | string) => (typeof v === 'number' ? `${v}px` : v);
+/** Medidas vão por variável (`--skel-w`, `--skel-h`); o CSS do kit decide o padrão de cada variante. */
+function dims(w?: number | string, h?: number | string): CSSProperties {
+  return { ...(w !== undefined && { '--skel-w': css(w) }), ...(h !== undefined && { '--skel-h': css(h) }) } as CSSProperties;
+}
+
 /** Bloco de espera no formato do conteúdo que vai chegar. Decorativo: anuncie o carregamento em outro lugar. */
 export function Skeleton({ variant = 'text', width, height, lines = 1, className, style }: SkeletonProps) {
   if (variant === 'text' && lines > 1) {
     return (
-      <span className={cx('mk-skel-lines', className)} style={{ width, ...style }} aria-hidden>
-        {Array.from({ length: lines }, (_, i) => <span key={i} className="mk-skel is-text" style={{ width: i === lines - 1 ? '60%' : '100%' }} />)}
+      <span className={cx('mk-skel-lines', width !== undefined && 'has-w', className)} style={{ ...dims(width), ...style }} aria-hidden>
+        {Array.from({ length: lines }, (_, i) => <span key={i} className="mk-skel is-text" />)}
       </span>
     );
   }
-  const d = variant === 'circle' ? (width ?? 40) : undefined;
   return (
     <span
       aria-hidden
-      className={cx('mk-skel', `is-${variant}`, className)}
-      style={{ width: d ?? width, height: d ?? height, ...style }}
+      className={cx('mk-skel', `is-${variant}`, width !== undefined && 'has-w', variant !== 'circle' && height !== undefined && 'has-h', className)}
+      style={{ ...dims(width, variant === 'circle' ? width : height), ...style }}
     />
   );
 }
@@ -96,7 +101,7 @@ export function Meter({ value, min = 0, max = 100, low, high, optimum = 'high', 
         aria-valuenow={v}
         aria-valuetext={valueText}
       >
-        <i style={{ width: `${pct}%` }} />
+        <i style={{ '--pct': `${pct}%` } as CSSProperties} />
       </div>
     </div>
   );
@@ -131,7 +136,7 @@ export function Rating({ value, defaultValue = 0, onChange, max = 5, readOnly, l
           return (
             <span key={i} className="mk-star">
               <Icon name="star" />
-              <span className="mk-star-fill" style={{ width: `${fill * 100}%` }}><Icon name="star" filled /></span>
+              <span className="mk-star-fill" style={{ '--fill': `${fill * 100}%` } as CSSProperties}><Icon name="star" filled /></span>
             </span>
           );
         })}

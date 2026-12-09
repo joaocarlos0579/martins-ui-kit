@@ -71,17 +71,13 @@ function initials(name: string) {
 
 /** Avatar circular com iniciais (`.avatar`). */
 export function Avatar({ name, text, tone = 'blue', size, className, style, ...rest }: AvatarProps) {
-  const toneStyle: CSSProperties =
-    tone === 'strong' ? { background: 'var(--blue-500)', color: '#fff' }
-      : tone === 'soft' ? { background: 'var(--blue-100)' } : {};
-  const sizeStyle: CSSProperties = size ? { width: size, height: size, fontSize: Math.round(size * 0.35) } : {};
   return (
     <div
-      className={cx('avatar', tone === 'accent' && 'acc', className)}
+      className={cx('avatar', tone === 'accent' && 'acc', tone === 'strong' && 'strong', tone === 'soft' && 'soft', !!size && 'is-sized', className)}
       role="img"
       aria-label={name}
       title={name}
-      style={{ ...toneStyle, ...sizeStyle, ...style }}
+      style={size ? { '--avatar-size': `${size}px`, ...style } as CSSProperties : style}
       {...rest}
     >
       {text ?? initials(name)}
@@ -122,13 +118,13 @@ export function Bars({ data, highlight, unit = '', height }: BarsProps) {
   const max = Math.max(...data.map((d) => d.value), 1);
   const hi = highlight ?? data.findIndex((d) => d.value === max);
   return (
-    <div className="bars" role="list" style={height ? { height } : undefined}>
+    <div className="bars" role="list" style={height ? { '--bars-h': `${height}px` } as CSSProperties : undefined}>
       {data.map((d, i) => (
         <i
           key={d.label}
           role="listitem"
           className={cx(i === hi && 'hi')}
-          style={{ height: `${(d.value / max) * 100}%` }}
+          style={{ '--h': `${(d.value / max) * 100}%` } as CSSProperties}
           title={`${d.label}: ${d.value} ${unit}`.trim()}
           aria-label={`${d.label}: ${d.value} ${unit}`.trim()}
         />

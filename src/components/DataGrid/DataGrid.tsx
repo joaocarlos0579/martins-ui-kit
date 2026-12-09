@@ -116,7 +116,7 @@ const TONE_ICON: Record<DataGridTone, Parameters<typeof Icon>[0]['name']> = {
 function StatusBadge({ s }: { s: DataGridStatus }) {
   return (
     <span className={cx('badge', 'nodot', s.tone === 'neutral' ? 'b-neutral' : `b-${s.tone}`)}>
-      <Icon name={s.icon ?? TONE_ICON[s.tone]} style={{ fontSize: 13 }} />{s.label}
+      <Icon name={s.icon ?? TONE_ICON[s.tone]} />{s.label}
     </span>
   );
 }
@@ -504,8 +504,8 @@ export function DataGrid<T>(props: DataGridProps<T>) {
             return (
               <td
                 key={c.key}
-                className={cx(tdClass(c), 'dg-td--inline', pending[ck] && 'is-dirty')}
-                style={ci === 0 && depth ? { paddingLeft: 16 + depth * 20 } : undefined}
+                className={cx(tdClass(c), 'dg-td--inline', pending[ck] && 'is-dirty', ci === 0 && depth > 0 && 'is-nested')}
+                style={ci === 0 && depth ? { '--depth': depth } as CSSProperties : undefined}
                 data-inline={ck}
               >
                 {inlineField(c, r, ck, lbl)}
@@ -517,8 +517,8 @@ export function DataGrid<T>(props: DataGridProps<T>) {
           return (
             <td
               key={c.key}
-              className={cx(tdClass(c), ed && 'dg-td--editable', open && 'is-editing')}
-              style={ci === 0 && depth ? { paddingLeft: 16 + depth * 20 } : undefined}
+              className={cx(tdClass(c), ed && 'dg-td--editable', open && 'is-editing', ci === 0 && depth > 0 && 'is-nested')}
+              style={ci === 0 && depth ? { '--depth': depth } as CSSProperties : undefined}
               data-cell={ed ? ck : undefined}
               tabIndex={ed && !open ? 0 : undefined}
               aria-label={ed && !open ? `${colName(c)}: ${displayText(c, r) || 'vazio'}. Enter para editar` : undefined}
@@ -561,7 +561,7 @@ export function DataGrid<T>(props: DataGridProps<T>) {
       return (
         <Fragment key={g.path}>
           <tr className="dg-group" data-depth={g.depth}>
-            <td colSpan={colCount} className="dg-group__cell" style={{ paddingLeft: 12 + g.depth * 20 }}>
+            <td colSpan={colCount} className="dg-group__cell" style={{ '--depth': g.depth } as CSSProperties}>
               <button type="button" className="dg-group__toggle" aria-expanded={open} onClick={() => toggleGroup(g.path)} aria-label={`${open ? 'Recolher' : 'Expandir'} grupo ${colName(g.column)}: ${g.label || '(vazio)'}`}>
                 <Icon name={open ? 'chevd' : 'chevr'} />
               </button>
@@ -618,7 +618,7 @@ export function DataGrid<T>(props: DataGridProps<T>) {
   const firstCol = visibleCols[0];
   const labelInFirst = !!firstCol && !aggOf(firstCol) && !firstCol.footer;
 
-  const wrapStyle: CSSProperties | undefined = maxHeight ? { maxHeight, overflowY: 'auto' } : undefined;
+  const wrapStyle = maxHeight !== undefined ? { '--dg-max-h': typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight } as CSSProperties : undefined;
 
   return (
     <div ref={rootRef} className={cx('dg', `dg--${density}`, cards && !state && 'dg--cards', maxHeight != null && 'dg--sticky', onBatchSave && (pendingCount > 0 || batchError) && 'has-batch', className)}>
@@ -707,7 +707,7 @@ export function DataGrid<T>(props: DataGridProps<T>) {
         </div>
       )}
 
-      <div className="dg-wrap" role="region" aria-label={`${label}: tabela`} tabIndex={0} style={wrapStyle}>
+      <div className={cx('dg-wrap', maxHeight !== undefined && 'has-max-h')} role="region" aria-label={`${label}: tabela`} tabIndex={0} style={wrapStyle}>
         <table className={cx('dg-table', striped && !rowTone && 'is-striped')} aria-busy={loading || undefined} aria-rowcount={state ? undefined : filtered.length + 1}>
           <caption className="mk-sr">{label}</caption>
           <thead>
@@ -738,9 +738,9 @@ export function DataGrid<T>(props: DataGridProps<T>) {
                   <th
                     key={c.key}
                     scope="col"
-                    className={cx('dg-th', `dg-th--${colType(c)}`, dragCol === c.key && 'is-drag')}
+                    className={cx('dg-th', `dg-th--${colType(c)}`, dragCol === c.key && 'is-drag', !!c.width && 'has-w')}
                     aria-sort={dir === 'asc' ? 'ascending' : dir === 'desc' ? 'descending' : sortable ? 'none' : undefined}
-                    style={c.width ? { minWidth: c.width } : undefined}
+                    style={c.width ? { '--col-w': typeof c.width === 'number' ? `${c.width}px` : c.width } as CSSProperties : undefined}
                     draggable={toolbar && canGroup(c)}
                     onDragStart={(e) => { e.dataTransfer.effectAllowed = 'copy'; e.dataTransfer.setData('text/plain', c.key); setDragCol(c.key); }}
                     onDragEnd={() => { setDragCol(null); setDropHot(false); }}
@@ -781,7 +781,7 @@ export function DataGrid<T>(props: DataGridProps<T>) {
           <tbody>
             {state === 'loading' && Array.from({ length: loadingRows }, (_, i) => (
               <tr key={i} className="dg-row dg-row--skeleton" aria-hidden>
-                {Array.from({ length: colCount }, (_, j) => <td key={j} className="dg-td"><span className="dg-skel" style={{ width: `${50 + ((i * 7 + j * 13) % 45)}%` }} /></td>)}
+                {Array.from({ length: colCount }, (_, j) => <td key={j} className="dg-td"><span className="dg-skel" style={{ '--skel-w': `${50 + ((i * 7 + j * 13) % 45)}%` } as CSSProperties} /></td>)}
               </tr>
             ))}
             {state && state !== 'loading' && stateRow(state)}

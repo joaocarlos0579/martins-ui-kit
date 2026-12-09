@@ -43,6 +43,34 @@ import { Button, Card, Stat, ToastProvider, useToast } from '@martins/ui-kit-rea
 Seções do kit que são referência visual e não viram componente (cores, tipografia, raio e espaçamento,
 sombras, botão gold, site e redes sociais, telas web/Windows/mobile) ficam em `demo/referencia.tsx` (as telas mobile usam `demo/mobile/kit.js`, `phones.js` e `phone.css`).
 
+## Mapa de componentes e customização
+
+Os 60 componentes estão mapeados em `src/components.map.ts` (exportado como `COMPONENT_MAP`). Para cada um, o mapa traz:
+- a classe raiz e as partes;
+- as variações (prop → valor → classe), os estados e as variáveis CSS de dado;
+- os componentes que ele usa e a seção do demo.
+
+A versão legível, com os tokens que cada componente usa, fica em `docs/mapa-de-componentes.md`, gerado por `npm run map:doc`.
+
+Regras que o kit segue:
+
+- **Sem estilo fixo no componente.** A aparência vem só de classes e tokens de `kit.css`. O `style` leva apenas dados em variáveis CSS
+  (ex.: `--avatar-size`, `--depth`, `--pct`), e o CSS decide como usá-los.
+- **Cores por papel.** O CSS dos componentes não tem cor fixa. Superfícies, texto sobre fundo forte, fundo de sobreposição e demais papéis
+  usam tokens (`--paper`, `--on-strong`, `--overlay`, `--text-3`...).
+- **Variação sempre com classe.** Toda variação tem classe, inclusive a padrão (ex.: `.mk-sz-md`, `.dg--md`), para um tema mudar só aquela.
+  Quando o kit não estiliza a variação à parte, a classe fica declarada como gancho vazio no CSS.
+
+Para customizar, carregue um CSS depois de `styles.css` que sobrescreva os tokens (todos os componentes acompanham) ou as classes do mapa.
+O tema Teal é o exemplo: liga a paleta do kit aos tokens dele e afina componente por componente.
+
+`npm run check:map` falha se:
+- algum componente exportado ficar fora do mapa;
+- uma classe do mapa não existir no CSS, ou o componente aplicar classe fora do mapa;
+- houver estilo ou cor fixa no componente ou no CSS dos componentes;
+- algum componente faltar no demo;
+- algum token de cor usado pelos componentes não tiver valor no tema Teal.
+
 ## Grade de dados (`DataGrid`)
 
 Para listas de cadastro e consulta. Recebe todas as linhas (`rows`) e faz no navegador:
@@ -78,6 +106,8 @@ Segundo visual para os mesmos componentes: paleta própria em verde-pinho (prim�
 Nunito e Poppins (fontes locais), bordas de 1px. Liga com `<html class="tk">` e o CSS
 `src/themes/teal/teal.css` (no pacote: `@martins/ui-kit-react/themes/teal.css`, carregado depois de `styles.css`).
 
+No demo principal, o seletor **Tema** do topo troca entre Martins e Teal em todas as seções.
+
 `npm run dev` → http://localhost:5174/teal.html: página da grade com o painel de propriedades (Seleção, Ativo,
 Ações, Edição inline, Tom por status, Listras, Totais e Densidade sm/md/lg), 30 produtos de despensa de exemplo e
 "Abrir em tela cheia" (`teal.html#/tela-cheia`).
@@ -89,4 +119,5 @@ Ações, Edição inline, Tom por status, Listras, Totais e Densidade sm/md/lg),
 - `demo/` — página de exemplos; `demo/demo.css` é o layout da página; `demo/mobile/` traz as telas mobile e o sprite de ícones (`kit.js`).
 - `image/` — logo (martim-pescador), variantes e animações SVG.
 - `src/themes/teal/` — tema Teal (CSS e fontes); `demo/teal/` — página do playground no tema Teal.
-- `scripts/copy-styles.mjs` — junta kit.css, type.css, react.css e datagrid.css em `dist/styles.css` e copia as fontes.
+- `scripts/copy-styles.mjs` — junta kit.css, type.css, react.css, datagrid.css e extras.css em `dist/styles.css` e copia as fontes.
+- `src/components.map.ts` — mapa dos componentes; `scripts/check-map.mjs` confere e gera `docs/mapa-de-componentes.md`.

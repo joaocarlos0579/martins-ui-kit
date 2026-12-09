@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useMemo, useState, type KeyboardEvent, type ReactNode, type CSSProperties } from 'react';
 import { cx } from '../cx';
 import { Icon, type IconName } from './Icon';
 import { useControlled } from './controlled';
@@ -108,7 +108,7 @@ export function Tree({
         >
           <div
             className={cx('mk-tree-row', sel === n.id && 'is-sel', n.disabled && 'is-disabled')}
-            style={{ paddingLeft: 8 + (level - 1) * 22 }}
+            style={{ '--level': level } as CSSProperties}
             onClick={() => { setFocus(n.id); if (!n.disabled) setSel(n.id); }}
           >
             <span

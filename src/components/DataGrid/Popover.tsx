@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../../cx';
 import { Icon, type IconName } from '../Icon';
@@ -87,7 +87,7 @@ export function Popover({ anchor, open, onClose, children, align = 'start', role
       role={role}
       aria-label={label}
       tabIndex={-1}
-      style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
+      style={{ '--pop-top': `${pos?.top ?? -9999}px`, '--pop-left': `${pos?.left ?? -9999}px` } as CSSProperties}
     >
       {children}
     </div>,
@@ -166,7 +166,7 @@ export function SidePanel({ open, onClose, title, children, footer, width = 440 
   if (!open) return null;
   return createPortal(
     <div className="dg-panel-bg" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div ref={box} className="dg-panel" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined} tabIndex={-1} style={{ width }}>
+      <div ref={box} className="dg-panel" role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined} tabIndex={-1} style={{ '--panel-w': typeof width === 'number' ? `${width}px` : width } as CSSProperties}>
         <header className="dg-panel__hd">
           <b className="t-h3">{title}</b>
           <button type="button" className="btn btn-ghost btn-sm btn-icon" aria-label="Fechar" title="Fechar" onClick={onClose}>

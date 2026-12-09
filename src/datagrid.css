@@ -11,7 +11,7 @@
 .dg-legend__lbl{font-size:12px;font-weight:600;color:var(--text-2)}
 
 /* ---------- barra de ferramentas ---------- */
-.dg-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border-radius:var(--r-lg);background:#fff;border:2px solid var(--card-bd);box-shadow:var(--sh1);transition:border-color .15s,background .15s}
+.dg-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border-radius:var(--r-lg);background:var(--paper);border:2px solid var(--card-bd);box-shadow:var(--sh1);transition:border-color .15s,background .15s}
 .dg-toolbar.is-drop,.dg-groupbar.is-drop{border-color:var(--accent);background:var(--orange-100)}
 .dg-toolbar__start{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1;min-width:0}
 .dg-toolbar__end{display:flex;align-items:center;gap:8px}
@@ -24,9 +24,9 @@
 .dg-chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dg-chip button{width:24px;height:24px;border-radius:50%;border:0;background:transparent;display:grid;place-content:center;cursor:pointer;color:inherit;padding:0}
 .dg-chip button:hover{background:var(--blue-200)}
-.dg-chip--group{background:var(--blue-700);color:#fff}
-.dg-chip--group button:hover{background:rgba(255,255,255,.2)}
-.dg-btn-group{display:inline-flex;border:2px solid var(--blue-200);border-radius:var(--r-md);overflow:hidden;background:#fff}
+.dg-chip--group{background:var(--blue-700);color:var(--on-strong)}
+.dg-chip--group button:hover{background:var(--on-strong-line)}
+.dg-btn-group{display:inline-flex;border:2px solid var(--blue-200);border-radius:var(--r-md);overflow:hidden;background:var(--paper)}
 .dg-btn-group .dg-icon-btn{border-radius:0;width:40px;height:40px}
 .dg-btn-group .dg-icon-btn+.dg-icon-btn{border-left:2px solid var(--blue-200)}
 
@@ -42,7 +42,7 @@
 .dg-icon-btn:disabled,.dg-icon-btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
 
 /* ---------- tabela ---------- */
-.dg-wrap{overflow-x:auto;border-radius:var(--r-lg);background:#fff;border:2px solid var(--card-bd);box-shadow:var(--sh2)}
+.dg-wrap{overflow-x:auto;border-radius:var(--r-lg);background:var(--paper);border:2px solid var(--card-bd);box-shadow:var(--sh2)}
 .dg-wrap:focus-visible{outline:3px solid var(--blue-300);outline-offset:2px}
 .dg-table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--dg-font);min-width:640px}
 .dg-th{background:var(--blue-100);text-align:left;padding:var(--dg-pad-y) var(--dg-pad-x);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-700);font-weight:600;white-space:nowrap;vertical-align:middle;border-bottom:2px solid var(--blue-200)}
@@ -54,7 +54,7 @@
 .dg-sort{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 6px;margin:-4px -6px;border-radius:var(--r-sm);font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .dg-sort:hover{background:var(--blue-200)}
 .dg-sort__ico{font-size:14px;opacity:.45}
-.dg-sort__ico.is-on{opacity:1;color:#B8480C}
+.dg-sort__ico.is-on{opacity:1;color:var(--accent-text)}
 .dg-filter-btn{width:26px;height:26px;margin-left:6px;display:inline-grid;place-content:center;border:0;background:transparent;border-radius:var(--r-sm);color:var(--blue-700);opacity:.5;cursor:pointer;padding:0;font-size:13px}
 .dg-filter-btn:hover{opacity:1;background:var(--blue-200)}
 .dg-filter-btn.is-on{opacity:1;background:var(--accent);color:var(--text)}
@@ -73,7 +73,7 @@ tbody tr:first-child .dg-td{border-top:0}
 .dg-row.is-clickable{cursor:pointer}
 .dg-row:hover .dg-td{background:var(--blue-50)}
 .dg-row:focus-visible{outline:3px solid var(--blue-300);outline-offset:-3px}
-.dg-table.is-striped .dg-row.is-odd .dg-td{background:#F7FBFE}
+.dg-table.is-striped .dg-row.is-odd .dg-td{background:var(--row-stripe)}
 .dg-row.is-selected .dg-td{background:var(--blue-100)}
 .dg-row.is-inactive .dg-td:not(.dg-cmd){color:var(--text-2)}
 .dg-row.is-inactive .dg-td:not(.dg-cmd) .badge{opacity:.75}
@@ -90,7 +90,7 @@ tbody tr:first-child .dg-td{border-top:0}
 .dg-check{gap:0}
 .dg-check input{width:20px;height:20px}
 .check input:indeterminate{background:var(--primary);border-color:var(--primary)}
-.check input:indeterminate::after{content:"";width:10px;height:2.5px;background:#fff;border-radius:2px}
+.check input:indeterminate::after{content:"";width:10px;height:2.5px;background:var(--paper);border-radius:2px}
 .check input:disabled{opacity:.4;cursor:not-allowed}
 .dg-switch{width:38px;height:22px;vertical-align:middle}
 .dg-switch input::after{width:16px;height:16px}
@@ -127,30 +127,30 @@ tbody tr:first-child .dg-td{border-top:0}
 .dg-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .dg-sizes{display:flex;align-items:center;gap:4px}
 .dg-sizes__lbl{margin-right:6px;font-weight:600}
-.dg-sizes__btn{min-width:40px;height:32px;padding:0 10px;border-radius:var(--r-sm);border:2px solid var(--blue-200);background:#fff;font-weight:600;font-size:13px;color:var(--text);cursor:pointer}
-.dg-sizes__btn.is-on{background:var(--blue-700);border-color:var(--blue-700);color:#fff}
+.dg-sizes__btn{min-width:40px;height:32px;padding:0 10px;border-radius:var(--r-sm);border:2px solid var(--blue-200);background:var(--paper);font-weight:600;font-size:13px;color:var(--text);cursor:pointer}
+.dg-sizes__btn.is-on{background:var(--blue-700);border-color:var(--blue-700);color:var(--on-strong)}
 .dg-sizes__btn:disabled{opacity:.45;cursor:not-allowed}
 .dg-sizes-select{display:none;width:auto;height:36px}
 .dg-pager__nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .dg-pager__sum{margin-right:8px;font-weight:600}
 .dg-page{min-width:32px;height:32px;padding:0 6px;display:inline-grid;place-content:center;border-radius:var(--r-sm);border:0;background:transparent;font-weight:600;font-size:13px;color:var(--text);cursor:pointer}
 .dg-page:hover:not(:disabled):not(.dg-page--gap){background:var(--blue-100)}
-.dg-page.is-on{background:var(--blue-700);color:#fff}
+.dg-page.is-on{background:var(--blue-700);color:var(--on-strong)}
 .dg-page:disabled{opacity:.35;cursor:default}
 .dg-page--gap{cursor:default;color:var(--text-2)}
 
 /* ---------- barra de ações em massa ---------- */
-.dg-bulk{position:fixed;z-index:900;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;background:var(--blue-900);color:#fff;border-radius:var(--r-lg);box-shadow:var(--sh3);max-width:calc(100vw - 32px);animation:dg-up .18s ease-out}
+.dg-bulk{position:fixed;z-index:900;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;background:var(--blue-900);color:var(--on-strong);border-radius:var(--r-lg);box-shadow:var(--sh3);max-width:calc(100vw - 32px);animation:dg-up .18s ease-out}
 @keyframes dg-up{from{opacity:0;transform:translate(-50%,10px)}}
 .dg-bulk__info{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
 .dg-bulk__all{border:0;background:0;padding:0;color:var(--orange-500);font-weight:600;font-size:13px;cursor:pointer;text-align:left;text-decoration:underline}
 .dg-bulk__actions{display:flex;gap:8px;flex-wrap:wrap}
-.dg-bulk__div{width:1.5px;align-self:stretch;background:rgba(255,255,255,.2)}
-.dg-bulk .dg-icon-btn{color:#fff}
-.dg-bulk .dg-icon-btn:hover{background:rgba(255,255,255,.15)}
+.dg-bulk__div{width:1.5px;align-self:stretch;background:var(--on-strong-line)}
+.dg-bulk .dg-icon-btn{color:var(--on-strong)}
+.dg-bulk .dg-icon-btn:hover{background:var(--on-strong-hover)}
 
 /* ---------- popover, menu, filtro ---------- */
-.dg-pop{position:fixed;z-index:1200;background:#fff;border-radius:var(--r-md);box-shadow:var(--sh3);border:2px solid var(--card-bd);min-width:200px;animation:mk-pop .14s ease-out}
+.dg-pop{position:fixed;z-index:1200;background:var(--paper);border-radius:var(--r-md);box-shadow:var(--sh3);border:2px solid var(--card-bd);min-width:200px;animation:mk-pop .14s ease-out}
 .dg-pop:focus{outline:0}
 .dg-menu{padding:6px}
 .dg-menu__item{display:flex;align-items:center;gap:10px;width:100%;height:38px;padding:0 12px;border:0;background:transparent;border-radius:var(--r-sm);font:inherit;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;text-align:left}
@@ -176,8 +176,8 @@ tbody tr:first-child .dg-td{border-top:0}
 .dg-filter__ft{display:flex;align-items:center;gap:6px;padding:10px 14px;border-top:1.5px solid var(--blue-100)}
 
 /* ---------- painel lateral ---------- */
-.dg-panel-bg{position:fixed;inset:0;z-index:1000;background:rgba(18,50,74,.45);display:flex;justify-content:flex-end;animation:mk-fade .15s ease-out}
-.dg-panel{background:#fff;height:100%;max-width:100vw;display:flex;flex-direction:column;box-shadow:var(--sh3);border-radius:var(--r-xl) 0 0 var(--r-xl);animation:dg-slide .2s ease-out}
+.dg-panel-bg{position:fixed;inset:0;z-index:1000;background:var(--overlay);display:flex;justify-content:flex-end;animation:mk-fade .15s ease-out}
+.dg-panel{background:var(--paper);height:100%;max-width:100vw;display:flex;flex-direction:column;box-shadow:var(--sh3);border-radius:var(--r-xl) 0 0 var(--r-xl);animation:dg-slide .2s ease-out}
 .dg-panel:focus{outline:0}
 @keyframes dg-slide{from{transform:translateX(24px);opacity:0}}
 .dg-panel__hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 12px;border-bottom:1.5px solid var(--blue-100)}
@@ -198,14 +198,14 @@ tbody tr:first-child .dg-td{border-top:0}
 .dg-cc__item.is-drag{opacity:.4}
 .dg-cc__item.is-before::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;border-radius:2px;background:var(--accent)}
 .dg-cc__grip{color:var(--text-2);flex:none}
-.dg-cc__lvl{width:20px;height:20px;border-radius:50%;background:var(--blue-700);color:#fff;font-size:11px;display:grid;place-content:center;flex:none}
+.dg-cc__lvl{width:20px;height:20px;border-radius:50%;background:var(--blue-700);color:var(--on-strong);font-size:11px;display:grid;place-content:center;flex:none}
 .dg-cc__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dg-cc__btns{display:flex}
 .dg-cc__btns .dg-icon-btn{width:28px;height:28px;font-size:14px}
 
 /* ---------- cards (celular) ---------- */
 .dg-cards{display:none;list-style:none;padding:0;margin:0;flex-direction:column;gap:10px}
-.dg-card{background:#fff;border-radius:var(--r-lg);border:2px solid var(--card-bd);box-shadow:var(--sh1);overflow:hidden}
+.dg-card{background:var(--paper);border-radius:var(--r-lg);border:2px solid var(--card-bd);box-shadow:var(--sh1);overflow:hidden}
 .dg-card.is-selected{border-color:var(--blue-500)}
 .dg-card.is-inactive .dg-card__body{color:var(--text-2)}
 .dg-card__body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
@@ -237,12 +237,12 @@ tbody tr:first-child .dg-td{border-top:0}
 
 /* ---------- edição de célula ---------- */
 .dg-td--editable{cursor:text;position:relative}
-.dg-td--editable:not(.is-editing):hover{background:#fff!important;box-shadow:inset 0 0 0 2px var(--blue-300)}
+.dg-td--editable:not(.is-editing):hover{background:var(--paper)!important;box-shadow:inset 0 0 0 2px var(--blue-300)}
 .dg-td--editable:focus-visible{outline:3px solid var(--blue-300);outline-offset:-3px}
 .dg-td__pen{font-size:13px;margin-left:6px;color:var(--blue-500);opacity:0;vertical-align:-2px}
 .dg-td--number .dg-td__pen{margin-left:0;margin-right:6px;float:left;margin-top:3px}
 .dg-td--editable:hover .dg-td__pen,.dg-td--editable:focus-visible .dg-td__pen{opacity:1}
-.dg-td.is-editing{padding-top:4px;padding-bottom:4px;background:#fff!important;box-shadow:inset 0 0 0 2px var(--blue-500)}
+.dg-td.is-editing{padding-top:4px;padding-bottom:4px;background:var(--paper)!important;box-shadow:inset 0 0 0 2px var(--blue-500)}
 .dg-editor{display:flex;flex-direction:column;gap:4px;min-width:180px;text-align:left}
 .dg-editor--date{min-width:230px}
 .dg-editor__row{display:flex;align-items:center;gap:2px}
@@ -259,7 +259,7 @@ tbody tr:first-child .dg-td{border-top:0}
 .dg-td--number .dg-inline__field{text-align:right}
 .dg-td--inline.is-dirty .dg-inline__field{border-color:var(--blue-500);background:var(--blue-50)}
 .dg-inline__field.is-error{border-color:var(--danger-500)!important}
-.dg-batch{position:fixed;z-index:900;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 12px 10px 18px;background:#fff;border:2px solid var(--card-bd);border-radius:var(--r-lg);box-shadow:var(--sh3);max-width:calc(100vw - 32px);animation:dg-up .18s ease-out}
+.dg-batch{position:fixed;z-index:900;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 12px 10px 18px;background:var(--paper);border:2px solid var(--card-bd);border-radius:var(--r-lg);box-shadow:var(--sh3);max-width:calc(100vw - 32px);animation:dg-up .18s ease-out}
 .dg-batch__info{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dg-batch__info b{white-space:nowrap}
 .dg-batch__err{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--danger-800)}
@@ -269,3 +269,22 @@ tbody tr:first-child .dg-td{border-top:0}
   .dg-batch{left:0;right:0;bottom:0;transform:none;max-width:none;border-radius:var(--r-xl) var(--r-xl) 0 0;flex-wrap:wrap;animation:none}
   .dg.has-batch .dg-bulk{bottom:120px}
 }
+
+/* ==========================================================
+   Medidas mapeadas: a grade passa só variáveis de dado.
+   ========================================================== */
+.dg-wrap.has-max-h{max-height:var(--dg-max-h);overflow-y:auto}
+.dg-th.has-w{min-width:var(--col-w)}
+.dg-td.is-nested{padding-left:calc(16px + var(--depth,0) * 20px)}
+.dg-group__cell{padding-left:calc(12px + var(--depth,0) * 20px)}
+.dg-skel{width:var(--skel-w,100%)}
+.dg-pop{top:var(--pop-top,-9999px);left:var(--pop-left,-9999px)}
+.dg-panel{width:var(--panel-w,440px)}
+.dg .badge .i{font-size:13px}
+/* ganchos de customização: o kit não estiliza à parte, um tema pode */
+.dg--md{}               /* densidade média (as outras ajustam --dg-pad-*) */
+.dg-td--text{} .dg-td--status{} .dg-th--text{} .dg-th--id{} .dg-th--date{} .dg-th--status{}  /* tipos de coluna sem regra própria */
+.dg-editor--text{} .dg-editor--select{}  /* editores de célula sem regra própria */
+.dg-export{}            /* botão Exportar da barra */
+.dg-row--skeleton{}     /* linha de espera enquanto carrega */
+.dg-bulk__close{}       /* botão que limpa a seleção na barra de ações em massa */

@@ -81,7 +81,7 @@ export function ColumnPanel<T>({ open, onClose, columns, state, defaults, onAppl
       footer={(
         <>
           <button type="button" className="btn btn-ghost" onClick={() => setDraft(defaults)}><Icon name="refresh" />Restaurar padrão</button>
-          <span style={{ flex: 1 }} />
+          <span className="mk-spacer" />
           <button type="button" className="btn btn-ghost" onClick={onClose}>Cancelar</button>
           <button type="button" className="btn btn-primary" onClick={() => { onApply(draft); onClose(); }}>Aplicar</button>
         </>

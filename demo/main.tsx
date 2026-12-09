@@ -5,6 +5,8 @@ import '../src/styles/type.css';
 import '../src/react.css';
 import '../src/datagrid.css';
 import '../src/extras.css';
+// Tema Teal: só vale com <html class="tk">, ligado pelo seletor de tema do topo.
+import '../src/themes/teal/teal.css';
 import './demo.css';
 import { App } from './App';
 import { ToastProvider } from '../src';

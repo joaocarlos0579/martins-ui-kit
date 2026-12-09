@@ -143,7 +143,7 @@ export function RateDialog({
     <Modal
       open={open}
       onClose={cancel}
-      style={{ maxWidth: 640, position: 'relative' }}
+      className="mk-rate-modal"
       title={<span className="mk-rate-title"><span className="mk-rate-ico"><Icon name="exchange" /></span>Cotação {ofThe(currency)}</span>}
       actions={
         <>

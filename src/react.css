@@ -21,8 +21,8 @@
 /* abas e paginação com <button> nativo (kit.css estiliza <a>) */
 .tabs button{background:0;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px;font-weight:600;font-size:12px;color:var(--text-2);cursor:pointer;text-transform:uppercase;letter-spacing:.18em}
 .tabs button[aria-selected="true"]{color:var(--blue-700);border-color:var(--accent)}
-.pager button{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-content:center;font-weight:600;font-size:14px;background:#fff;color:var(--text);border:2px solid var(--blue-200);cursor:pointer;padding:0}
-.pager button[aria-current="page"]{background:var(--blue-700);border-color:var(--blue-700);color:#fff}
+.pager button{width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-content:center;font-weight:600;font-size:14px;background:var(--paper);color:var(--text);border:2px solid var(--blue-200);cursor:pointer;padding:0}
+.pager button[aria-current="page"]{background:var(--blue-700);border-color:var(--blue-700);color:var(--on-strong)}
 .pager button:disabled{opacity:.45;cursor:default}
 .pager .mk-gap{width:36px;height:36px;display:grid;place-content:center;color:var(--text-2)}
 .crumbs ol{display:flex;align-items:center;gap:8px;list-style:none;padding:0;flex-wrap:wrap}
@@ -63,9 +63,9 @@
 .dg-pop.mk-calp-pop{min-width:0;overflow:hidden}
 .mk-calp{display:flex;font-size:14px;color:var(--text)}
 .mk-calp-chips{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px;border-right:1px solid var(--blue-100);min-width:140px}
-.mk-calp-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid var(--blue-200);border-radius:var(--r-pill);background:#fff;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;white-space:nowrap}
+.mk-calp-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid var(--blue-200);border-radius:var(--r-pill);background:var(--paper);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;white-space:nowrap}
 .mk-calp-chip:hover:not(:disabled){background:var(--blue-50);border-color:var(--blue-300)}
-.mk-calp-chip.is-on{background:var(--blue-700);border-color:var(--blue-700);color:#fff}
+.mk-calp-chip.is-on{background:var(--blue-700);border-color:var(--blue-700);color:var(--on-strong)}
 .mk-calp-chip:disabled{opacity:.4;cursor:default}
 .mk-kbd{display:inline-grid;place-content:center;min-width:18px;height:18px;padding:0 4px;border:1px solid var(--blue-200);border-bottom-width:2px;border-radius:4px;background:var(--blue-50);font:600 11px/1 ui-monospace,Consolas,monospace;color:var(--text-2)}
 .mk-calp-main{display:flex;flex-direction:column;min-width:0}
@@ -82,7 +82,7 @@
 .mk-cal-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .mk-cal-nav{width:34px;height:34px;flex-shrink:0;display:grid;place-content:center;padding:0;border:0;border-radius:var(--r-sm);background:0;color:var(--text);font-size:18px;cursor:pointer}
 .mk-cal-nav:hover{background:var(--blue-50)}
-.mk-cal-title{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--blue-200);border-radius:var(--r-sm);background:#fff;font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;cursor:pointer}
+.mk-cal-title{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--blue-200);border-radius:var(--r-sm);background:var(--paper);font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;cursor:pointer}
 .mk-cal-title .i{font-size:14px;color:var(--text-2)}
 .mk-cal-title:hover{border-color:var(--blue-300);background:var(--blue-50)}
 .mk-cal-grid{border-collapse:collapse}
@@ -90,9 +90,9 @@
 .mk-cal-grid td{padding:2px 0;text-align:center}
 .mk-cal-day{width:36px;height:36px;display:inline-grid;place-content:center;padding:0;border:2px solid transparent;border-radius:50%;background:0;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums;cursor:pointer}
 .mk-cal-day:hover:not(:disabled){background:var(--blue-50)}
-.mk-cal-day.is-out{color:#8AA0B3}
+.mk-cal-day.is-out{color:var(--text-3)}
 .mk-cal-day.is-today{border-color:var(--blue-500)}
-.mk-cal-day.is-sel,.mk-cal-day.is-sel:hover:not(:disabled){background:var(--blue-700);border-color:var(--blue-700);color:#fff;font-weight:700}
+.mk-cal-day.is-sel,.mk-cal-day.is-sel:hover:not(:disabled){background:var(--blue-700);border-color:var(--blue-700);color:var(--on-strong);font-weight:700}
 .mk-cal-day:disabled{opacity:.35;cursor:default}
 /* faixa do período: fundo contínuo na célula, meia-faixa nas pontas */
 .mk-cal-grid td.in-range{background:var(--blue-100)}
@@ -102,7 +102,7 @@
 .mk-cal-cell{height:44px;border:1px solid transparent;border-radius:var(--r-sm);background:0;font-size:14px;color:var(--text);cursor:pointer}
 .mk-cal-cell:hover:not(:disabled){background:var(--blue-50)}
 .mk-cal-cell.is-today{border-color:var(--blue-300)}
-.mk-cal-cell.is-sel,.mk-cal-cell.is-sel:hover:not(:disabled){background:var(--blue-700);border-color:var(--blue-700);color:#fff;font-weight:700}
+.mk-cal-cell.is-sel,.mk-cal-cell.is-sel:hover:not(:disabled){background:var(--blue-700);border-color:var(--blue-700);color:var(--on-strong);font-weight:700}
 .mk-cal-cell:disabled{opacity:.35;cursor:default}
 .mk-calp-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:auto;padding:10px 14px;border-top:1px solid var(--blue-100)}
 
@@ -113,12 +113,12 @@
 .mk-spin-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
 .mk-spin-btn{width:40px;height:28px;display:grid;place-content:center;padding:0;border:0;border-radius:var(--r-sm);background:0;color:var(--text);font-size:18px;cursor:pointer}
 .mk-spin-btn:hover{background:var(--blue-50)}
-.mk-spin-input{width:54px;height:48px;padding:0;border:2px solid var(--blue-200);border-radius:var(--r-md);background:#fff;outline:0;text-align:center;font-size:22px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
-.mk-spin-input:focus{border-color:var(--blue-500);box-shadow:0 0 0 4px rgba(75,163,227,.22)}
+.mk-spin-input{width:54px;height:48px;padding:0;border:2px solid var(--blue-200);border-radius:var(--r-md);background:var(--paper);outline:0;text-align:center;font-size:22px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.mk-spin-input:focus{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--focus-glow)}
 .mk-time-sep{padding-top:20px;font-size:22px;font-weight:700;color:var(--text-2)}
 .mk-ampm{display:flex;flex-direction:column;gap:4px;margin-left:8px;padding-top:20px}
-.mk-ampm button{width:46px;height:32px;border:1px solid var(--blue-200);border-radius:var(--r-sm);background:#fff;font-size:13px;font-weight:700;color:var(--text);cursor:pointer}
-.mk-ampm button[aria-pressed="true"]{background:var(--blue-700);border-color:var(--blue-700);color:#fff}
+.mk-ampm button{width:46px;height:32px;border:1px solid var(--blue-200);border-radius:var(--r-sm);background:var(--paper);font-size:13px;font-weight:700;color:var(--text);cursor:pointer}
+.mk-ampm button[aria-pressed="true"]{background:var(--blue-700);border-color:var(--blue-700);color:var(--on-strong)}
 
 /* moeda */
 .mk-money{position:relative}
@@ -150,8 +150,8 @@
 .mk-cur-list code{font:700 11px/1 ui-monospace,Consolas,monospace;color:var(--text-2)}
 .mk-cur-sym{font-size:13px;color:var(--text-2)}
 .mk-cur-list li[aria-selected="true"]{background:var(--blue-50)}
-.mk-cur-list li.is-current{background:var(--blue-700);color:#fff}
-.mk-cur-list li.is-current code,.mk-cur-list li.is-current .mk-cur-sym{color:#D6E9F8}
+.mk-cur-list li.is-current{background:var(--blue-700);color:var(--on-strong)}
+.mk-cur-list li.is-current code,.mk-cur-list li.is-current .mk-cur-sym{color:var(--on-strong-muted)}
 .mk-cur-list li.is-current[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--blue-300)}
 .mk-cur-empty{display:flex;align-items:center;justify-content:center;gap:8px;padding:24px 8px;font-size:14px;color:var(--text-2)}
 
@@ -168,7 +168,7 @@
 .mk-rate-diagram>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .mk-rate-lbl{font-size:12px;color:var(--text-2)}
 .mk-rate-diagram b{font-size:17px;font-variant-numeric:tabular-nums}
-.mk-rate-diagram b.is-muted{color:#8AA0B3}
+.mk-rate-diagram b.is-muted{color:var(--text-3)}
 .mk-rate-arrow{font-size:20px;color:var(--text-2)}
 @media (max-width:480px){.mk-rate-fields{grid-template-columns:1fr}.mk-rate{gap:16px}.mk-rate-diagram{gap:12px}}
 
@@ -196,5 +196,57 @@
   .mk-calp--datetime .mk-time{border-left:0;border-top:1px solid var(--blue-100)}
   .mk-cal-day{width:44px;height:44px}
   .mk-cal-grid th{width:46px}
-  .mk-calp-foot{position:sticky;bottom:0;background:#fff}
+  .mk-calp-foot{position:sticky;bottom:0;background:var(--paper)}
 }
+
+/* ==========================================================
+   Variações e medidas mapeadas. Os componentes não têm estilo fixo:
+   passam só classes e variáveis de dado (--avatar-size, --h, --col-w...).
+   Tema que quiser mudar um componente sobrescreve as regras abaixo.
+   ========================================================== */
+/* Avatar */
+.avatar.strong{background:var(--blue-500);color:var(--white)}
+.avatar.soft{background:var(--blue-100)}
+.avatar.is-sized{width:var(--avatar-size);height:var(--avatar-size);font-size:calc(var(--avatar-size) * .35)}
+/* Bars: --bars-h é a altura do gráfico; --h, a de cada barra */
+.bars{display:flex;align-items:flex-end;gap:10px;height:var(--bars-h,120px)}
+.bars i{flex:1;height:var(--h,0);border-radius:8px 8px 4px 4px;background:var(--blue-300)}
+.bars i.hi{background:var(--accent)}
+/* Badge com ícone */
+.badge .i{font-size:12px}
+/* Toast: cor do ponto por tom */
+.toast.t-success .dot{background:var(--success-500)}
+.toast.t-danger .dot{background:var(--danger-500)}
+.toast.t-info .dot{background:var(--blue-300)}
+.toast.t-warning .dot{background:var(--warning-500)}
+/* Modal: ilustração por tom e diálogo largo da cotação */
+.modal .ill-danger{background:var(--danger-100);color:var(--danger-800)}
+.modal .ill-warning{background:var(--warning-100);color:var(--warning-800)}
+.modal .ill-success{background:var(--success-100);color:var(--success-800)}
+.modal .ill-info{background:var(--info-100);color:var(--info-800)}
+.mk-overlay .modal.mk-rate-modal{max-width:640px;position:relative}
+.mk-rate-at{min-width:0}
+/* Tooltip escondido com Esc */
+.tip>span[role="tooltip"].is-hidden{opacity:0;visibility:hidden}
+/* RadioGroup */
+.mk-radio-group{display:flex;flex-wrap:wrap;gap:20px}
+.mk-radio-group.is-column{flex-direction:column;gap:12px}
+/* Table: alinhamento, largura de coluna e linha vazia */
+.tbl .is-left{text-align:left}
+.tbl .is-center{text-align:center}
+.tbl .is-right{text-align:right}
+.tbl th.has-w{width:var(--col-w)}
+.tbl td.mk-tbl-empty{text-align:center;color:var(--text-2)}
+/* NumberInput: espaço do sufixo (--suffix-len = quantidade de caracteres) */
+.mk-num.has-suffix .input{padding-right:calc(54px + var(--suffix-len) * 1ch)}
+/* espaçador flexível (barras de ferramenta e painéis) */
+.mk-spacer{flex:1}
+
+/* ganchos de customização: classes que o componente sempre aplica e que o kit não estiliza
+   (o visual padrão vem da classe raiz). Um tema pode usá-las para mudar só aquela variação. */
+.mk-calp-arrow{}            /* seta entre as datas do período no Calendar */
+.mk-calp-blocks.is-two{}    /* Calendar com dois meses lado a lado */
+.mk-time.has-seconds{}      /* seletor de hora com segundos */
+.mk-calp--date{} .mk-calp--month{} .mk-calp--range{} .mk-calp--time{}  /* modos do Calendar (datetime tem regra própria) */
+.mk-sz-md{}                 /* tamanho médio (padrão) dos campos DateTimeInput, MoneyInput e NumberInput */
+.mk-radio-group.is-row{}    /* RadioGroup na horizontal (padrão) */

@@ -53,7 +53,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 export function Badge({ tone = 'neutral', noDot, icon, className, children, ...rest }: BadgeProps) {
   return (
     <span className={cx('badge', tone === 'gold' ? 'badge-gold' : `b-${tone}`, (noDot || icon) && 'nodot', className)} {...rest}>
-      {icon && <Icon name={icon} style={{ fontSize: 12 }} />}
+      {icon && <Icon name={icon} />}
       {children}
     </span>
   );
@@ -113,12 +113,7 @@ export function Progress({ value, tone = 'blue', size = 'md', label, className, 
 
 export type ToastTone = 'success' | 'danger' | 'info' | 'warning';
 
-const TOAST_DOT: Record<ToastTone, { bg: string; icon: IconName }> = {
-  success: { bg: 'var(--success-500)', icon: 'check' },
-  danger: { bg: 'var(--danger-500)', icon: 'x' },
-  info: { bg: 'var(--blue-300)', icon: 'info' },
-  warning: { bg: 'var(--warning-500)', icon: 'alert' },
-};
+const TOAST_ICON: Record<ToastTone, IconName> = { success: 'check', danger: 'x', info: 'info', warning: 'alert' };
 
 export interface ToastProps {
   tone?: ToastTone;
@@ -130,10 +125,9 @@ export interface ToastProps {
 
 /** Aviso rápido (`.toast`). Para exibir em pilha, use `ToastProvider` e `useToast`. */
 export function Toast({ tone = 'success', children, action, className }: ToastProps) {
-  const d = TOAST_DOT[tone];
   return (
-    <div className={cx('toast', className)}>
-      <span className="dot" style={{ background: d.bg }}><Icon name={d.icon} /></span>
+    <div className={cx('toast', `t-${tone}`, className)}>
+      <span className="dot"><Icon name={TOAST_ICON[tone]} /></span>
       {children}
       {action && <button type="button" className="btn btn-ghost btn-sm" onClick={action.onClick}>{action.label}</button>}
     </div>

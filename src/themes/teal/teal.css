@@ -394,3 +394,64 @@ html.tk .mk-num-btns button{border-radius:var(--tk-r-sm);background:var(--tk-bg-
 html.tk .mk-num-btns button:hover:not(:disabled){background:var(--tk-bg-high);color:var(--tk-fg)}
 html.tk :is(.mk-adorn-btn,.mk-calp button,.mk-cur-btn,.mk-rate-btn,.mk-rate-x,.mk-num-btns button):focus-visible{outline:0;box-shadow:var(--tk-focus)}
 @media (max-width:768px){html.tk .mk-calp-foot{background:var(--tk-bg-lowest)}}
+
+/* ==========================================================
+   Cobertura total: a paleta e os papéis de cor do kit apontam para os tokens Teal.
+   Assim todo componente que usa variáveis do kit (inclusive os que não têm revestimento
+   próprio acima) já nasce no tema. Os revestimentos específicos continuam valendo.
+   ========================================================== */
+html.tk{
+  --blue-50:var(--tk-bg-low); --blue-100:var(--tk-bg); --blue-200:var(--tk-border); --blue-300:var(--tk-primary-subtle);
+  --blue-500:var(--tk-tertiary); --blue-700:var(--tk-primary); --blue-900:var(--tk-fg);
+  --orange-100:var(--tk-warning-subtle); --orange-500:var(--tk-secondary); --orange-600:var(--tk-secondary-strong);
+  --yellow-500:var(--tk-secondary); --yellow-600:var(--tk-secondary-strong);
+  --success-100:var(--tk-success-subtle); --success-500:var(--tk-success); --success-800:var(--tk-success-fg);
+  --warning-100:var(--tk-warning-subtle); --warning-500:var(--tk-warning); --warning-800:var(--tk-warning-fg);
+  --danger-100:var(--tk-error-subtle); --danger-500:var(--tk-error); --danger-600:var(--tk-error-strong); --danger-800:var(--tk-error-fg);
+  --info-100:var(--tk-info-subtle); --info-500:var(--tk-info); --info-800:var(--tk-info-fg);
+  --surface:var(--tk-bg); --border:var(--tk-border); --accent-hover:var(--tk-secondary-strong);
+  /* papéis de cor dos componentes */
+  --paper:var(--tk-bg-lowest); --on-strong:var(--tk-on-primary); --on-strong-muted:var(--tk-border-soft);
+  --overlay:var(--tk-overlay); --text-3:var(--tk-fg-highest); --focus-glow:rgba(15,92,87,.18);
+  --danger-50:var(--tk-error-subtle); --row-stripe:var(--tk-bg-low); --accent-text:var(--tk-warning-fg);
+  --on-strong-line:rgba(234,246,244,.2); --on-strong-hover:rgba(234,246,244,.15); --on-strong-track:rgba(234,246,244,.3);
+}
+
+/* ---------- componentes do kit sem revestimento próprio: bordas de 1px e raios do tema ---------- */
+html.tk :is(.card,.table-wrap,.mk-acc,.mk-list.is-bordered,.mk-fieldset){border-width:1px;border-color:var(--tk-border);box-shadow:var(--tk-shadow-sm)}
+html.tk :is(.mk-acc-item+.mk-acc-item,.mk-list.is-divided>.mk-list-item+.mk-list-item,.tbl td,.mk-drawer-hd,.mk-drawer-ft){border-width:1px;border-color:var(--tk-border-soft)}
+html.tk :is(.mk-divider,.mk-divider-l::before,.mk-divider-l::after){border-top-width:1px;border-top-color:var(--tk-border)}
+html.tk .tbl th{background:var(--tk-bg-low);color:var(--tk-fg-high);font-weight:600}
+html.tk .tabs a,html.tk .tabs button{letter-spacing:0;text-transform:none;font-size:14px}
+html.tk .avatar-grp .avatar{border-color:var(--tk-bg-lowest)}
+
+/* ---------- campos complementares: senha, cor, envio, etiquetas, lista com busca ---------- */
+html.tk :is(.mk-color-sw,.mk-files li,.mk-combo-check,.mk-step-n){border-width:1px}
+html.tk .mk-color-sw{border-color:var(--tk-border);border-radius:var(--tk-r-md)}
+html.tk .mk-color-pre{box-shadow:0 0 0 1px var(--tk-border)}
+html.tk .mk-color-pre.on{box-shadow:0 0 0 2px var(--tk-primary)}
+html.tk .mk-drop{border-width:1px;border-color:var(--tk-border-strong);background:var(--tk-bg-low)}
+html.tk .mk-tag{background:var(--tk-bg);color:var(--tk-fg);border:1px solid var(--tk-border)}
+html.tk .mk-combo-list li.is-sel{color:var(--tk-primary)}
+html.tk .mk-combo-check{border-color:var(--tk-border-strong);border-radius:var(--tk-r-sm)}
+
+/* ---------- estrutura: sanfona, lista, etapas, linha do tempo, árvore ---------- */
+html.tk .mk-step-n{border-color:var(--tk-border)}
+html.tk .mk-tree-row.is-sel{background:var(--tk-bg);color:var(--tk-primary)}
+html.tk :is(.mk-tree-item:focus-visible>.mk-tree-row,.mk-acc-hd:focus-visible,button.mk-list-row:focus-visible,button.mk-step-in:focus-visible,.mk-rating button.mk-star:focus-visible,
+  .mk-combo-btn:focus-visible,.mk-tag button:focus-visible,.mk-color-sw:focus-within,.mk-color-pre:focus-visible){outline:0;box-shadow:var(--tk-focus)}
+
+/* ---------- carregamento e retorno: spinner, skeleton, medidor, avaliação, progresso ---------- */
+html.tk .mk-spinner-c{border-color:var(--tk-bg-high);border-top-color:var(--tk-primary)}
+html.tk .mk-skel{background:linear-gradient(90deg,var(--tk-bg) 25%,var(--tk-bg-low) 50%,var(--tk-bg) 75%);background-size:200% 100%}
+html.tk :is(.progress,.mk-meter-bar){background:var(--tk-bg-high)}
+html.tk .progress>i,html.tk .mk-meter.tone-neutral .mk-meter-bar>i{background:var(--tk-primary)}
+html.tk .mk-rating .mk-star{color:var(--tk-bg-highest)}
+
+/* ---------- sobreposição: gaveta, dica ---------- */
+html.tk .mk-drawer{background:var(--tk-bg-lowest);box-shadow:var(--tk-shadow-xl)}
+html.tk .mk-drawer.is-right{border-radius:var(--tk-r-xl) 0 0 var(--tk-r-xl)}
+html.tk .mk-drawer.is-left{border-radius:0 var(--tk-r-xl) var(--tk-r-xl) 0}
+html.tk .mk-drawer.is-bottom{border-radius:var(--tk-r-xl) var(--tk-r-xl) 0 0}
+html.tk .tip>span{background:var(--tk-fg);color:var(--tk-bg-lowest);border-radius:var(--tk-r-sm)}
+html.tk .tip>span::after{border-top-color:var(--tk-fg)}

@@ -55,8 +55,7 @@ export function RadioGroup({ name, value, onChange, options, label, direction = 
     <div
       role="radiogroup"
       aria-label={label}
-      className={className}
-      style={{ display: 'flex', flexDirection: direction, flexWrap: 'wrap', gap: direction === 'row' ? 20 : 12 }}
+      className={cx('mk-radio-group', `is-${direction}`, className)}
     >
       {options.map((o) => (
         <Radio

@@ -9,12 +9,7 @@ import { Icon, type IconName } from './Icon';
 /* ---------------- Modal ---------------- */
 
 export type ModalTone = 'danger' | 'warning' | 'success' | 'info';
-const ILL: Record<ModalTone, { bg: string; fg: string; icon: IconName }> = {
-  danger: { bg: 'var(--danger-100)', fg: 'var(--danger-800)', icon: 'alert' },
-  warning: { bg: 'var(--warning-100)', fg: 'var(--warning-800)', icon: 'alert' },
-  success: { bg: 'var(--success-100)', fg: 'var(--success-800)', icon: 'checkc' },
-  info: { bg: 'var(--info-100)', fg: 'var(--info-800)', icon: 'info' },
-};
+const ILL_ICON: Record<ModalTone, IconName> = { danger: 'alert', warning: 'alert', success: 'checkc', info: 'info' };
 
 export interface ModalProps {
   open: boolean;
@@ -29,6 +24,8 @@ export interface ModalProps {
   children?: ReactNode;
   /** Fecha ao clicar fora. Padrão true. */
   closeOnBackdrop?: boolean;
+  /** Classe extra no `.modal`, para variações (ex.: largura maior). */
+  className?: string;
   style?: CSSProperties;
 }
 
@@ -74,14 +71,13 @@ export function useDialogFocus(open: boolean, box: RefObject<HTMLElement>, onClo
  * No celular vira folha inferior.
  */
 export function Modal({
-  open, onClose, title, description, tone, icon, actions, children, closeOnBackdrop = true, style,
+  open, onClose, title, description, tone, icon, actions, children, closeOnBackdrop = true, className, style,
 }: ModalProps) {
   const box = useRef<HTMLDivElement>(null);
   const id = useId();
   useDialogFocus(open, box, onClose);
 
   if (!open) return null;
-  const ill = tone ? ILL[tone] : undefined;
   return createPortal(
     <div
       className="modal-bg mk-overlay"
@@ -89,7 +85,7 @@ export function Modal({
     >
       <div
         ref={box}
-        className="modal"
+        className={cx('modal', className)}
         role={tone === 'danger' || tone === 'warning' ? 'alertdialog' : 'dialog'}
         aria-modal="true"
         aria-labelledby={`${id}-t`}
@@ -97,8 +93,8 @@ export function Modal({
         tabIndex={-1}
         style={style}
       >
-        {ill && (
-          <div className="ill" style={{ background: ill.bg, color: ill.fg }}><Icon name={icon ?? ill.icon} /></div>
+        {tone && (
+          <div className={`ill ill-${tone}`}><Icon name={icon ?? ILL_ICON[tone]} /></div>
         )}
         <b className="t-h2" id={`${id}-t`}>{title}</b>
         {description && <p className="t-small mk-modal-desc" id={`${id}-d`}>{description}</p>}
@@ -134,7 +130,7 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       onMouseLeave={() => setHidden(false)}
       onBlur={() => setHidden(false)}
     >
-      <span role="tooltip" id={id} style={hidden ? { opacity: 0, visibility: 'hidden' } : undefined}>{content}</span>
+      <span role="tooltip" id={id} className={hidden ? 'is-hidden' : undefined}>{content}</span>
       {child}
     </span>
   );

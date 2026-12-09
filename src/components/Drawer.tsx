@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../cx';
 import { Button, type ButtonSize, type ButtonVariant } from './Button';
@@ -31,7 +31,6 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
   const id = useId();
   useDialogFocus(open, box, onClose);
   if (!open) return null;
-  const dim = size ?? (side === 'bottom' ? '50vh' : 420);
   return createPortal(
     <div className={`mk-drawer-bg is-${side}`} onMouseDown={(e) => { if (closeOnBackdrop && e.target === e.currentTarget) onClose(); }}>
       <div
@@ -41,7 +40,7 @@ export function Drawer({ open, onClose, title, children, footer, side = 'right',
         aria-modal="true"
         aria-labelledby={`${id}-t`}
         tabIndex={-1}
-        style={side === 'bottom' ? { height: dim } : { width: dim }}
+        style={size !== undefined ? { '--drawer-size': typeof size === 'number' ? `${size}px` : size } as CSSProperties : undefined}
       >
         <header className="mk-drawer-hd">
           <b className="t-h3" id={`${id}-t`}>{title}</b>

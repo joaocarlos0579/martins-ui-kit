@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes, type CSSProperties } from 'react';
 import { cx } from '../cx';
 import { FieldShell, type FieldCommon } from './Field';
 import { Icon } from './Icon';
@@ -96,7 +96,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
 
   return (
     <FieldShell id={fid} label={label} hint={hint} error={error} success={error ? undefined : success} className={fieldClassName}>
-      <div className={cx('mk-num', `mk-sz-${size}`)}>
+      <div className={cx('mk-num', `mk-sz-${size}`, suffix && 'has-suffix')}>
         <input
           ref={ref}
           id={fid}
@@ -105,7 +105,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
           inputMode={places ? 'decimal' : 'numeric'}
           autoComplete="off"
           className={cx('input', error ? 'is-error' : success ? 'is-ok' : undefined, className)}
-          style={suffix ? { paddingRight: `calc(54px + ${suffix.length}ch)`, ...style } : style}
+          style={suffix ? { '--suffix-len': suffix.length, ...style } as CSSProperties : style}
           value={text}
           disabled={disabled}
           readOnly={readOnly}

@@ -1,4 +1,4 @@
-import type { Key, ReactNode } from 'react';
+import type { Key, ReactNode, CSSProperties } from 'react';
 import { cx } from '../cx';
 
 export interface Column<T> {
@@ -30,7 +30,7 @@ export function Table<T>({ columns, rows, rowKey, caption, empty = 'Nenhum regis
         <thead>
           <tr>
             {columns.map((c) => (
-              <th key={c.key} scope="col" style={{ textAlign: c.align, width: c.width }}>
+              <th key={c.key} scope="col" className={cx(c.align && `is-${c.align}`, c.width !== undefined && 'has-w')} style={c.width !== undefined ? { '--col-w': typeof c.width === 'number' ? `${c.width}px` : c.width } as CSSProperties : undefined}>
                 {c.header === '' ? <span className="mk-sr">Ações</span> : c.header}
               </th>
             ))}
@@ -38,11 +38,11 @@ export function Table<T>({ columns, rows, rowKey, caption, empty = 'Nenhum regis
         </thead>
         <tbody>
           {rows.length === 0 ? (
-            <tr><td colSpan={columns.length} style={{ textAlign: 'center', color: 'var(--text-2)' }}>{empty}</td></tr>
+            <tr><td colSpan={columns.length} className="mk-tbl-empty">{empty}</td></tr>
           ) : rows.map((r, i) => (
             <tr key={rowKey(r, i)}>
               {columns.map((c) => (
-                <td key={c.key} style={{ textAlign: c.align }}>
+                <td key={c.key} className={c.align && `is-${c.align}`}>
                   {c.render ? c.render(r, i) : String((r as Record<string, unknown>)[c.key] ?? '')}
                 </td>
               ))}

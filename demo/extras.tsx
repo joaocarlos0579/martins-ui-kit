@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import {
-  Accordion, Avatar, Badge, Button, ColorInput, Combobox, Divider, Drawer, Dropdown, EmptyState, FileUpload, Fieldset,
-  Input, Kbd, List, ListItem, Meter, PasswordInput, Rating, SearchInput, Select, Skeleton, Spinner, Stepper, TagInput,
-  Timeline, Tree, useToast, type TreeNode,
+  Accordion, Avatar, Badge, Button, ColorInput, Combobox, Divider, Drawer, Dropdown, EmptyState, FieldShell, FileUpload, Fieldset,
+  Input, Kbd, List, ListItem, Meter, PasswordInput, Popover, Radio, Rating, SearchInput, Select, SidePanel, Skeleton, Spinner,
+  Stepper, Switch, TagInput, Timeline, Tree, useToast, type TreeNode,
 } from '../src';
 import { Example, Sub } from './frame';
 
@@ -19,6 +19,10 @@ const CATEGORIAS = [
 export function CamposNativos() {
   const [busca, setBusca] = useState('');
   const [cor, setCor] = useState('#2478B5');
+  const [frete, setFrete] = useState('normal');
+  const [qtd, setQtd] = useState('');
+  const qtdId = useId();
+  const qtdErro = qtd !== '' && !/^\d+$/.test(qtd) ? 'Use só números inteiros.' : undefined;
   return (
     <Example code={`
 <Input label="E-mail" type="email" autoComplete="email" />
@@ -32,7 +36,14 @@ export function CamposNativos() {
 
 <Fieldset legend="Endereço de entrega" description="Usado no cálculo do frete.">
   <Input label="CEP" />  <Input label="Número" />
-</Fieldset>`}>
+</Fieldset>
+
+<Radio name="frete" value="normal" label="Normal" checked={frete === 'normal'} onChange={...} />
+
+// FieldShell: rótulo, dica e erro do kit em volta de um controle seu
+<FieldShell id={id} label="Quantidade por caixa" hint="Inteiro." error={erro}>
+  <input id={id} className={cx('input', erro && 'is-error')} aria-invalid={!!erro} ... />
+</FieldShell>`}>
       <div className="grid g3">
         <Input label="E-mail" type="email" placeholder="nome@empresa.com.br" autoComplete="email" />
         <Input label="Telefone" type="tel" inputMode="tel" placeholder="(41) 99999-0000" />
@@ -59,6 +70,30 @@ export function CamposNativos() {
           <Input label="CNPJ" value="12.345.678/0001-90" readOnly />
           <Input label="Inscrição estadual" />
         </Fieldset>
+      </div>
+      <Sub>Opção avulsa (Radio) e campo próprio com a moldura do kit (FieldShell)</Sub>
+      <div className="grid g2">
+        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend className="t-cap" style={{ marginBottom: 10 }}>Frete</legend>
+          <div className="row">
+            {[['normal', 'Normal'], ['expresso', 'Expresso'], ['retirada', 'Retirar na loja']].map(([v, l]) => (
+              <Radio key={v} name="frete-avulso" value={v} label={l} checked={frete === v} onChange={() => setFrete(v)} />
+            ))}
+            <Radio name="frete-avulso" value="agendado" label="Agendado (indisponível)" disabled />
+          </div>
+        </fieldset>
+        <FieldShell id={qtdId} label="Quantidade por caixa" hint="Controle próprio com rótulo, dica e erro do kit." error={qtdErro}>
+          <input
+            id={qtdId}
+            className={qtdErro ? 'input is-error' : 'input'}
+            inputMode="numeric"
+            placeholder="12"
+            value={qtd}
+            aria-invalid={!!qtdErro || undefined}
+            aria-describedby={`${qtdId}-hint`}
+            onChange={(e) => setQtd(e.target.value)}
+          />
+        </FieldShell>
       </div>
     </Example>
   );
@@ -301,6 +336,10 @@ export function Carregamento() {
 
 export function Gaveta() {
   const [lado, setLado] = useState<'left' | 'right' | 'bottom' | null>(null);
+  const [pop, setPop] = useState(false);
+  const [painel, setPainel] = useState(false);
+  const [avisos, setAvisos] = useState(true);
+  const gatilho = useRef<HTMLButtonElement>(null);
   const toast = useToast();
   return (
     <Example code={`
@@ -315,7 +354,13 @@ export function Gaveta() {
   { key: 'xlsx', label: 'Planilha', icon: 'columns' },
   { key: 'excluir', label: 'Excluir', icon: 'trash', destructive: true, dividerBefore: true },
 ]} />
-<Dropdown aria-label="Mais ações" variant="ghost" items={...} onSelect={...} />`}>
+<Dropdown aria-label="Mais ações" variant="ghost" items={...} onSelect={...} />
+
+// Popover: camada presa a um gatilho, com qualquer conteúdo
+<Popover anchor={gatilho.current} open={aberto} onClose={fechar} label="Preferências">...</Popover>
+
+// SidePanel: painel lateral de detalhe
+<SidePanel open={aberto} onClose={fechar} title="Pedido 1042" width={440} footer={...}>...</SidePanel>`}>
       <div className="row">
         <Button variant="secondary" icon="chevl" onClick={() => setLado('left')}>Gaveta à esquerda</Button>
         <Button variant="secondary" iconRight="chevr" onClick={() => setLado('right')}>Gaveta à direita</Button>
@@ -344,6 +389,35 @@ export function Gaveta() {
           ]}
         />
       </div>
+      <Sub>Camada flutuante (Popover) e painel lateral (SidePanel)</Sub>
+      <div className="row">
+        <button ref={gatilho} type="button" className="btn btn-outline" aria-haspopup="dialog" aria-expanded={pop} onClick={() => setPop((p) => !p)}>
+          Preferências
+        </button>
+        <Button variant="secondary" icon="file" onClick={() => setPainel(true)}>Detalhe do pedido</Button>
+      </div>
+      <Popover anchor={gatilho.current} open={pop} onClose={() => setPop(false)} role="dialog" label="Preferências">
+        <div className="grid" style={{ gap: 12, padding: 16, width: 260 }}>
+          <b className="t-h3">Preferências</b>
+          <Switch label="Avisos por e-mail" checked={avisos} onChange={(e) => setAvisos(e.target.checked)} />
+          <Button size="sm" onClick={() => { setPop(false); toast({ children: 'Preferências salvas' }); }}>Salvar</Button>
+        </div>
+      </Popover>
+      <SidePanel
+        open={painel}
+        onClose={() => setPainel(false)}
+        title="Pedido 1042"
+        footer={<><Button variant="ghost" onClick={() => setPainel(false)}>Fechar</Button><Button onClick={() => { setPainel(false); toast({ children: 'Pedido aprovado' }); }}>Aprovar</Button></>}
+      >
+        <div className="grid" style={{ gap: 12 }}>
+          <Badge tone="warning">Aguardando aprovação</Badge>
+          <List>
+            <ListItem title="Cliente" description="Mercado Bom Preço" />
+            <ListItem title="Itens" description="18 produtos, 42 volumes" />
+            <ListItem title="Total" description="R$ 4.218,90" />
+          </List>
+        </div>
+      </SidePanel>
       <Drawer
         open={lado !== null}
         side={lado ?? 'right'}

@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type CSSProperties } from 'react';
 import { cx } from '../cx';
 import { Popover } from './DataGrid/Popover';
 import { FieldShell, type FieldCommon, type SelectOption } from './Field';
@@ -146,7 +146,7 @@ export function Combobox(props: ComboboxProps) {
         </button>
       </div>
       <Popover anchor={wrap.current} open={open} onClose={() => { setOpen(false); setQuery(null); }} autoFocus={false} className="mk-combo-pop">
-        <ul id={listId} role="listbox" aria-multiselectable={multi || undefined} aria-label={typeof label === 'string' ? label : undefined} className="mk-combo-list" style={{ width: wrap.current?.offsetWidth }}>
+        <ul id={listId} role="listbox" aria-multiselectable={multi || undefined} aria-label={typeof label === 'string' ? label : undefined} className="mk-combo-list" style={wrap.current ? { '--anchor-w': `${wrap.current.offsetWidth}px` } as CSSProperties : undefined}>
           {filtered.map((o, i) => {
             const sel = multi ? many.includes(o.value) : single === o.value;
             return (

@@ -1,5 +1,5 @@
 import {
-  forwardRef, useId, useRef, useState, type DragEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode,
+  forwardRef, useId, useRef, useState, type DragEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode, type CSSProperties,
 } from 'react';
 import { cx } from '../cx';
 import { FieldShell, type FieldCommon } from './Field';
@@ -161,7 +161,7 @@ export function ColorInput({ label, hint, error, success, fieldClassName, value,
   return (
     <FieldShell id={fid} label={label} hint={hint} error={err} success={success} className={fieldClassName}>
       <div className="mk-color">
-        <label className="mk-color-sw" style={{ background: v }} title="Escolher cor">
+        <label className="mk-color-sw" style={{ '--swatch': v } as CSSProperties} title="Escolher cor">
           <input type="color" value={v.toLowerCase()} disabled={disabled} aria-label="Escolher cor" onChange={(e) => { setDraft(null); setV(e.target.value.toUpperCase()); }} />
         </label>
         <input
@@ -185,7 +185,7 @@ export function ColorInput({ label, hint, error, success, fieldClassName, value,
               key={p}
               type="button"
               className={cx('mk-color-pre', p.toUpperCase() === v.toUpperCase() && 'on')}
-              style={{ background: p }}
+              style={{ '--swatch': p } as CSSProperties}
               aria-label={p}
               title={p}
               aria-pressed={p.toUpperCase() === v.toUpperCase()}

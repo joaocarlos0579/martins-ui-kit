@@ -3,6 +3,10 @@
 export { cx } from './cx';
 export { ICON_PATHS } from './icon-paths';
 
+// Mapa dos componentes: classes, variações, estados e variáveis de cada um (base para customizar e criar temas).
+export { COMPONENT_MAP } from './components.map';
+export type { ComponentMapEntry, ComponentGroup, MappedComponent } from './components.map';
+
 export { Icon } from './components/Icon';
 export type { IconName, IconProps } from './components/Icon';
 
