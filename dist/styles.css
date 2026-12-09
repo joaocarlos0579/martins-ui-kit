@@ -550,7 +550,7 @@ code,pre,kbd,samp{font-family:var(--font-body);font-weight:500;font-variant-nume
 .mk-radio-group.is-row{}    /* RadioGroup na horizontal (padrão) */
 
 /* ==========================================================
-   Grade de dados (DataGrid) do Martins UI Kit — Flat 2.0.
+   Grade de dados (DataGrid) do Arte de Programar UI Kit — Flat 2.0.
    Só tokens de kit.css. Prefixo dg-.
    ========================================================== */
 .dg{--dg-pad-y:10px;--dg-pad-x:14px;--dg-font:14px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative}

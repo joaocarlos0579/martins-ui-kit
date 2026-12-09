@@ -323,7 +323,7 @@ export function Social() {
       <div className="post">
         <span className="badge b-accent nodot" style={{ alignSelf: 'flex-start' }}>Casa</span>
         <div><div className="t-h1" style={{ lineHeight: 1.05 }}>Sua despensa<br />sempre<br />em dia.</div></div>
-        <span style={{ fontWeight: 600, fontSize: 14 }}>martins.com.br</span>
+        <span style={{ fontWeight: 600, fontSize: 14 }}>artedeprogramar.com.br</span>
       </div>
       <div className="grid" style={{ gap: 16, alignContent: 'start' }}>
         <div className="banner"><div>
@@ -333,7 +333,7 @@ export function Social() {
         </div></div>
         <div className="card row" style={{ gap: 16 }}>
           <div className="avatar" style={{ width: 64, height: 64, fontSize: 22, background: 'var(--blue-700)', color: '#fff', border: '4px solid var(--orange-500)' }}>M</div>
-          <div><b className="t-h3">@martins</b><div className="t-small">Perfil · avatar com aro laranja</div></div>
+          <div><b className="t-h3">@artedeprogramar</b><div className="t-small">Perfil · avatar com aro laranja</div></div>
           <button className="btn btn-primary btn-sm" style={{ marginLeft: 'auto' }}>Seguir</button>
         </div>
       </div>
@@ -360,9 +360,9 @@ export function Telas() {
     <>
       <Sub>Web — site institucional</Sub>
       <div className="browser">
-        <div className="bar"><i /><i /><i /><div className="url"><Icon name="lock" style={{ fontSize: 13 }} />martins.com.br</div></div>
+        <div className="bar"><i /><i /><i /><div className="url"><Icon name="lock" style={{ fontSize: 13 }} />artedeprogramar.com.br</div></div>
         <div className="site-h">
-          <div className="brand"><img src={logo} width={34} height={34} alt="" /><span className="name" style={{ fontSize: 22 }}>Martins</span></div>
+          <div className="brand"><img src={logo} width={34} height={34} alt="" /><span className="name" style={{ fontSize: 22 }}>Arte de Programar</span></div>
           <nav><b>Início</b><span>Soluções</span><span>Planos</span><span>Clientes</span><span>Contato</span></nav>
           <span style={{ flex: 1 }} /><button className="btn btn-ghost btn-sm">Entrar</button><button className="btn btn-accent btn-sm">Teste grátis</button>
         </div>
@@ -388,7 +388,7 @@ export function Telas() {
       <Sub>Windows — aplicativo desktop</Sub>
       <div className="win">
         <div className="tb">
-          <img src={logo} width={18} height={18} alt="" /><span>Martins — Casa em dia</span><span className="sp" />
+          <img src={logo} width={18} height={18} alt="" /><span>Arte de Programar — Casa em dia</span><span className="sp" />
           <div className="ctl">
             <span><svg viewBox="0 0 14 14"><path d="M2 7h10" /></svg></span>
             <span><svg viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" rx="1" /></svg></span>

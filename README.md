@@ -1,6 +1,6 @@
-# Martins UI Kit — Flat 2.0 (React)
+# Arte de Programar UI Kit — Flat 2.0 (React)
 
-Componentes do Martins UI Kit em React + TypeScript (pacote `@martins/ui-kit-react`). O visual vem das classes
+Componentes do Arte de Programar UI Kit em React + TypeScript (pacote `@martins/ui-kit-react`). O visual vem das classes
 canônicas de `src/styles/kit.css` e `src/styles/type.css`. O projeto roda só em React: não há mais páginas HTML estáticas.
 
 ## Rodar os exemplos
@@ -106,7 +106,7 @@ Segundo visual para os mesmos componentes: paleta própria em verde-pinho (prim�
 Nunito e Poppins (fontes locais), bordas de 1px. Liga com `<html class="tk">` e o CSS
 `src/themes/teal/teal.css` (no pacote: `@martins/ui-kit-react/themes/teal.css`, carregado depois de `styles.css`).
 
-No demo principal, o seletor **Tema** do topo troca entre Martins e Teal em todas as seções.
+No demo principal, o seletor **Tema** do topo troca entre Arte de Programar e Teal em todas as seções.
 
 `npm run dev` → http://localhost:5174/teal.html: página da grade com o painel de propriedades (Seleção, Ativo,
 Ações, Edição inline, Tom por status, Listras, Totais e Densidade sm/md/lg), 30 produtos de despensa de exemplo e

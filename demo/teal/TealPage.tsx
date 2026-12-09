@@ -49,7 +49,7 @@ function Playground() {
   return (
     <article className="tkp-page">
       <header className="tkp-header">
-        <p className="tkp-kicker"><a href="./index.html#/grade">Martins UI Kit</a> · tema Teal</p>
+        <p className="tkp-kicker"><a href="./index.html#/grade">Arte de Programar UI Kit</a> · tema Teal</p>
         <h1 className="tkp-title">Grade de dados</h1>
         <p className="tkp-summary">
           A despensa de uma casa em uma grade: procure um produto, filtre pela categoria, ordene pela validade,

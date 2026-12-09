@@ -1,7 +1,7 @@
 {
   "name": "@martins/ui-kit-react",
   "version": "0.1.0",
-  "description": "Controles principais do Martins UI Kit (Flat 2.0) em React + TypeScript. Reaproveitam as classes canônicas de src/styles/kit.css.",
+  "description": "Controles principais do Arte de Programar UI Kit (Flat 2.0) em React + TypeScript. Reaproveitam as classes canônicas de src/styles/kit.css.",
   "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",

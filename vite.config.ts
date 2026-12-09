@@ -23,7 +23,7 @@ export default defineConfig({
   build: {
     outDir: '../demo-dist',
     emptyOutDir: true,
-    // Duas páginas: o kit Martins (index.html) e a grade no tema Teal (teal.html).
+    // Duas páginas: o kit Arte de Programar (index.html) e a grade no tema Teal (teal.html).
     rollupOptions: {
       input: {
         index: fileURLToPath(new URL('demo/index.html', import.meta.url)),

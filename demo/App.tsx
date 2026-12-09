@@ -69,7 +69,7 @@ export function App() {
       <aside className={menuOpen ? 'side open' : 'side'}>
         <div className="brand">
           <img src={logo} width={44} height={44} alt="" />
-          <div><span className="name">Martins</span><small>Design System · React</small></div>
+          <div><span className="name">Arte de Programar</span><small>Design System · React</small></div>
         </div>
         <label className="search">
           <Icon name="search" />
@@ -107,7 +107,7 @@ export function App() {
               label="Tema"
               value={theme}
               onChange={setTheme}
-              options={[{ value: 'martins', label: 'Martins' }, { value: 'teal', label: 'Teal' }]}
+              options={[{ value: 'martins', label: 'Arte de Programar' }, { value: 'teal', label: 'Teal' }]}
             />
             <span className="t-small" style={{ fontWeight: 600 }}>Sombras</span>
             <Segmented

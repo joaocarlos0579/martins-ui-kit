@@ -1,4 +1,4 @@
-// Martins UI Kit (Flat 2.0) em React. Importe também o CSS uma vez:
+// Arte de Programar UI Kit (Flat 2.0) em React. Importe também o CSS uma vez:
 //   import '@martins/ui-kit-react/styles.css';
 export { cx } from './cx';
 export { ICON_PATHS } from './icon-paths';

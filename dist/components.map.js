@@ -1,5 +1,5 @@
 /**
- * Mapa dos componentes React do Martins UI Kit.
+ * Mapa dos componentes React do Arte de Programar UI Kit.
  *
  * Cada componente público está aqui com as classes CSS que aplica, as variações (prop → valor → classe),
  * os estados e as variáveis CSS de dado que passa. É o ponto de partida para customizar um componente:

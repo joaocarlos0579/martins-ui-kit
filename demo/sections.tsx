@@ -491,7 +491,7 @@ function Dashboard() {
         <nav className="sb" aria-label="Menu do sistema">
           <div className="brand" style={{ padding: '6px 6px 16px' }}>
             <img src={logoNegativo} width={30} height={30} alt="" />
-            <span className="name" style={{ fontSize: 18 }}>Martins</span>
+            <span className="name" style={{ fontSize: 18 }}>Arte de Programar</span>
           </div>
           {itens.map((it) => (
             <a
