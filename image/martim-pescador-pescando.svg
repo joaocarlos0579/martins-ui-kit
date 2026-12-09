@@ -66,14 +66,6 @@
       52%       { opacity: .9; }
       82%, 100% { transform: scale(3.2); opacity: 0; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .dive, .rise, .dive-wing, .wing, .tail, .fish, .crown-in, .crown-out, .ripple { animation: none !important; }
-      .dive { display: none; }
-      .rise { transform: translate(298px, 310px); }
-      .ripple { display: none; }
-      .crown-in, .crown-out { transform: scale(0); }
-    }
   </style>
 
   <ellipse class="ripple in"     cx="418" cy="376" rx="38" ry="5"/>
