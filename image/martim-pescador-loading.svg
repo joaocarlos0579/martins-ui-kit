@@ -9,6 +9,10 @@
     }
     .bird .eye { fill: #111; stroke: none; fill-opacity: 0; animation: eye 3.2s ease infinite both; }
     .ripple { fill: none; stroke: #2478B5; stroke-width: 4; opacity: 0; transform-origin: 365px 735px; animation: ripple 3.2s ease-out infinite; }
+    /* tema escuro: contorno claro (vale com a página em color-scheme dark ou o sistema no escuro) */
+    @media (prefers-color-scheme: dark) {
+      .bird polygon { stroke: #ECEDF2; }
+    }
     .r2 { animation-delay: .25s; }
     .r3 { animation-delay: .5s; }
 
