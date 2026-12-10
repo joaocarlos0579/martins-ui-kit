@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { type IconName } from '../Icon';
+import { type IconName } from './Icon';
 export interface PopoverProps {
     anchor: HTMLElement | null;
     open: boolean;

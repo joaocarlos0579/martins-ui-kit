@@ -62,8 +62,8 @@ export type { TabsProps, BreadcrumbItem, PaginationProps } from './components/Na
 export { Table } from './components/Table';
 export type { Column, TableProps } from './components/Table';
 
-export { Modal, Tooltip, useDialogFocus } from './components/Overlay';
-export type { ModalProps, ModalTone, TooltipProps } from './components/Overlay';
+export { Modal, Tooltip, useDialogFocus, ConfirmProvider, useConfirm } from './components/Overlay';
+export type { ModalProps, ModalTone, TooltipProps, ConfirmOptions } from './components/Overlay';
 
 export { DataGrid, toCsv } from './components/DataGrid/DataGrid';
 export type { DataGridProps, ExportFormat } from './components/DataGrid/DataGrid';
@@ -72,8 +72,8 @@ export type {
   DataGridSort, DataGridRowAction, DataGridBulkAction, DataGridLegendItem, DataGridColumnState,
   DataGridEditor, DataGridCellEdit,
 } from './components/DataGrid/types';
-export { Popover, Menu, SidePanel } from './components/DataGrid/Popover';
-export type { PopoverProps, MenuProps, MenuItem, SidePanelProps } from './components/DataGrid/Popover';
+export { Popover, Menu, SidePanel } from './components/Popover';
+export type { PopoverProps, MenuProps, MenuItem, SidePanelProps } from './components/Popover';
 
 // Complementos: controles nativos do HTML e catálogo de biblioteca.
 export { PasswordInput, SearchInput, ColorInput, FileUpload, TagInput, passwordScore, formatBytes } from './components/Inputs';
@@ -98,3 +98,10 @@ export type { DrawerProps, DropdownProps } from './components/Drawer';
 
 export { Tree } from './components/Tree';
 export type { TreeNode, TreeProps } from './components/Tree';
+
+// Layout e estrutura de tela.
+export { Stack, Grid, Container } from './components/Stack';
+export type { StackProps, GridProps, ContainerProps, LayoutTag, Space } from './components/Stack';
+
+export { AppShell, SideNav, useAppShell } from './components/AppShell';
+export type { AppShellProps, SideNavProps, NavItem, NavGroup } from './components/AppShell';

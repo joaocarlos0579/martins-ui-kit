@@ -9,12 +9,14 @@ import '../src/extras.css';
 import '../src/themes/teal/teal.css';
 import './demo.css';
 import { App } from './App';
-import { ToastProvider } from '../src';
+import { ConfirmProvider, ToastProvider } from '../src';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ToastProvider>
-      <App />
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>
     </ToastProvider>
   </StrictMode>,
 );

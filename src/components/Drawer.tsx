@@ -2,7 +2,7 @@ import { useId, useRef, useState, type ReactNode, type CSSProperties } from 'rea
 import { createPortal } from 'react-dom';
 import { cx } from '../cx';
 import { Button, type ButtonSize, type ButtonVariant } from './Button';
-import { Menu, type MenuItem } from './DataGrid/Popover';
+import { Menu, type MenuItem } from './Popover';
 import { Icon, type IconName } from './Icon';
 import { useDialogFocus } from './Overlay';
 

@@ -3,7 +3,7 @@ import { useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../cx';
 import { Button } from './Button';
-import { Menu } from './DataGrid/Popover';
+import { Menu } from './Popover';
 import { Icon } from './Icon';
 import { useDialogFocus } from './Overlay';
 /**

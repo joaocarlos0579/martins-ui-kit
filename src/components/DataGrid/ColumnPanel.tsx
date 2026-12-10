@@ -2,7 +2,7 @@ import { useEffect, useState, type DragEvent } from 'react';
 import { cx } from '../../cx';
 import { Icon } from '../Icon';
 import { colName, colType } from './logic';
-import { SidePanel } from './Popover';
+import { SidePanel } from '../Popover';
 import type { DataGridColumn, DataGridColumnState } from './types';
 
 type Zone = 'groupBy' | 'visible' | 'hidden';

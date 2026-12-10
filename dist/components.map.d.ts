@@ -11,7 +11,7 @@
  * - toda classe que o componente aplica está listada aqui;
  * - todo componente exportado por `src/index.ts` está aqui e aparece no demo.
  */
-export type ComponentGroup = 'Base' | 'Formulários' | 'Campos especiais' | 'Campos nativos' | 'Seleção' | 'Feedback' | 'Cards' | 'Navegação' | 'Dados' | 'Sobreposição' | 'Estrutura' | 'Carregamento';
+export type ComponentGroup = 'Base' | 'Formulários' | 'Campos especiais' | 'Campos nativos' | 'Seleção' | 'Feedback' | 'Cards' | 'Navegação' | 'Dados' | 'Sobreposição' | 'Estrutura' | 'Carregamento' | 'Layout';
 export interface ComponentMapEntry {
     group: ComponentGroup;
     /** Arquivo do componente, a partir de `src/components/`. */
@@ -690,6 +690,14 @@ export declare const COMPONENT_MAP: {
         states: string[];
         demo: string;
     };
+    ConfirmProvider: {
+        group: "Sobreposição";
+        file: string;
+        css: string[];
+        root: string;
+        uses: string[];
+        demo: string;
+    };
     Drawer: {
         group: "Sobreposição";
         file: string;
@@ -936,6 +944,97 @@ export declare const COMPONENT_MAP: {
         vars: {
             '--pct': string;
         };
+        demo: string;
+    };
+    Stack: {
+        group: "Layout";
+        file: string;
+        css: string[];
+        root: string;
+        variants: {
+            direction: {
+                column: string;
+                row: string;
+            };
+            align: {
+                start: string;
+                center: string;
+                end: string;
+                stretch: string;
+                baseline: string;
+            };
+            justify: {
+                start: string;
+                center: string;
+                end: string;
+                between: string;
+            };
+            wrap: {
+                true: string;
+            };
+        };
+        vars: {
+            '--stack-gap': string;
+        };
+        demo: string;
+    };
+    Grid: {
+        group: "Layout";
+        file: string;
+        css: string[];
+        root: string;
+        variants: {
+            minItemWidth: {
+                custom: string;
+            };
+            responsive: {
+                false: string;
+            };
+        };
+        vars: {
+            '--grid-cols': string;
+            '--grid-min': string;
+            '--grid-gap': string;
+        };
+        demo: string;
+    };
+    Container: {
+        group: "Layout";
+        file: string;
+        css: string[];
+        root: string;
+        variants: {
+            size: {
+                sm: string;
+                md: string;
+                lg: string;
+                xl: string;
+                full: string;
+            };
+        };
+        demo: string;
+    };
+    AppShell: {
+        group: "Layout";
+        file: string;
+        css: string[];
+        root: string;
+        parts: string[];
+        states: string[];
+        vars: {
+            '--shell-side-w': string;
+        };
+        uses: string[];
+        demo: string;
+    };
+    SideNav: {
+        group: "Layout";
+        file: string;
+        css: string[];
+        root: string;
+        parts: string[];
+        states: string[];
+        uses: string[];
         demo: string;
     };
 };

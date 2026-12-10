@@ -6,7 +6,7 @@ Para customizar um componente, sobrescreva as classes abaixo (ou os tokens que e
 como faz o tema Teal (`src/themes/teal/teal.css`, ligado por `<html class="tk">`). Os componentes não têm estilo fixo no código:
 o `style` só leva as variáveis de dado listadas em cada um.
 
-60 componentes.
+66 componentes.
 
 ## Base
 
@@ -399,6 +399,12 @@ o `style` só leva as variáveis de dado listadas em cada um.
 - Tokens do kit: `--blue-900` `--r-sm`
 - Tokens do tema Teal: `--tk-bg-lowest` `--tk-fg` `--tk-r-sm`
 
+### ConfirmProvider
+
+- Arquivo: `src/components/Overlay.tsx` · CSS: `src/react.css` · Demo: `#/modal`
+- Raiz: `.mk-confirm`
+- Usa: Modal, Button
+
 ### Drawer
 
 - Arquivo: `src/components/Drawer.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
@@ -418,7 +424,7 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Popover
 
-- Arquivo: `src/components/DataGrid/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
+- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
 - Raiz: `.dg-pop`
 - Variável `--pop-top`: posição vertical calculada
 - Variável `--pop-left`: posição horizontal calculada
@@ -427,7 +433,7 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Menu
 
-- Arquivo: `src/components/DataGrid/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
+- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
 - Raiz: `.dg-menu` · Partes: `.dg-menu__item` `.dg-menu__divider`
 - Estados: `.is-danger`
 - Tokens do kit: `--blue-100` `--danger-100` `--danger-600` `--r-sm` `--text`
@@ -436,7 +442,7 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### SidePanel
 
-- Arquivo: `src/components/DataGrid/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
+- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
 - Raiz: `.dg-panel` · Partes: `.dg-panel-bg` `.dg-panel__hd` `.dg-panel__body` `.dg-panel__ft`
 - Variável `--panel-w`: largura do painel
 - Tokens do kit: `--blue-100` `--overlay` `--paper` `--r-xl` `--sh3`
@@ -554,3 +560,48 @@ o `style` só leva as variáveis de dado listadas em cada um.
 - Variável `--pct`: posição do valor na faixa, em %
 - Tokens do kit: `--blue-100` `--blue-500` `--danger-500` `--danger-800` `--r-pill` `--success-500` `--text-2` `--warning-500`
 - Tokens do tema Teal: `--tk-bg-high` `--tk-primary`
+
+## Layout
+
+### Stack
+
+- Arquivo: `src/components/Stack.tsx` · CSS: `src/react.css` · Demo: `#/layout`
+- Raiz: `.mk-stack`
+- Variação `direction`: column → (padrão), row → `.is-row`
+- Variação `align`: start → `.is-align-start`, center → `.is-align-center`, end → `.is-align-end`, stretch → `.is-align-stretch`, baseline → `.is-align-baseline`
+- Variação `justify`: start → `.is-justify-start`, center → `.is-justify-center`, end → `.is-justify-end`, between → `.is-justify-between`
+- Variação `wrap`: true → `.is-wrap`
+- Variável `--stack-gap`: espaço entre os itens
+
+### Grid
+
+- Arquivo: `src/components/Stack.tsx` · CSS: `src/react.css` · Demo: `#/layout`
+- Raiz: `.mk-grid`
+- Variação `minItemWidth`: custom → `.is-auto`
+- Variação `responsive`: false → `.is-fixed`
+- Variável `--grid-cols`: número de colunas
+- Variável `--grid-min`: largura mínima da coluna automática
+- Variável `--grid-gap`: espaço entre as células
+
+### Container
+
+- Arquivo: `src/components/Stack.tsx` · CSS: `src/react.css` · Demo: `#/layout`
+- Raiz: `.mk-container`
+- Variação `size`: sm → `.is-sm`, md → `.is-md`, lg → `.is-lg`, xl → `.is-xl`, full → `.is-full`
+
+### AppShell
+
+- Arquivo: `src/components/AppShell.tsx` · CSS: `src/react.css` · Demo: `#/app-shell`
+- Raiz: `.mk-shell` · Partes: `.mk-shell-side` `.mk-shell-scrim` `.mk-shell-main` `.mk-shell-hd` `.mk-shell-menu` `.mk-shell-body`
+- Estados: `.is-open`
+- Variável `--shell-side-w`: largura do menu lateral
+- Tokens do kit: `--bg` `--blue-100` `--blue-900` `--on-strong` `--overlay` `--paper`
+- Usa: Icon
+
+### SideNav
+
+- Arquivo: `src/components/AppShell.tsx` · CSS: `src/react.css` · Demo: `#/app-shell`
+- Raiz: `.mk-nav` · Partes: `.mk-nav-brand` `.mk-nav-list` `.mk-nav-group` `.mk-nav-title` `.mk-nav-item` `.mk-nav-label` `.mk-nav-badge` `.mk-nav-foot`
+- Estados: `.is-on`
+- Tokens do kit: `--accent` `--blue-300` `--blue-700` `--font-display` `--on-strong` `--on-strong-hover` `--on-strong-line` `--on-strong-muted` `--r-pill` `--r-sm`
+- Usa: Icon

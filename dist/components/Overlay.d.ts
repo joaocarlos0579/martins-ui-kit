@@ -39,3 +39,27 @@ export interface TooltipProps {
 }
 /** Dica no hover e no foco (`.tip`). Esc esconde. */
 export declare function Tooltip({ content, children, className }: TooltipProps): import("react").JSX.Element;
+export interface ConfirmOptions {
+    title: ReactNode;
+    description?: ReactNode;
+    /** `danger` deixa o botão de confirmar vermelho. */
+    tone?: ModalTone;
+    icon?: IconName;
+    /** Padrão "Confirmar". */
+    confirmLabel?: ReactNode;
+    /** Padrão "Cancelar". */
+    cancelLabel?: ReactNode;
+}
+type Confirm = (opts: ConfirmOptions) => Promise<boolean>;
+/** Habilita `useConfirm` nos componentes de dentro. Envolva a aplicação uma vez. */
+export declare function ConfirmProvider({ children }: {
+    children: ReactNode;
+}): import("react").JSX.Element;
+/**
+ * Retorna `confirm(opções)`, que abre um diálogo e resolve `true` (confirmou) ou `false`
+ * (cancelou, Esc ou clique fora). O foco começa em Cancelar. Exige `ConfirmProvider`.
+ *
+ *     if (await confirm({ title: 'Excluir o pedido?', tone: 'danger', confirmLabel: 'Excluir' })) excluir();
+ */
+export declare function useConfirm(): Confirm;
+export {};

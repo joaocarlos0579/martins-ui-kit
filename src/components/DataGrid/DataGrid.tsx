@@ -12,7 +12,7 @@ import {
   AGG_LABEL, aggOf, aggregate, buildGroups, colName, colType, describeFilter, displayText,
   matchesFilter, matchesSearch, pageList, rawValue, sortRows, type GroupNode,
 } from './logic';
-import { Menu, SidePanel } from './Popover';
+import { Menu, SidePanel } from '../Popover';
 import type {
   DataGridBulkAction, DataGridCellEdit, DataGridColumn, DataGridColumnState, DataGridDensity, DataGridFilter,
   DataGridLegendItem, DataGridRowAction, DataGridSort, DataGridStatus, DataGridTone,

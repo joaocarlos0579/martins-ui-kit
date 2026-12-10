@@ -1,7 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useMemo, useRef, useState } from 'react';
 import { cx } from '../cx';
-import { Popover } from './DataGrid/Popover';
+import { Popover } from './Popover';
 import { FieldShell } from './Field';
 import { Icon } from './Icon';
 import { useControlled } from './controlled';

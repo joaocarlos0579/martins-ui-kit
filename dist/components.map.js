@@ -283,6 +283,9 @@ export const COMPONENT_MAP = {
         group: 'Sobreposição', file: 'Overlay.tsx', css: ['styles/kit.css', 'react.css', 'themes/teal/teal.css'], root: 'tip',
         states: ['is-hidden'], demo: 'modal',
     },
+    ConfirmProvider: {
+        group: 'Sobreposição', file: 'Overlay.tsx', css: ['react.css'], root: 'mk-confirm', uses: ['Modal', 'Button'], demo: 'modal',
+    },
     Drawer: {
         group: 'Sobreposição', file: 'Drawer.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-drawer',
         parts: ['mk-drawer-bg', 'mk-drawer-hd', 'mk-drawer-body', 'mk-drawer-ft'],
@@ -294,15 +297,15 @@ export const COMPONENT_MAP = {
         uses: ['Button', 'Menu', 'Popover'], demo: 'gaveta',
     },
     Popover: {
-        group: 'Sobreposição', file: 'DataGrid/Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-pop',
+        group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-pop',
         vars: { '--pop-top': 'posição vertical calculada', '--pop-left': 'posição horizontal calculada' }, demo: 'gaveta',
     },
     Menu: {
-        group: 'Sobreposição', file: 'DataGrid/Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-menu',
+        group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-menu',
         parts: ['dg-menu__item', 'dg-menu__divider'], states: ['is-danger'], uses: ['Popover', 'Icon'], demo: 'gaveta',
     },
     SidePanel: {
-        group: 'Sobreposição', file: 'DataGrid/Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-panel',
+        group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-panel',
         parts: ['dg-panel-bg', 'dg-panel__hd', 'dg-panel__body', 'dg-panel__ft'],
         vars: { '--panel-w': 'largura do painel' }, uses: ['Button', 'Icon'], demo: 'gaveta',
     },
@@ -365,5 +368,36 @@ export const COMPONENT_MAP = {
         parts: ['mk-meter-hd', 'mk-meter-bar'],
         variants: { tone: { neutral: 'tone-neutral', ok: 'tone-ok', warn: 'tone-warn', bad: 'tone-bad' } },
         vars: { '--pct': 'posição do valor na faixa, em %' }, demo: 'carregamento',
+    },
+    /* ---------------- Layout ---------------- */
+    Stack: {
+        group: 'Layout', file: 'Stack.tsx', css: ['react.css'], root: 'mk-stack',
+        variants: {
+            direction: { column: '', row: 'is-row' },
+            align: { start: 'is-align-start', center: 'is-align-center', end: 'is-align-end', stretch: 'is-align-stretch', baseline: 'is-align-baseline' },
+            justify: { start: 'is-justify-start', center: 'is-justify-center', end: 'is-justify-end', between: 'is-justify-between' },
+            wrap: { true: 'is-wrap' },
+        },
+        vars: { '--stack-gap': 'espaço entre os itens' }, demo: 'layout',
+    },
+    Grid: {
+        group: 'Layout', file: 'Stack.tsx', css: ['react.css'], root: 'mk-grid',
+        variants: { minItemWidth: { custom: 'is-auto' }, responsive: { false: 'is-fixed' } },
+        vars: { '--grid-cols': 'número de colunas', '--grid-min': 'largura mínima da coluna automática', '--grid-gap': 'espaço entre as células' },
+        demo: 'layout',
+    },
+    Container: {
+        group: 'Layout', file: 'Stack.tsx', css: ['react.css'], root: 'mk-container',
+        variants: { size: { sm: 'is-sm', md: 'is-md', lg: 'is-lg', xl: 'is-xl', full: 'is-full' } }, demo: 'layout',
+    },
+    AppShell: {
+        group: 'Layout', file: 'AppShell.tsx', css: ['react.css'], root: 'mk-shell',
+        parts: ['mk-shell-side', 'mk-shell-scrim', 'mk-shell-main', 'mk-shell-hd', 'mk-shell-menu', 'mk-shell-body'],
+        states: ['is-open'], vars: { '--shell-side-w': 'largura do menu lateral' }, uses: ['Icon'], demo: 'app-shell',
+    },
+    SideNav: {
+        group: 'Layout', file: 'AppShell.tsx', css: ['react.css'], root: 'mk-nav',
+        parts: ['mk-nav-brand', 'mk-nav-list', 'mk-nav-group', 'mk-nav-title', 'mk-nav-item', 'mk-nav-label', 'mk-nav-badge', 'mk-nav-foot'],
+        states: ['is-on'], uses: ['Icon'], demo: 'app-shell',
     },
 };

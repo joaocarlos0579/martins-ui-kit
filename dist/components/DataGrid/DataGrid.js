@@ -7,7 +7,7 @@ import { CellEditor, editorOf, fromInput, isEditable, isInline, toInput } from '
 import { ColumnPanel } from './ColumnPanel';
 import { FilterPopover } from './FilterPopover';
 import { AGG_LABEL, aggOf, aggregate, buildGroups, colName, colType, describeFilter, displayText, matchesFilter, matchesSearch, pageList, rawValue, sortRows, } from './logic';
-import { Menu, SidePanel } from './Popover';
+import { Menu, SidePanel } from '../Popover';
 const TONE_ICON = {
     success: 'checkc', warning: 'alert', danger: 'xc', info: 'info', neutral: 'clock',
 };

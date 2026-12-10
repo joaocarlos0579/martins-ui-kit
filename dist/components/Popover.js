@@ -1,9 +1,9 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { cx } from '../../cx';
-import { Icon } from '../Icon';
-import { useDialogFocus } from '../Overlay';
+import { cx } from '../cx';
+import { Icon } from './Icon';
+import { useDialogFocus } from './Overlay';
 /**
  * Camada flutuante presa a um gatilho (posição fixa, escapa da rolagem da grade).
  * Fecha com Esc (devolvendo o foco ao gatilho) e com clique fora.

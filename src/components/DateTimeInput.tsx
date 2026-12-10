@@ -4,7 +4,7 @@ import {
 import { cx } from '../cx';
 import { FieldShell, type FieldCommon } from './Field';
 import { Icon } from './Icon';
-import { Popover } from './DataGrid/Popover';
+import { Popover } from './Popover';
 import { Calendar, type CalendarMode } from './Calendar';
 import {
   applyMask, caretAfterDigits, formatTime, inLimits, maskPattern, maskPlaceholder, nowHms, overwrite, parseTime,

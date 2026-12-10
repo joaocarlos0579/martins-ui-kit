@@ -3,7 +3,7 @@ import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState, } from
 import { cx } from '../cx';
 import { FieldShell } from './Field';
 import { Icon } from './Icon';
-import { Popover } from './DataGrid/Popover';
+import { Popover } from './Popover';
 import { Calendar } from './Calendar';
 import { applyMask, caretAfterDigits, formatTime, inLimits, maskPattern, maskPlaceholder, nowHms, overwrite, parseTime, resolveLimit, textToValue, todayIso, validateText, validateValue, valueToText, } from './datetime';
 const MODE = { date: 'date', time: 'time', datetime: 'datetime', month: 'month', period: 'range' };

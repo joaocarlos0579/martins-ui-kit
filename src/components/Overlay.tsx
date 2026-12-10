@@ -1,9 +1,10 @@
 import {
-  cloneElement, isValidElement, useEffect, useId, useRef, useState,
+  cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState,
   type CSSProperties, type ReactElement, type ReactNode, type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../cx';
+import { Button } from './Button';
 import { Icon, type IconName } from './Icon';
 
 /* ---------------- Modal ---------------- */
@@ -134,4 +135,71 @@ export function Tooltip({ content, children, className }: TooltipProps) {
       {child}
     </span>
   );
+}
+
+/* ---------------- Confirmação ---------------- */
+
+export interface ConfirmOptions {
+  title: ReactNode;
+  description?: ReactNode;
+  /** `danger` deixa o botão de confirmar vermelho. */
+  tone?: ModalTone;
+  icon?: IconName;
+  /** Padrão "Confirmar". */
+  confirmLabel?: ReactNode;
+  /** Padrão "Cancelar". */
+  cancelLabel?: ReactNode;
+}
+
+type Confirm = (opts: ConfirmOptions) => Promise<boolean>;
+const ConfirmCtx = createContext<Confirm | null>(null);
+
+/** Habilita `useConfirm` nos componentes de dentro. Envolva a aplicação uma vez. */
+export function ConfirmProvider({ children }: { children: ReactNode }) {
+  const [current, setCurrent] = useState<(ConfirmOptions & { resolve: (ok: boolean) => void }) | null>(null);
+  const pending = useRef<typeof current>(null);
+  const confirm = useCallback<Confirm>((opts) => new Promise<boolean>((resolve) => {
+    pending.current?.resolve(false); // um pedido novo cancela o anterior
+    pending.current = { ...opts, resolve };
+    setCurrent(pending.current);
+  }), []);
+  // Se o provider sair da tela com uma pergunta aberta, quem esperava recebe `false`.
+  useEffect(() => () => pending.current?.resolve(false), []);
+  function answer(ok: boolean) {
+    pending.current?.resolve(ok);
+    pending.current = null;
+    setCurrent(null);
+  }
+  return (
+    <ConfirmCtx.Provider value={confirm}>
+      {children}
+      <Modal
+        open={current !== null}
+        onClose={() => answer(false)}
+        title={current?.title}
+        description={current?.description}
+        tone={current?.tone}
+        icon={current?.icon}
+        className="mk-confirm"
+        actions={(
+          <>
+            <Button variant="secondary" onClick={() => answer(false)}>{current?.cancelLabel ?? 'Cancelar'}</Button>
+            <Button variant={current?.tone === 'danger' ? 'danger' : 'primary'} onClick={() => answer(true)}>{current?.confirmLabel ?? 'Confirmar'}</Button>
+          </>
+        )}
+      />
+    </ConfirmCtx.Provider>
+  );
+}
+
+/**
+ * Retorna `confirm(opções)`, que abre um diálogo e resolve `true` (confirmou) ou `false`
+ * (cancelou, Esc ou clique fora). O foco começa em Cancelar. Exige `ConfirmProvider`.
+ *
+ *     if (await confirm({ title: 'Excluir o pedido?', tone: 'danger', confirmLabel: 'Excluir' })) excluir();
+ */
+export function useConfirm() {
+  const confirm = useContext(ConfirmCtx);
+  if (!confirm) throw new Error('useConfirm precisa de <ConfirmProvider>.');
+  return confirm;
 }

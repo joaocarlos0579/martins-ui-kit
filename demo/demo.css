@@ -144,3 +144,13 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
 .m-stage.fl{background:var(--blue-100)}
 @media(max-width:1300px){.m-phones{grid-template-columns:repeat(2,300px)}}
 @media(max-width:700px){.m-phones{grid-template-columns:300px}}
+
+/* ---------- Layout e esqueleto de tela ---------- */
+.lay-box{display:grid;place-content:center;min-height:44px;padding:8px 14px;border-radius:var(--r-md);background:var(--blue-100);border:2px dashed var(--blue-300);font-weight:600;font-size:13px;color:var(--blue-700);text-align:center}
+.lay-outer{padding:12px 0;border-radius:var(--r-md);background:var(--blue-50)}
+.shell-demo{height:540px;overflow:auto;border-radius:var(--r-xl);border:2px solid var(--card-bd);box-shadow:var(--sh3)}
+.shell-demo .mk-shell{min-height:100%}
+/* só no desktop: no celular o menu é gaveta fixa na janela */
+@media (min-width:961px){.shell-demo .mk-shell-side{height:540px}}
+.shell-demo-hd{flex:1}
+.shell-demo-user{color:var(--on-strong)}

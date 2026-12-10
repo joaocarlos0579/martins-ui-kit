@@ -21,9 +21,9 @@ export { Alert, Badge, Chip, Progress, Toast, ToastProvider, useToast } from './
 export { Card, Stat, Avatar, AvatarGroup, Bars } from './components/Card';
 export { Tabs, Breadcrumbs, Pagination, pageRange } from './components/Navigation';
 export { Table } from './components/Table';
-export { Modal, Tooltip, useDialogFocus } from './components/Overlay';
+export { Modal, Tooltip, useDialogFocus, ConfirmProvider, useConfirm } from './components/Overlay';
 export { DataGrid, toCsv } from './components/DataGrid/DataGrid';
-export { Popover, Menu, SidePanel } from './components/DataGrid/Popover';
+export { Popover, Menu, SidePanel } from './components/Popover';
 // Complementos: controles nativos do HTML e catálogo de biblioteca.
 export { PasswordInput, SearchInput, ColorInput, FileUpload, TagInput, passwordScore, formatBytes } from './components/Inputs';
 export { Combobox } from './components/Combobox';
@@ -31,3 +31,6 @@ export { Fieldset, Accordion, Divider, Kbd, List, ListItem, EmptyState, Timeline
 export { Spinner, Skeleton, Meter, Rating } from './components/Status';
 export { Drawer, Dropdown } from './components/Drawer';
 export { Tree } from './components/Tree';
+// Layout e estrutura de tela.
+export { Stack, Grid, Container } from './components/Stack';
+export { AppShell, SideNav, useAppShell } from './components/AppShell';

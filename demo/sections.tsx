@@ -2,13 +2,14 @@ import { useState, type ComponentType } from 'react';
 import {
   Alert, Avatar, AvatarGroup, Badge, Bars, Breadcrumbs, Button, Card, Checkbox, Chip, Icon, Input, Modal,
   Pagination, Progress, RadioGroup, Segmented, Select, Slider, Stat, Switch, Table, Tabs, Textarea, Toast, Tooltip,
-  useToast, type AlertTone, type Column,
+  useConfirm, useToast, type AlertTone, type Column,
 } from '../src';
 import logoNegativo from '../image/martim-pescador-logo-negativo.svg';
 import { DATAGRID_CODE, DataGridDemo } from './DataGridDemo';
 import { Example, Sub } from './frame';
 import { Calendario, DataHora, Moeda, Numero } from './campos';
 import { Cores, Forma, Gold, Mobile, Social, Sombras, Telas, Tipografia } from './referencia';
+import { Esqueleto, LayoutPrimitivos } from './estrutura';
 import { Arvore, CamposNativos, Carregamento, EnvioArquivos, Etapas, Gaveta, Listas, Sanfona, Selecao } from './extras';
 
 /* ---------- Início ---------- */
@@ -18,7 +19,7 @@ function Inicio() {
     <>
       <div className="hero">
         <i className="dy" />
-        <Badge tone="accent" noDot style={{ marginBottom: 14 }}>v0.1.0 · React + TypeScript</Badge>
+        <Badge tone="accent" noDot style={{ marginBottom: 14 }}>v0.2.0 · React + TypeScript</Badge>
         <h1 className="t-display">Uma identidade.<br />Agora em React.</h1>
         <p>
           Os componentes do Flat 2.0 como componentes React tipados. Usam as mesmas classes de <code>kit.css</code>,
@@ -422,6 +423,16 @@ const columns: Column<Item>[] = [
 function ModalTooltip() {
   const [open, setOpen] = useState(false);
   const toast = useToast();
+  const confirm = useConfirm();
+  async function arquivar() {
+    const ok = await confirm({
+      title: 'Arquivar a lista de março?',
+      description: 'Ela sai das listas ativas, mas continua no histórico.',
+      tone: 'warning',
+      confirmLabel: 'Arquivar',
+    });
+    toast(ok ? { children: 'Lista arquivada' } : { children: 'Nada foi arquivado', tone: 'info' });
+  }
   return (
     <Example code={`
 const [aberto, setAberto] = useState(false);
@@ -436,9 +447,14 @@ const [aberto, setAberto] = useState(false);
 
 <Tooltip content="Atualizado há 2 min">
   <Button variant="secondary" iconOnly icon="clock" aria-label="Última atualização" />
-</Tooltip>`}>
+</Tooltip>
+
+// Confirmação por código: <ConfirmProvider> uma vez na raiz, depois
+const confirm = useConfirm();
+if (await confirm({ title: 'Arquivar a lista de março?', tone: 'warning', confirmLabel: 'Arquivar' })) arquivar();`}>
       <div className="row" style={{ gap: 48, paddingTop: 40 }}>
         <Button variant="danger" icon="x" onClick={() => setOpen(true)}>Excluir produto</Button>
+        <Button variant="secondary" icon="file" onClick={arquivar}>Arquivar lista</Button>
         <Tooltip content="Atualizado há 2 min">
           <Button variant="secondary" iconOnly icon="clock" aria-label="Última atualização" />
         </Tooltip>
@@ -557,6 +573,8 @@ export const SECTIONS: SectionDef[] = [
     lead: 'Grade completa para listas de cadastro e consulta: busca por coluna, filtros por coluna, ordenação, agrupamento por arraste, configuração de colunas, seleção com ações em massa, situação Ativo/Inativo, ações por linha, totais, paginação, detalhe e cards no celular.',
     Body: Grade,
   },
+  { id: 'layout', title: 'Layout', group: 'Estrutura', lead: 'Primitivos para montar telas sem CSS próprio: pilha, grade fixa ou automática e largura máxima centralizada.', Body: LayoutPrimitivos },
+  { id: 'app-shell', title: 'Esqueleto de tela', group: 'Estrutura', lead: 'Menu lateral, cabeçalho e conteúdo. No celular o menu vira gaveta, com foco preso e Esc para fechar.', Body: Esqueleto },
   { id: 'botoes', title: 'Botões', group: 'Componentes', lead: 'Um botão laranja por tela. Os demais usam azul.', Body: Botoes },
   { id: 'gold', title: 'Botão amarelo (gold)', group: 'Componentes', lead: 'Variante amarela com tokens próprios para tema escuro e claro, estados e contraste calculado.', Body: Gold },
   { id: 'formularios', title: 'Formulários', group: 'Componentes', lead: 'Campos de 44px de altura, contorno de 2px, foco com anel azul claro. Todos controlados com useState.', Body: Formularios },

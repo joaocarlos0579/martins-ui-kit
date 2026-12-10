@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { type ButtonSize, type ButtonVariant } from './Button';
-import { type MenuItem } from './DataGrid/Popover';
+import { type MenuItem } from './Popover';
 import { type IconName } from './Icon';
 export interface DrawerProps {
     open: boolean;

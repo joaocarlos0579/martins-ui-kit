@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { cx } from '../../cx';
 import { Icon } from '../Icon';
 import { colName, colType } from './logic';
-import { SidePanel } from './Popover';
+import { SidePanel } from '../Popover';
 const ZONES = [
     { zone: 'groupBy', title: 'Agrupamentos', hint: 'Arraste colunas para cá para agrupar as linhas. A ordem define os níveis.', empty: 'Arraste uma coluna para agrupar' },
     { zone: 'visible', title: 'Colunas visíveis', hint: 'Arraste para reordenar.', empty: 'Todas as colunas estão ocultas' },

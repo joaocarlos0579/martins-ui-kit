@@ -1,7 +1,7 @@
 import { jsxs as _jsxs, jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
 import { useMemo, useState } from 'react';
 import { colName, colType, DATE_OPS, displayText, NUMBER_OPS, normalize } from './logic';
-import { Popover } from './Popover';
+import { Popover } from '../Popover';
 /** Filtro por coluna: lista de valores (texto/situação) ou operador (número/data). */
 export function FilterPopover({ column, rows, current, anchor, onApply, onClose }) {
     const t = colType(column);

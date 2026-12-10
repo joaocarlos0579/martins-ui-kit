@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { colName, colType, DATE_OPS, displayText, NUMBER_OPS, normalize } from './logic';
-import { Popover } from './Popover';
+import { Popover } from '../Popover';
 import type { DataGridColumn, DataGridFilter, DateOp, NumberOp } from './types';
 
 export interface FilterPopoverProps<T> {

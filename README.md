@@ -9,7 +9,8 @@ canônicas de `src/styles/kit.css` e `src/styles/type.css`. O projeto roda só e
     npm run dev          # http://localhost:5174/#/inicio
 
 Mesmas rotas do kit: `#/inicio`, `#/cores`, `#/tipografia`, `#/forma`, `#/sombras`, `#/botoes`, `#/gold`, `#/formularios`, `#/alertas`, `#/cards`, `#/navegacao`,
-`#/tabela`, `#/modal`, `#/dashboard`, `#/social`, `#/telas`, `#/mobile` e `#/grade` (grade de dados). Cada exemplo tem o botão **Ver código**.
+`#/tabela`, `#/modal`, `#/dashboard`, `#/social`, `#/telas`, `#/mobile` e `#/grade` (grade de dados), mais `#/layout` e `#/app-shell`
+(estrutura de tela). Cada exemplo tem o botão **Ver código**.
 
 `npm run build:demo` gera a demo em `demo-dist/`, pronta para qualquer servidor de arquivos estáticos (IIS, nginx, Apache); os caminhos são relativos.
 Se o servidor não conhecer a extensão `.woff2`, associe-a ao tipo `font/woff2`.
@@ -23,18 +24,40 @@ import '@martins/ui-kit-react/styles.css';
 import { Button, Card, Stat, ToastProvider, useToast } from '@martins/ui-kit-react';
 ```
 
+`useToast` e `useConfirm` precisam dos providers na raiz:
+
+```tsx
+<ToastProvider>
+  <ConfirmProvider>
+    <App />
+  </ConfirmProvider>
+</ToastProvider>
+
+const confirm = useConfirm();
+if (await confirm({ title: 'Excluir o pedido?', tone: 'danger', confirmLabel: 'Excluir' })) excluir();
+```
+
+## Testes
+
+    npm test             # Vitest + Testing Library (jsdom), uma vez
+    npm run test:watch   # observando
+
+Os testes ficam em `tests/`: funções auxiliares (paginação, datas, CSV) e o comportamento dos componentes
+(teclado, foco, Esc, providers, gaveta do `AppShell` no celular).
+
 ## Componentes
 
 | Grupo | Componentes |
 | --- | --- |
 | Base | `Icon`, `Button` |
+| Layout | `Stack` (pilha em coluna ou linha), `Grid` (colunas fixas ou automáticas), `Container` (largura máxima), `AppShell` (menu lateral, cabeçalho e conteúdo; gaveta no celular), `SideNav` |
 | Formulários | `Input`, `Select`, `Textarea`, `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `Segmented`, `Slider` |
 | Campos especiais | `DateTimeInput` (data, hora, data e hora, competência, período), `Calendar`, `MoneyInput` + `RateDialog` (moeda e cotação), `NumberInput` (número com setas) |
 | Feedback | `Alert`, `Toast`, `ToastProvider` + `useToast`, `Badge`, `Chip`, `Progress` |
 | Cards | `Card`, `Stat`, `Avatar`, `AvatarGroup`, `Bars` |
 | Navegação | `Tabs`, `Breadcrumbs`, `Pagination` |
 | Dados | `DataGrid` (grade completa), `Table` (tabela simples, só leitura) |
-| Sobreposição | `Modal`, `Tooltip`, `Drawer` (esquerda, direita, baixo), `Dropdown` (botão com menu), `Popover`, `Menu`, `SidePanel` |
+| Sobreposição | `Modal`, `ConfirmProvider` + `useConfirm` (confirmação por código), `Tooltip`, `Drawer` (esquerda, direita, baixo), `Dropdown` (botão com menu), `Popover`, `Menu`, `SidePanel` |
 | Campos nativos | `PasswordInput` (mostrar/ocultar e força), `SearchInput`, `ColorInput`, `FileUpload` (arrastar e soltar), `Fieldset`; e-mail, telefone e site pelo `type` do `Input`; `Select multiple` |
 | Seleção | `Combobox` (autocompletar, uma ou várias escolhas, criar item), `TagInput` (etiquetas), `Rating` (estrelas) |
 | Estrutura | `Accordion`, `Divider`, `Kbd`, `List` + `ListItem`, `EmptyState`, `Stepper` (etapas), `Timeline`, `Tree` (árvore) |
@@ -45,7 +68,7 @@ sombras, botão gold, site e redes sociais, telas web/Windows/mobile) ficam em `
 
 ## Mapa de componentes e customização
 
-Os 60 componentes estão mapeados em `src/components.map.ts` (exportado como `COMPONENT_MAP`). Para cada um, o mapa traz:
+Os 66 componentes estão mapeados em `src/components.map.ts` (exportado como `COMPONENT_MAP`). Para cada um, o mapa traz:
 - a classe raiz e as partes;
 - as variações (prop → valor → classe), os estados e as variáveis CSS de dado;
 - os componentes que ele usa e a seção do demo.
@@ -114,10 +137,12 @@ Ações, Edição inline, Tom por status, Listras, Totais e Densidade sm/md/lg),
 
 ## Arquivos
 
-- `src/` — componentes; `src/react.css` complementa o kit.css (overlay do modal, pilha de toasts, foco); `src/datagrid.css` é o visual da grade; `src/extras.css` é o visual dos componentes complementares (campos nativos, seleção, estrutura e carregamento).
+- `src/` — componentes; `src/react.css` complementa o kit.css (overlay do modal, pilha de toasts, foco, layout e `AppShell`); `src/datagrid.css` é o visual da grade; `src/extras.css` é o visual dos componentes complementares (campos nativos, seleção, estrutura e carregamento).
 - `src/styles/` — `kit.css` (tokens de cor, forma e sombra, e classes dos componentes), `type.css` (Space Grotesk e Manrope) e `fonts/` (woff2).
 - `demo/` — página de exemplos; `demo/demo.css` é o layout da página; `demo/mobile/` traz as telas mobile e o sprite de ícones (`kit.js`).
 - `image/` — logo (martim-pescador), variantes e animações SVG.
 - `src/themes/teal/` — tema Teal (CSS e fontes); `demo/teal/` — página do playground no tema Teal.
 - `scripts/copy-styles.mjs` — junta kit.css, type.css, react.css, datagrid.css e extras.css em `dist/styles.css` e copia as fontes.
 - `src/components.map.ts` — mapa dos componentes; `scripts/check-map.mjs` confere e gera `docs/mapa-de-componentes.md`.
+- `tests/` — testes (Vitest, configurados em `vitest.config.ts`).
+- `CHANGELOG.md` — mudanças por versão.

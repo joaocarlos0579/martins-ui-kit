@@ -8,7 +8,7 @@ import { Checkbox } from './Choice';
 import { FieldShell, type FieldCommon } from './Field';
 import { Icon } from './Icon';
 import { Modal, Tooltip } from './Overlay';
-import { Popover } from './DataGrid/Popover';
+import { Popover } from './Popover';
 import { DateTimeInput, type FieldSize } from './DateTimeInput';
 import { formatTime, nowHms, todayIso, valueToText } from './datetime';
 import {

@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { cx } from '../../cx';
-import { Icon, type IconName } from '../Icon';
-import { useDialogFocus } from '../Overlay';
+import { cx } from '../cx';
+import { Icon, type IconName } from './Icon';
+import { useDialogFocus } from './Overlay';
 
 /* ---------------- Popover ancorado ---------------- */
 

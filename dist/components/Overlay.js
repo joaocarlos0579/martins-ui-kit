@@ -1,7 +1,8 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { cloneElement, isValidElement, useEffect, useId, useRef, useState, } from 'react';
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState, } from 'react';
 import { createPortal } from 'react-dom';
 import { cx } from '../cx';
+import { Button } from './Button';
 import { Icon } from './Icon';
 const ILL_ICON = { danger: 'alert', warning: 'alert', success: 'checkc', info: 'info' };
 const FOCUSABLE = 'button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -75,4 +76,35 @@ export function Tooltip({ content, children, className }) {
         : children;
     return (_jsxs("span", { className: cx('tip', className), onKeyDown: (e) => { if (e.key === 'Escape')
             setHidden(true); }, onMouseLeave: () => setHidden(false), onBlur: () => setHidden(false), children: [_jsx("span", { role: "tooltip", id: id, className: hidden ? 'is-hidden' : undefined, children: content }), child] }));
+}
+const ConfirmCtx = createContext(null);
+/** Habilita `useConfirm` nos componentes de dentro. Envolva a aplicação uma vez. */
+export function ConfirmProvider({ children }) {
+    const [current, setCurrent] = useState(null);
+    const pending = useRef(null);
+    const confirm = useCallback((opts) => new Promise((resolve) => {
+        pending.current?.resolve(false); // um pedido novo cancela o anterior
+        pending.current = { ...opts, resolve };
+        setCurrent(pending.current);
+    }), []);
+    // Se o provider sair da tela com uma pergunta aberta, quem esperava recebe `false`.
+    useEffect(() => () => pending.current?.resolve(false), []);
+    function answer(ok) {
+        pending.current?.resolve(ok);
+        pending.current = null;
+        setCurrent(null);
+    }
+    return (_jsxs(ConfirmCtx.Provider, { value: confirm, children: [children, _jsx(Modal, { open: current !== null, onClose: () => answer(false), title: current?.title, description: current?.description, tone: current?.tone, icon: current?.icon, className: "mk-confirm", actions: (_jsxs(_Fragment, { children: [_jsx(Button, { variant: "secondary", onClick: () => answer(false), children: current?.cancelLabel ?? 'Cancelar' }), _jsx(Button, { variant: current?.tone === 'danger' ? 'danger' : 'primary', onClick: () => answer(true), children: current?.confirmLabel ?? 'Confirmar' })] })) })] }));
+}
+/**
+ * Retorna `confirm(opções)`, que abre um diálogo e resolve `true` (confirmou) ou `false`
+ * (cancelou, Esc ou clique fora). O foco começa em Cancelar. Exige `ConfirmProvider`.
+ *
+ *     if (await confirm({ title: 'Excluir o pedido?', tone: 'danger', confirmLabel: 'Excluir' })) excluir();
+ */
+export function useConfirm() {
+    const confirm = useContext(ConfirmCtx);
+    if (!confirm)
+        throw new Error('useConfirm precisa de <ConfirmProvider>.');
+    return confirm;
 }

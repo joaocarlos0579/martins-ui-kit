@@ -6,7 +6,7 @@ import { Checkbox } from './Choice';
 import { FieldShell } from './Field';
 import { Icon } from './Icon';
 import { Modal, Tooltip } from './Overlay';
-import { Popover } from './DataGrid/Popover';
+import { Popover } from './Popover';
 import { DateTimeInput } from './DateTimeInput';
 import { formatTime, nowHms, todayIso, valueToText } from './datetime';
 import { CURRENCIES, compareRate, convert, fold, formatAmount, formatRate, getSavedRate, nameOf, normalizeRate, ofThe, pluralOf, ratesVersion, setSavedRate, subscribeRates, } from './money';

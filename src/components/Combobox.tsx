@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type CSSProperties } from 'react';
 import { cx } from '../cx';
-import { Popover } from './DataGrid/Popover';
+import { Popover } from './Popover';
 import { FieldShell, type FieldCommon, type SelectOption } from './Field';
 import { Icon } from './Icon';
 import { useControlled } from './controlled';

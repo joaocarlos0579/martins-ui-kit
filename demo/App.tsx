@@ -76,7 +76,7 @@ export function App() {
           <input ref={search} placeholder="Buscar..." autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Buscar seção" />
           <span className="kbd">Ctrl + K</span>
         </label>
-        <div className="ver"><span>v0.1.0</span><Badge tone="accent" noDot>React</Badge></div>
+        <div className="ver"><span>v0.2.0</span><Badge tone="accent" noDot>React</Badge></div>
         <nav className="nav" aria-label="Seções">
           {groups.map(([g, items]) => (
             <div key={g}>
