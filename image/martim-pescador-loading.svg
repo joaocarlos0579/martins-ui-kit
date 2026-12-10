@@ -47,11 +47,6 @@
       88%       { opacity: .9; }
       100%      { opacity: 0; transform: scale(1.4); }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .bird, .ripple, .bird polygon, .bird .eye { animation: none; }
-      .bird polygon { stroke-dashoffset: 0; fill-opacity: 1; }
-      .bird .eye { fill-opacity: 1; }
-    }
   </style>
 
   <ellipse class="ripple"    cx="365" cy="735" rx="90" ry="14"/>
