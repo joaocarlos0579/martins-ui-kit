@@ -133,7 +133,6 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
 .dgd-controls{display:flex;flex-wrap:wrap;gap:20px 32px;padding:16px 20px}
 .dgd-group{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .dgd-group .t-cap{width:100%}
-.dgd-alt{margin:0 0 12px}.dgd-alt a{color:var(--blue-700);font-weight:600}
 .mk-demo-cal{display:inline-block;max-width:100%;overflow:auto;border:2px solid var(--card-bd);border-radius:var(--r-md);background:#fff;box-shadow:var(--sh2)}
 /* telas mobile, vindo do antigo mobile.html */
 .m-rowlbl{display:flex;align-items:center;gap:10px;margin:28px 0 14px}
@@ -154,3 +153,11 @@ pre{max-width:100%}code{overflow-wrap:anywhere}
 @media (min-width:961px){.shell-demo .mk-shell-side{height:540px}}
 .shell-demo-hd{flex:1}
 .shell-demo-user{color:var(--on-strong)}
+
+/* ---------- tema Escuro: partes do demo com branco fixo ---------- */
+html.dark :is(.side,.kbd,.demo,.sw,.shbox,.browser,.browser .url,.win-nav a.on,.win-main,.mk-demo-cal){background:var(--paper)}
+html.dark .search:focus-within{background:var(--paper)}
+html.dark .top{background:rgba(11,11,15,.85)}
+html.dark .side{border-right-color:var(--border)}
+html.dark :is(.dash .sb,.code){background:var(--dk-side)}
+html.dark .code{color:var(--text);border:1px solid var(--border)}

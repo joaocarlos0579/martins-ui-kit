@@ -1,0 +1,97 @@
+/* ==========================================================
+   Tema Escuro do kit React.
+   Grafite neutro: fundo quase preto (#0B0B0F), superfícies em cinza (#16161C, #1F1F27),
+   bordas sutis e texto claro. O azul e o laranja do kit continuam como destaque.
+   Mantém a forma do kit (fontes, raios, bordas de 2px); só troca as cores.
+   Liga com <html class="dark"> e carrega DEPOIS de kit.css, type.css, react.css,
+   datagrid.css e extras.css (no pacote: depois de styles.css).
+   ========================================================== */
+
+/* ---------- tokens ---------- */
+html.dark{
+  color-scheme:dark;
+  /* tons do tema */
+  --dk-bg:#0B0B0F;            /* fundo da página */
+  --dk-surface:#16161C;       /* cartões, painéis, campos e menus */
+  --dk-surface-2:#1F1F27;     /* realce, hover e trilhos */
+  --dk-raised:#2A2A33;        /* item ligado, dica e toast */
+  --dk-line:#2E2E38;          /* bordas */
+  --dk-line-strong:#45454F;
+  --dk-side:#111116;          /* menus laterais escuros */
+  --dk-fg:#ECEDF2; --dk-fg-2:#A1A1AA; --dk-fg-3:#71717A;
+  --dk-primary:#2F80C8; --dk-primary-hover:#3A8FDA;
+  --dk-accent-fg:#FFB37A;     /* laranja legível em texto pequeno */
+
+  /* azuis: a escala clara vira superfície, a escura vira texto */
+  --blue-50:var(--dk-bg); --blue-100:var(--dk-surface-2); --blue-200:var(--dk-line); --blue-300:#5AA9EC;
+  --blue-500:#58AEEA; --blue-700:var(--dk-primary); --blue-900:var(--dk-fg);
+  /* laranja e amarelo */
+  --orange-100:#3A2414; --orange-500:#FF8A3D; --orange-600:#F26B1D;
+  --yellow-100:#3A3112; --yellow-300:#8A7420; --yellow-500:#FFC72C; --yellow-600:#F5B400; --yellow-700:#FFD666;
+  /* pastéis viram tons escuros tingidos (o texto por cima é claro) */
+  --pastel-sky:#16293B; --pastel-aqua:#143334; --pastel-mint:#15302A; --pastel-lime:#2A3015;
+  --pastel-cream:#352F15; --pastel-peach:#3A2619; --pastel-rose:#3A1D27; --pastel-lavender:#272040;
+  /* semânticas: fundo suave escuro, texto claro */
+  --success-500:#2FB586; --success-100:#10291F; --success-800:#5FD3A8;
+  --warning-500:#F2B01E; --warning-100:#33280C; --warning-800:#F5C451;
+  --danger-500:#E5555D;  --danger-600:#C93A42;  --danger-100:#3A1A1D; --danger-800:#F48A90;
+  --info-500:#4BA3E3;    --info-100:#13273A;    --info-800:#7BBDED;
+  /* aliases */
+  --bg:var(--dk-bg); --surface:var(--dk-surface-2); --border:var(--dk-line);
+  --text:var(--dk-fg); --text-2:var(--dk-fg-2);
+  --primary:var(--dk-primary); --accent:var(--orange-500); --accent-hover:var(--orange-600);
+  /* papéis de cor dos componentes */
+  --paper:var(--dk-surface);
+  --on-strong:#FFFFFF; --on-strong-muted:#C9DCEC;
+  --on-strong-line:rgba(255,255,255,.14); --on-strong-hover:rgba(255,255,255,.10); --on-strong-track:rgba(255,255,255,.25);
+  --overlay:rgba(0,0,0,.62);
+  --text-3:var(--dk-fg-3);
+  --focus-glow:rgba(88,174,234,.30);
+  --danger-50:#241416;
+  --row-stripe:#19191F;
+  --accent-text:var(--dk-accent-fg);
+}
+/* sombras: no escuro a profundidade vem do preto, com uma borda sutil nos cartões */
+html.dark,html.dark .sh{
+  --sh1:0 1px 2px rgba(0,0,0,.50);
+  --sh2:0 4px 14px rgba(0,0,0,.45);
+  --sh3:0 16px 36px rgba(0,0,0,.60);
+  --shb-blue:0 4px 12px rgba(47,128,200,.30);
+  --shb-accent:0 4px 12px rgba(242,107,29,.28);
+  --shb-yellow:0 4px 12px rgba(245,180,0,.25);
+  --shb-danger:0 4px 12px rgba(201,58,66,.30);
+  --shb-success:0 4px 12px rgba(47,181,134,.25);
+  --card-bd:var(--dk-line);
+  --edge-blue:#1F5F98; --edge-accent:#B5480C; --edge-danger:#962B31; --edge-success:#1A7A58;
+}
+html.dark .fl,html.dark[data-shadow="off"]{
+  --sh1:none; --sh2:none; --sh3:none;
+  --shb-blue:none; --shb-accent:none; --shb-yellow:none; --shb-danger:none; --shb-success:none;
+  --card-bd:var(--border);
+  --edge-blue:transparent; --edge-accent:transparent; --edge-danger:transparent; --edge-success:transparent;
+}
+
+/* ---------- classes do kit com cor clara fixa ---------- */
+html.dark .btn-primary:hover{background:var(--dk-primary-hover)}
+html.dark :is(.input,.select,.textarea){background:var(--paper)}
+html.dark .input::placeholder,html.dark .textarea::placeholder{color:var(--text-3)}
+html.dark .input.is-error{background:var(--danger-50)}
+html.dark :is(.check input,.radio input){background:var(--paper)}
+html.dark .check input:checked{background:var(--primary)}
+html.dark .segmented button.on{background:var(--dk-raised);color:var(--text)}
+html.dark .b-accent{color:var(--dk-accent-fg)}
+html.dark .chip{background:var(--paper)}
+html.dark .chip.on{background:var(--primary);border-color:var(--primary)}
+html.dark .toast{background:var(--dk-raised);border:1px solid var(--dk-line-strong)}
+html.dark .card,html.dark .table-wrap,html.dark .modal{background:var(--paper)}
+html.dark .ico-acc{color:var(--dk-accent-fg)}
+html.dark .avatar-grp .avatar{border-color:var(--paper)}
+html.dark .pager a{background:var(--paper)}
+html.dark .pager a.on{background:var(--primary);border-color:var(--primary)}
+html.dark .modal-bg{background:var(--overlay)}
+html.dark .tip>span{background:var(--dk-raised);color:var(--text)}
+html.dark .tip>span::after{border-top-color:var(--dk-raised)}
+
+/* ---------- componentes com fundo escuro (usavam --blue-900, que no tema é texto) ---------- */
+html.dark .mk-shell-side{background:var(--dk-side);border-right:2px solid var(--dk-line)}
+html.dark .dg-bulk{background:var(--dk-raised);border:1px solid var(--dk-line-strong)}

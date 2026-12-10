@@ -1,5 +1,15 @@
 # Mudanças
 
+## Não lançado
+
+### Novos
+- **Tema Escuro** (`src/themes/escuro/escuro.css`, no pacote `@martins/ui-kit-react/themes/escuro.css`): grafite neutro,
+  ligado por `<html class="dark">`. O seletor **Tema** do demo passa a ser Arte de Programar | Escuro.
+
+### Removidos
+- **Tema Teal:** saem `src/themes/teal/` (CSS e fontes Nunito e Poppins), a página `teal.html` (`demo/teal/`) e a exportação
+  `@martins/ui-kit-react/themes/teal.css`. O `check:map` passa a conferir a cobertura de tokens no tema Escuro.
+
 ## 0.2.0
 
 ### Novos

@@ -85,14 +85,14 @@ Regras que o kit segue:
   Quando o kit não estiliza a variação à parte, a classe fica declarada como gancho vazio no CSS.
 
 Para customizar, carregue um CSS depois de `styles.css` que sobrescreva os tokens (todos os componentes acompanham) ou as classes do mapa.
-O tema Teal é o exemplo: liga a paleta do kit aos tokens dele e afina componente por componente.
+O tema Escuro é o exemplo: redefine os tokens de cor do kit e corrige as poucas classes que tinham cor clara fixa.
 
 `npm run check:map` falha se:
 - algum componente exportado ficar fora do mapa;
 - uma classe do mapa não existir no CSS, ou o componente aplicar classe fora do mapa;
 - houver estilo ou cor fixa no componente ou no CSS dos componentes;
 - algum componente faltar no demo;
-- algum token de cor usado pelos componentes não tiver valor no tema Teal.
+- algum token de cor usado pelos componentes não tiver valor no tema Escuro.
 
 ## Grade de dados (`DataGrid`)
 
@@ -123,17 +123,22 @@ Ainda não tem: vistas salvas com nome, linha mestre-detalhe, navegação por se
 - **`MoneyInput`**: valor digitado como em caixa registradora (1234 → 12,34). Sem catálogo, mostra R$ fixo. Com `currencies` (ex.: `CURRENCIES`), ganha o seletor de moeda com busca (nome, código ou símbolo), o botão de cotação e, abaixo do campo, quanto o valor dá na moeda padrão. A cotação é informada no `RateDialog` (cotação decimal livre até 10 casas, data e hora, conferência da conta, caixa "Guardar para todos os campos"); a guardada vale para os campos do mesmo `rateGroup`. A conversão é feita em inteiros (BigInt), com 2 casas arredondando para longe do zero. `onChange(valor, detalhe)` traz moeda, cotação, data, convertido e origem (`own` ou `saved`).
 - **`NumberInput`**: setas para cima e para baixo (segurar repete), `min`, `max`, `step`, `decimals` e `suffix` ("un", "kg", "%"). Teclado: setas, PageUp/PageDown (×10), Home e End.
 
-## Tema Teal (`teal.html`)
+## Tema Escuro
 
-Segundo visual para os mesmos componentes: paleta própria em verde-pinho (primária `#0F5C57`) e âmbar (secundária `#F2B84B`), neutros em tons de pedra,
-Nunito e Poppins (fontes locais), bordas de 1px. Liga com `<html class="tk">` e o CSS
-`src/themes/teal/teal.css` (no pacote: `@martins/ui-kit-react/themes/teal.css`, carregado depois de `styles.css`).
+Modo escuro em grafite neutro, no padrão das páginas novas: fundo quase preto (`#0B0B0F`), superfícies em cinza
+(`#16161C` e `#1F1F27`), bordas sutis (`#2E2E38`) e texto claro (`#ECEDF2`). O azul (`#2F80C8`) e o laranja do kit
+continuam como destaque. A forma do kit (fontes, raios, bordas) não muda.
 
-No demo principal, o seletor **Tema** do topo troca entre Arte de Programar e Teal em todas as seções.
+Liga com `<html class="dark">` e o CSS `src/themes/escuro/escuro.css`
+(no pacote: `@martins/ui-kit-react/themes/escuro.css`, carregado depois de `styles.css`).
 
-`npm run dev` → http://localhost:5174/teal.html: página da grade com o painel de propriedades (Seleção, Ativo,
-Ações, Edição inline, Tom por status, Listras, Totais e Densidade sm/md/lg), 30 produtos de despensa de exemplo e
-"Abrir em tela cheia" (`teal.html#/tela-cheia`).
+```ts
+import '@martins/ui-kit-react/styles.css';
+import '@martins/ui-kit-react/themes/escuro.css';
+document.documentElement.classList.toggle('dark', escuro);
+```
+
+No demo, o seletor **Tema** do topo troca entre Arte de Programar e Escuro em todas as seções.
 
 ## Arquivos
 
@@ -141,7 +146,7 @@ Ações, Edição inline, Tom por status, Listras, Totais e Densidade sm/md/lg),
 - `src/styles/` — `kit.css` (tokens de cor, forma e sombra, e classes dos componentes), `type.css` (Space Grotesk e Manrope) e `fonts/` (woff2).
 - `demo/` — página de exemplos; `demo/demo.css` é o layout da página; `demo/mobile/` traz as telas mobile e o sprite de ícones (`kit.js`).
 - `image/` — logo (martim-pescador), variantes e animações SVG.
-- `src/themes/teal/` — tema Teal (CSS e fontes); `demo/teal/` — página do playground no tema Teal.
+- `src/themes/escuro/` — tema Escuro (`escuro.css`).
 - `scripts/copy-styles.mjs` — junta kit.css, type.css, react.css, datagrid.css e extras.css em `dist/styles.css` e copia as fontes.
 - `src/components.map.ts` — mapa dos componentes; `scripts/check-map.mjs` confere e gera `docs/mapa-de-componentes.md`.
 - `tests/` — testes (Vitest, configurados em `vitest.config.ts`).

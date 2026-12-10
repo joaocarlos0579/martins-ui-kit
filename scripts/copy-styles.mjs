@@ -16,6 +16,6 @@ const css = [
   readFileSync(resolve(src, 'extras.css'), 'utf8'),
 ].join('\n');
 writeFileSync(resolve(dist, 'styles.css'), css);
-// Tema Teal: carregar depois de styles.css, com <html class="tk">.
-cpSync(resolve(src, 'themes/teal'), resolve(dist, 'themes/teal'), { recursive: true });
-console.log('dist/styles.css, dist/fonts/ e dist/themes/teal/ gerados.');
+// Tema Escuro: carregar depois de styles.css, com <html class="dark">.
+cpSync(resolve(src, 'themes/escuro'), resolve(dist, 'themes/escuro'), { recursive: true });
+console.log('dist/styles.css, dist/fonts/ e dist/themes/escuro/ gerados.');

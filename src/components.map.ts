@@ -3,7 +3,7 @@
  *
  * Cada componente público está aqui com as classes CSS que aplica, as variações (prop → valor → classe),
  * os estados e as variáveis CSS de dado que passa. É o ponto de partida para customizar um componente:
- * um tema (como o Teal, em `src/themes/teal/teal.css`) sobrescreve essas classes e os tokens de `kit.css`.
+ * um tema (como o Escuro, em `src/themes/escuro/escuro.css`) sobrescreve essas classes e os tokens de `kit.css`.
  *
  * Regras que o kit segue (conferidas por `npm run check:map`):
  * - o componente não tem estilo fixo: aparência só por classe e token; `style` só leva variáveis de dado (`--x`);
@@ -47,7 +47,7 @@ export const COMPONENT_MAP = {
     variants: { filled: { true: 'fill' } }, demo: 'inicio',
   },
   Button: {
-    group: 'Base', file: 'Button.tsx', css: ['styles/kit.css', 'themes/teal/teal.css'], root: 'btn',
+    group: 'Base', file: 'Button.tsx', css: ['styles/kit.css'], root: 'btn',
     parts: ['spin'],
     variants: {
       variant: {
@@ -67,7 +67,7 @@ export const COMPONENT_MAP = {
     parts: ['hint'], states: ['err', 'ok'], demo: 'campos-nativos',
   },
   Input: {
-    group: 'Formulários', file: 'Field.tsx', css: ['styles/kit.css', 'themes/teal/teal.css'], root: 'input',
+    group: 'Formulários', file: 'Field.tsx', css: ['styles/kit.css'], root: 'input',
     parts: ['input-wrap'], states: ['is-error', 'is-ok'], uses: ['FieldShell', 'Icon'], demo: 'formularios',
   },
   Select: {
@@ -79,7 +79,7 @@ export const COMPONENT_MAP = {
     uses: ['FieldShell'], demo: 'formularios',
   },
   Checkbox: {
-    group: 'Formulários', file: 'Choice.tsx', css: ['styles/kit.css', 'themes/teal/teal.css'], root: 'check', demo: 'formularios',
+    group: 'Formulários', file: 'Choice.tsx', css: ['styles/kit.css'], root: 'check', demo: 'formularios',
   },
   Radio: {
     group: 'Formulários', file: 'Choice.tsx', css: ['styles/kit.css'], root: 'radio', demo: 'campos-nativos',
@@ -89,7 +89,7 @@ export const COMPONENT_MAP = {
     variants: { direction: { row: 'is-row', column: 'is-column' } }, uses: ['Radio'], demo: 'formularios',
   },
   Switch: {
-    group: 'Formulários', file: 'Choice.tsx', css: ['styles/kit.css', 'react.css', 'themes/teal/teal.css'], root: 'switch',
+    group: 'Formulários', file: 'Choice.tsx', css: ['styles/kit.css', 'react.css'], root: 'switch',
     parts: ['mk-switch-label'], demo: 'formularios',
   },
   Segmented: {
@@ -103,13 +103,13 @@ export const COMPONENT_MAP = {
 
   /* ---------------- Campos especiais ---------------- */
   DateTimeInput: {
-    group: 'Campos especiais', file: 'DateTimeInput.tsx', css: ['react.css', 'themes/teal/teal.css'], root: 'mk-dt',
+    group: 'Campos especiais', file: 'DateTimeInput.tsx', css: ['react.css'], root: 'mk-dt',
     parts: ['mk-adorn', 'mk-adorn-btn', 'mk-calp-pop'],
     variants: { size: FIELD_SIZE, buttons: { 0: '', 1: 'mk-adorn-1', 2: 'mk-adorn-2' } },
     states: ['is-error', 'is-ok'], uses: ['Calendar', 'Popover', 'FieldShell', 'Icon'], demo: 'data-hora',
   },
   Calendar: {
-    group: 'Campos especiais', file: 'Calendar.tsx', css: ['react.css', 'themes/teal/teal.css'], root: 'mk-calp',
+    group: 'Campos especiais', file: 'Calendar.tsx', css: ['react.css'], root: 'mk-calp',
     parts: [
       'mk-calp-chips', 'mk-calp-chip', 'mk-kbd', 'mk-calp-main', 'mk-calp-status', 'mk-calp-cue', 'mk-calp-arrow',
       'mk-calp-reset', 'mk-calp-count', 'mk-calp-body', 'mk-calp-blocks', 'mk-calp-second', 'mk-calp-foot',
@@ -125,14 +125,14 @@ export const COMPONENT_MAP = {
     uses: ['Button'], demo: 'calendario',
   },
   MoneyInput: {
-    group: 'Campos especiais', file: 'MoneyInput.tsx', css: ['react.css', 'themes/teal/teal.css'], root: 'mk-money',
+    group: 'Campos especiais', file: 'MoneyInput.tsx', css: ['react.css'], root: 'mk-money',
     parts: ['mk-cur-btn', 'mk-prefix', 'mk-rate-btn', 'mk-conv', 'mk-cur-pop', 'mk-cur-search', 'mk-cur-list', 'mk-cur-sym', 'mk-cur-empty'],
     variants: { size: FIELD_SIZE, currencies: { true: 'has-selector' }, rate: { true: 'has-rate' } },
     states: ['is-error', 'is-ok', 'is-pending', 'is-warn', 'is-current'],
     uses: ['RateDialog', 'Popover', 'Tooltip', 'FieldShell', 'Icon'], demo: 'moeda',
   },
   RateDialog: {
-    group: 'Campos especiais', file: 'MoneyInput.tsx', css: ['react.css', 'themes/teal/teal.css'], root: 'mk-rate-modal',
+    group: 'Campos especiais', file: 'MoneyInput.tsx', css: ['react.css'], root: 'mk-rate-modal',
     parts: [
       'mk-rate-title', 'mk-rate-ico', 'mk-rate-x', 'mk-rate', 'mk-rate-fields', 'mk-req', 'mk-rate-help', 'mk-rate-at',
       'mk-rate-diagram', 'mk-rate-lbl', 'mk-rate-arrow',
@@ -141,7 +141,7 @@ export const COMPONENT_MAP = {
     uses: ['Modal', 'DateTimeInput', 'Checkbox', 'Button'], demo: 'moeda',
   },
   NumberInput: {
-    group: 'Campos especiais', file: 'NumberInput.tsx', css: ['react.css', 'themes/teal/teal.css'], root: 'mk-num',
+    group: 'Campos especiais', file: 'NumberInput.tsx', css: ['react.css'], root: 'mk-num',
     parts: ['mk-num-suffix', 'mk-num-btns'],
     variants: { size: FIELD_SIZE, suffix: { true: 'has-suffix' } }, states: ['is-error', 'is-ok'],
     vars: { '--suffix-len': 'quantidade de caracteres do sufixo, para reservar espaço' },
@@ -200,7 +200,7 @@ export const COMPONENT_MAP = {
     uses: ['Icon'], demo: 'alertas',
   },
   Badge: {
-    group: 'Feedback', file: 'Feedback.tsx', css: ['styles/kit.css', 'react.css', 'themes/teal/teal.css'], root: 'badge',
+    group: 'Feedback', file: 'Feedback.tsx', css: ['styles/kit.css', 'react.css'], root: 'badge',
     variants: {
       tone: {
         success: 'b-success', info: 'b-info', warning: 'b-warning', danger: 'b-danger', accent: 'b-accent', yellow: 'b-yellow',
@@ -219,7 +219,7 @@ export const COMPONENT_MAP = {
     vars: { '--w': 'andamento, em %' }, demo: 'alertas',
   },
   Toast: {
-    group: 'Feedback', file: 'Feedback.tsx', css: ['styles/kit.css', 'react.css', 'themes/teal/teal.css'], root: 'toast',
+    group: 'Feedback', file: 'Feedback.tsx', css: ['styles/kit.css', 'react.css'], root: 'toast',
     parts: ['dot'], variants: { tone: { success: 't-success', danger: 't-danger', info: 't-info', warning: 't-warning' } },
     uses: ['Button', 'Icon'], demo: 'alertas',
   },
@@ -269,7 +269,7 @@ export const COMPONENT_MAP = {
     vars: { '--col-w': 'largura da coluna' }, demo: 'tabela',
   },
   DataGrid: {
-    group: 'Dados', file: 'DataGrid/DataGrid.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg',
+    group: 'Dados', file: 'DataGrid/DataGrid.tsx', css: ['datagrid.css'], root: 'dg',
     parts: [
       'dg-legend', 'dg-legend__lbl', 'dg-toolbar', 'dg-toolbar__start', 'dg-toolbar__end', 'dg-search', 'dg-search__term', 'dg-search__scope',
       'dg-chips', 'dg-chip', 'dg-chip--group', 'dg-btn-group', 'dg-export', 'dg-groupbar', 'dg-groupbar__lbl', 'dg-groupbar__hint',
@@ -311,20 +311,20 @@ export const COMPONENT_MAP = {
 
   /* ---------------- Sobreposição ---------------- */
   Modal: {
-    group: 'Sobreposição', file: 'Overlay.tsx', css: ['styles/kit.css', 'react.css', 'themes/teal/teal.css'], root: 'modal',
+    group: 'Sobreposição', file: 'Overlay.tsx', css: ['styles/kit.css', 'react.css'], root: 'modal',
     parts: ['modal-bg', 'mk-overlay', 'ill', 'mk-modal-desc', 'mk-modal-actions'],
     variants: { tone: { danger: 'ill-danger', warning: 'ill-warning', success: 'ill-success', info: 'ill-info' } },
     uses: ['Icon'], demo: 'modal',
   },
   Tooltip: {
-    group: 'Sobreposição', file: 'Overlay.tsx', css: ['styles/kit.css', 'react.css', 'themes/teal/teal.css'], root: 'tip',
+    group: 'Sobreposição', file: 'Overlay.tsx', css: ['styles/kit.css', 'react.css'], root: 'tip',
     states: ['is-hidden'], demo: 'modal',
   },
   ConfirmProvider: {
     group: 'Sobreposição', file: 'Overlay.tsx', css: ['react.css'], root: 'mk-confirm', uses: ['Modal', 'Button'], demo: 'modal',
   },
   Drawer: {
-    group: 'Sobreposição', file: 'Drawer.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-drawer',
+    group: 'Sobreposição', file: 'Drawer.tsx', css: ['extras.css'], root: 'mk-drawer',
     parts: ['mk-drawer-bg', 'mk-drawer-hd', 'mk-drawer-body', 'mk-drawer-ft'],
     variants: { side: { left: 'is-left', right: 'is-right', bottom: 'is-bottom' } },
     vars: { '--drawer-size': 'largura (laterais) ou altura (baixo)' }, uses: ['Button', 'Icon'], demo: 'gaveta',
@@ -334,31 +334,31 @@ export const COMPONENT_MAP = {
     uses: ['Button', 'Menu', 'Popover'], demo: 'gaveta',
   },
   Popover: {
-    group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-pop',
+    group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css'], root: 'dg-pop',
     vars: { '--pop-top': 'posição vertical calculada', '--pop-left': 'posição horizontal calculada' }, demo: 'gaveta',
   },
   Menu: {
-    group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-menu',
+    group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css'], root: 'dg-menu',
     parts: ['dg-menu__item', 'dg-menu__divider'], states: ['is-danger'], uses: ['Popover', 'Icon'], demo: 'gaveta',
   },
   SidePanel: {
-    group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css', 'themes/teal/teal.css'], root: 'dg-panel',
+    group: 'Sobreposição', file: 'Popover.tsx', css: ['datagrid.css'], root: 'dg-panel',
     parts: ['dg-panel-bg', 'dg-panel__hd', 'dg-panel__body', 'dg-panel__ft'],
     vars: { '--panel-w': 'largura do painel' }, uses: ['Button', 'Icon'], demo: 'gaveta',
   },
 
   /* ---------------- Estrutura ---------------- */
   Accordion: {
-    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-acc',
+    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css'], root: 'mk-acc',
     parts: ['mk-acc-item', 'mk-acc-h', 'mk-acc-hd', 'mk-acc-chev', 'mk-acc-panel'], states: ['is-open'], uses: ['Icon'], demo: 'sanfona',
   },
   Divider: {
-    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-divider',
+    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css'], root: 'mk-divider',
     variants: { vertical: { true: 'mk-divider-v' }, label: { true: 'mk-divider-l' } }, demo: 'sanfona',
   },
   Kbd: { group: 'Estrutura', file: 'Layout.tsx', css: ['react.css', 'extras.css'], root: 'mk-kbds', parts: ['mk-kbd'], demo: 'sanfona' },
   List: {
-    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-list',
+    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css'], root: 'mk-list',
     variants: { bordered: { true: 'is-bordered' }, divided: { true: 'is-divided' } }, uses: ['ListItem'], demo: 'listas',
   },
   ListItem: {
@@ -376,7 +376,7 @@ export const COMPONENT_MAP = {
     uses: ['Icon'], demo: 'etapas',
   },
   Stepper: {
-    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-steps',
+    group: 'Estrutura', file: 'Layout.tsx', css: ['extras.css'], root: 'mk-steps',
     parts: ['mk-step', 'mk-step-in', 'mk-step-n', 'mk-step-txt'],
     variants: {
       vertical: { true: 'is-vertical' },
@@ -385,25 +385,25 @@ export const COMPONENT_MAP = {
     uses: ['Icon'], demo: 'etapas',
   },
   Tree: {
-    group: 'Estrutura', file: 'Tree.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-tree',
+    group: 'Estrutura', file: 'Tree.tsx', css: ['extras.css'], root: 'mk-tree',
     parts: ['mk-tree-item', 'mk-tree-row', 'mk-tree-tg', 'mk-tree-ico', 'mk-tree-lbl'], states: ['is-sel', 'is-disabled', 'is-leaf'],
     vars: { '--level': 'nível do nó (recuo), começa em 1' }, uses: ['Icon'], demo: 'arvore',
   },
 
   /* ---------------- Carregamento ---------------- */
   Spinner: {
-    group: 'Carregamento', file: 'Status.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-spinner',
+    group: 'Carregamento', file: 'Status.tsx', css: ['extras.css'], root: 'mk-spinner',
     parts: ['mk-spinner-c', 'mk-spinner-l'],
     variants: { size: { sm: 'is-sm', md: 'is-md', lg: 'is-lg' }, tone: { blue: 'tone-blue', accent: 'tone-accent', white: 'tone-white' } },
     demo: 'carregamento',
   },
   Skeleton: {
-    group: 'Carregamento', file: 'Status.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-skel',
+    group: 'Carregamento', file: 'Status.tsx', css: ['extras.css'], root: 'mk-skel',
     parts: ['mk-skel-lines'], variants: { variant: { text: 'is-text', rect: 'is-rect', circle: 'is-circle' }, width: { custom: 'has-w' }, height: { custom: 'has-h' } },
     vars: { '--skel-w': 'largura', '--skel-h': 'altura' }, demo: 'carregamento',
   },
   Meter: {
-    group: 'Carregamento', file: 'Status.tsx', css: ['extras.css', 'themes/teal/teal.css'], root: 'mk-meter',
+    group: 'Carregamento', file: 'Status.tsx', css: ['extras.css'], root: 'mk-meter',
     parts: ['mk-meter-hd', 'mk-meter-bar'],
     variants: { tone: { neutral: 'tone-neutral', ok: 'tone-ok', warn: 'tone-warn', bad: 'tone-bad' } },
     vars: { '--pct': 'posição do valor na faixa, em %' }, demo: 'carregamento',

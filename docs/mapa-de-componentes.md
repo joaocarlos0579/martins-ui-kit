@@ -3,7 +3,7 @@
 Gerado por `npm run map:doc` a partir de `src/components.map.ts`. Não edite à mão.
 
 Para customizar um componente, sobrescreva as classes abaixo (ou os tokens que elas usam) num CSS carregado depois de `styles.css`,
-como faz o tema Teal (`src/themes/teal/teal.css`, ligado por `<html class="tk">`). Os componentes não têm estilo fixo no código:
+como faz o tema Escuro (`src/themes/escuro/escuro.css`, ligado por `<html class="dark">`). Os componentes não têm estilo fixo no código:
 o `style` só leva as variáveis de dado listadas em cada um.
 
 66 componentes.
@@ -19,14 +19,13 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Button
 
-- Arquivo: `src/components/Button.tsx` · CSS: `src/styles/kit.css` `src/themes/teal/teal.css` · Demo: `#/botoes`
+- Arquivo: `src/components/Button.tsx` · CSS: `src/styles/kit.css` · Demo: `#/botoes`
 - Raiz: `.btn` · Partes: `.spin`
 - Variação `variant`: primary → `.btn-primary`, accent → `.btn-accent`, yellow → `.btn-yellow`, gold → `.btn-gold`, secondary → `.btn-secondary`, outline → `.btn-outline`, ghost → `.btn-ghost`, danger → `.btn-danger`, success → `.btn-success`
 - Variação `size`: sm → `.btn-sm`, md → (padrão), lg → `.btn-lg`
 - Variação `iconOnly`: true → `.btn-icon`
 - Variação `block`: true → `.btn-block`
 - Tokens do kit: `--accent` `--accent-hover` `--blue-100` `--blue-200` `--blue-300` `--blue-700` `--danger-600` `--focus` `--font-display` `--gold` `--gold-hover` `--gold-press` `--ink-muted` `--on-gold` `--orange-500` `--primary` `--r-lg` `--r-md` `--r-sm` `--shb-accent` `--shb-blue` `--shb-danger` `--shb-success` `--shb-yellow` `--success-500` `--surface-2` `--text` `--yellow-500` `--yellow-600`
-- Tokens do tema Teal: `--tk-bg` `--tk-border` `--tk-ease` `--tk-error-strong` `--tk-error-stronger` `--tk-error-subtle` `--tk-fg` `--tk-focus` `--tk-font-body` `--tk-on-primary` `--tk-on-secondary` `--tk-primary` `--tk-primary-strong` `--tk-r-md` `--tk-secondary` `--tk-secondary-strong`
 - Usa: Icon
 
 ## Formulários
@@ -40,11 +39,10 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Input
 
-- Arquivo: `src/components/Field.tsx` · CSS: `src/styles/kit.css` `src/themes/teal/teal.css` · Demo: `#/formularios`
+- Arquivo: `src/components/Field.tsx` · CSS: `src/styles/kit.css` · Demo: `#/formularios`
 - Raiz: `.input` · Partes: `.input-wrap`
 - Estados: `.is-error` `.is-ok`
 - Tokens do kit: `--blue-200` `--blue-300` `--blue-500` `--danger-500` `--r-md` `--success-500` `--text-2`
-- Tokens do tema Teal: `--tk-bg-lowest` `--tk-border` `--tk-border-strong` `--tk-error` `--tk-error-fg` `--tk-error-subtle` `--tk-fg` `--tk-fg-highest` `--tk-primary` `--tk-r-md`
 - Usa: FieldShell, Icon
 
 ### Select
@@ -63,10 +61,9 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Checkbox
 
-- Arquivo: `src/components/Choice.tsx` · CSS: `src/styles/kit.css` `src/themes/teal/teal.css` · Demo: `#/formularios`
+- Arquivo: `src/components/Choice.tsx` · CSS: `src/styles/kit.css` · Demo: `#/formularios`
 - Raiz: `.check`
 - Tokens do kit: `--blue-300` `--primary`
-- Tokens do tema Teal: `--tk-bg-lowest` `--tk-fg-highest` `--tk-focus` `--tk-primary` `--tk-r-sm`
 
 ### Radio
 
@@ -83,10 +80,9 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Switch
 
-- Arquivo: `src/components/Choice.tsx` · CSS: `src/styles/kit.css` `src/react.css` `src/themes/teal/teal.css` · Demo: `#/formularios`
+- Arquivo: `src/components/Choice.tsx` · CSS: `src/styles/kit.css` `src/react.css` · Demo: `#/formularios`
 - Raiz: `.switch` · Partes: `.mk-switch-label`
 - Tokens do kit: `--accent` `--blue-200` `--blue-300` `--r-pill` `--sh1`
-- Tokens do tema Teal: `--tk-bg-highest` `--tk-focus` `--tk-primary`
 
 ### Segmented
 
@@ -106,59 +102,54 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### DateTimeInput
 
-- Arquivo: `src/components/DateTimeInput.tsx` · CSS: `src/react.css` `src/themes/teal/teal.css` · Demo: `#/data-hora`
+- Arquivo: `src/components/DateTimeInput.tsx` · CSS: `src/react.css` · Demo: `#/data-hora`
 - Raiz: `.mk-dt` · Partes: `.mk-adorn` `.mk-adorn-btn` `.mk-calp-pop`
 - Variação `size`: sm → `.mk-sz-sm`, md → `.mk-sz-md`, lg → `.mk-sz-lg`
 - Variação `buttons`: 0 → (padrão), 1 → `.mk-adorn-1`, 2 → `.mk-adorn-2`
 - Estados: `.is-error` `.is-ok`
 - Tokens do kit: `--blue-100` `--blue-300` `--blue-50` `--blue-700` `--r-sm` `--r-xl` `--text-2`
-- Tokens do tema Teal: `--tk-bg` `--tk-bg-high` `--tk-bg-lowest` `--tk-error` `--tk-error-fg` `--tk-error-subtle` `--tk-fg` `--tk-fg-highest` `--tk-focus` `--tk-r-sm`
 - Usa: Calendar, Popover, FieldShell, Icon
 
 ### Calendar
 
-- Arquivo: `src/components/Calendar.tsx` · CSS: `src/react.css` `src/themes/teal/teal.css` · Demo: `#/calendario`
+- Arquivo: `src/components/Calendar.tsx` · CSS: `src/react.css` · Demo: `#/calendario`
 - Raiz: `.mk-calp` · Partes: `.mk-calp-chips` `.mk-calp-chip` `.mk-kbd` `.mk-calp-main` `.mk-calp-status` `.mk-calp-cue` `.mk-calp-arrow` `.mk-calp-reset` `.mk-calp-count` `.mk-calp-body` `.mk-calp-blocks` `.mk-calp-second` `.mk-calp-foot` `.mk-cal-block` `.mk-cal-head` `.mk-cal-nav` `.mk-cal-title` `.mk-cal-grid` `.mk-cal-day` `.mk-cal-cells` `.mk-cal-cell` `.mk-time` `.mk-time-sep` `.mk-ampm` `.mk-spin` `.mk-spin-label` `.mk-spin-btn` `.mk-spin-input`
 - Variação `mode`: date → `.mk-calp--date`, month → `.mk-calp--month`, range → `.mk-calp--range`, time → `.mk-calp--time`, datetime → `.mk-calp--datetime`
 - Variação `months`: 1 → (padrão), 2 → `.is-two`
 - Variação `seconds`: true → `.has-seconds`
 - Estados: `.is-on` `.is-out` `.is-today` `.is-sel` `.in-range` `.range-start` `.range-end`
 - Tokens do kit: `--blue-100` `--blue-200` `--blue-300` `--blue-50` `--blue-500` `--blue-700` `--focus-glow` `--on-strong` `--paper` `--r-md` `--r-pill` `--r-sm` `--text` `--text-2` `--text-3`
-- Tokens do tema Teal: `--tk-bg` `--tk-bg-highest` `--tk-bg-low` `--tk-bg-lowest` `--tk-border` `--tk-border-soft` `--tk-border-strong` `--tk-fg` `--tk-fg-highest` `--tk-focus` `--tk-on-primary` `--tk-primary` `--tk-primary-strong` `--tk-r-full` `--tk-r-md` `--tk-r-sm`
 - Usa: Button
 
 ### MoneyInput
 
-- Arquivo: `src/components/MoneyInput.tsx` · CSS: `src/react.css` `src/themes/teal/teal.css` · Demo: `#/moeda`
+- Arquivo: `src/components/MoneyInput.tsx` · CSS: `src/react.css` · Demo: `#/moeda`
 - Raiz: `.mk-money` · Partes: `.mk-cur-btn` `.mk-prefix` `.mk-rate-btn` `.mk-conv` `.mk-cur-pop` `.mk-cur-search` `.mk-cur-list` `.mk-cur-sym` `.mk-cur-empty`
 - Variação `size`: sm → `.mk-sz-sm`, md → `.mk-sz-md`, lg → `.mk-sz-lg`
 - Variação `currencies`: true → `.has-selector`
 - Variação `rate`: true → `.has-rate`
 - Estados: `.is-error` `.is-ok` `.is-pending` `.is-warn` `.is-current`
 - Tokens do kit: `--blue-100` `--blue-200` `--blue-300` `--blue-50` `--blue-700` `--on-strong` `--on-strong-muted` `--r-sm` `--r-xl` `--text` `--text-2` `--warning-800`
-- Tokens do tema Teal: `--tk-bg` `--tk-bg-high` `--tk-bg-low` `--tk-bg-lowest` `--tk-border` `--tk-error` `--tk-error-fg` `--tk-error-subtle` `--tk-fg` `--tk-fg-highest` `--tk-focus` `--tk-on-primary` `--tk-primary` `--tk-r-md` `--tk-r-sm` `--tk-warning-fg`
 - Usa: RateDialog, Popover, Tooltip, FieldShell, Icon
 
 ### RateDialog
 
-- Arquivo: `src/components/MoneyInput.tsx` · CSS: `src/react.css` `src/themes/teal/teal.css` · Demo: `#/moeda`
+- Arquivo: `src/components/MoneyInput.tsx` · CSS: `src/react.css` · Demo: `#/moeda`
 - Raiz: `.mk-rate-modal` · Partes: `.mk-rate-title` `.mk-rate-ico` `.mk-rate-x` `.mk-rate` `.mk-rate-fields` `.mk-req` `.mk-rate-help` `.mk-rate-at` `.mk-rate-diagram` `.mk-rate-lbl` `.mk-rate-arrow`
 - Variação `rateDate`: false → `.is-one`
 - Estados: `.is-error` `.is-muted`
 - Tokens do kit: `--blue-100` `--blue-200` `--blue-300` `--blue-50` `--blue-700` `--danger-500` `--r-lg` `--r-md` `--r-sm` `--text` `--text-2` `--text-3`
-- Tokens do tema Teal: `--tk-bg` `--tk-bg-low` `--tk-bg-lowest` `--tk-border-soft` `--tk-error` `--tk-error-fg` `--tk-error-subtle` `--tk-fg` `--tk-fg-highest` `--tk-focus` `--tk-primary` `--tk-r-lg` `--tk-r-md` `--tk-r-sm`
 - Usa: Modal, DateTimeInput, Checkbox, Button
 
 ### NumberInput
 
-- Arquivo: `src/components/NumberInput.tsx` · CSS: `src/react.css` `src/themes/teal/teal.css` · Demo: `#/numero`
+- Arquivo: `src/components/NumberInput.tsx` · CSS: `src/react.css` · Demo: `#/numero`
 - Raiz: `.mk-num` · Partes: `.mk-num-suffix` `.mk-num-btns`
 - Variação `size`: sm → `.mk-sz-sm`, md → `.mk-sz-md`, lg → `.mk-sz-lg`
 - Variação `suffix`: true → `.has-suffix`
 - Estados: `.is-error` `.is-ok`
 - Variável `--suffix-len`: quantidade de caracteres do sufixo, para reservar espaço
 - Tokens do kit: `--blue-100` `--blue-200` `--blue-300` `--blue-50` `--blue-700` `--text-2`
-- Tokens do tema Teal: `--tk-bg-high` `--tk-bg-low` `--tk-bg-lowest` `--tk-error` `--tk-error-fg` `--tk-error-subtle` `--tk-fg` `--tk-fg-highest` `--tk-focus` `--tk-r-sm`
 - Usa: FieldShell, Icon
 
 ## Campos nativos
@@ -246,12 +237,11 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Badge
 
-- Arquivo: `src/components/Feedback.tsx` · CSS: `src/styles/kit.css` `src/react.css` `src/themes/teal/teal.css` · Demo: `#/alertas`
+- Arquivo: `src/components/Feedback.tsx` · CSS: `src/styles/kit.css` `src/react.css` · Demo: `#/alertas`
 - Raiz: `.badge`
 - Variação `tone`: success → `.b-success`, info → `.b-info`, warning → `.b-warning`, danger → `.b-danger`, accent → `.b-accent`, yellow → `.b-yellow`, neutral → `.b-neutral`, gold → `.badge-gold`
 - Variação `noDot`: true → `.nodot`
 - Tokens do kit: `--blue-100` `--blue-900` `--danger-100` `--danger-800` `--gold` `--gold-soft` `--info-100` `--info-800` `--orange-100` `--r-pill` `--success-100` `--success-800` `--warning-100` `--warning-800` `--yellow-100` `--yellow-700`
-- Tokens do tema Teal: `--tk-bg` `--tk-border` `--tk-error-border` `--tk-error-fg` `--tk-error-subtle` `--tk-fg-high` `--tk-info-border` `--tk-info-fg` `--tk-info-subtle` `--tk-r-full` `--tk-success-border` `--tk-success-fg` `--tk-success-subtle` `--tk-warning-border` `--tk-warning-fg` `--tk-warning-subtle`
 - Usa: Icon
 
 ### Chip
@@ -272,11 +262,10 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Toast
 
-- Arquivo: `src/components/Feedback.tsx` · CSS: `src/styles/kit.css` `src/react.css` `src/themes/teal/teal.css` · Demo: `#/alertas`
+- Arquivo: `src/components/Feedback.tsx` · CSS: `src/styles/kit.css` `src/react.css` · Demo: `#/alertas`
 - Raiz: `.toast` · Partes: `.dot`
 - Variação `tone`: success → `.t-success`, danger → `.t-danger`, info → `.t-info`, warning → `.t-warning`
 - Tokens do kit: `--blue-300` `--blue-900` `--danger-500` `--orange-500` `--r-md` `--sh3` `--success-500` `--text` `--warning-500`
-- Tokens do tema Teal: `--tk-fg` `--tk-r-md` `--tk-secondary` `--tk-shadow-md`
 - Usa: Button, Icon
 
 ### ToastProvider
@@ -360,7 +349,7 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### DataGrid
 
-- Arquivo: `src/components/DataGrid/DataGrid.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/grade`
+- Arquivo: `src/components/DataGrid/DataGrid.tsx` · CSS: `src/datagrid.css` · Demo: `#/grade`
 - Raiz: `.dg` · Partes: `.dg-legend` `.dg-legend__lbl` `.dg-toolbar` `.dg-toolbar__start` `.dg-toolbar__end` `.dg-search` `.dg-search__term` `.dg-search__scope` `.dg-chips` `.dg-chip` `.dg-chip--group` `.dg-btn-group` `.dg-export` `.dg-groupbar` `.dg-groupbar__lbl` `.dg-groupbar__hint` `.dg-wrap` `.dg-table` `.dg-th` `.dg-th__in` `.dg-sort` `.dg-sort__ico` `.dg-filter-btn` `.dg-row` `.dg-row--skeleton` `.dg-td` `.dg-td__pen` `.dg-skel` `.dg-cmd` `.dg-cmd--select` `.dg-cmd--toggle` `.dg-cmd--actions` `.dg-check` `.dg-switch` `.dg-actions` `.dg-icon-btn` `.dg-group` `.dg-group__cell` `.dg-group__toggle` `.dg-group__label` `.dg-group__key` `.dg-group__count` `.dg-group__agg` `.dg-total-lbl` `.dg-state-row` `.dg-state` `.dg-state__ico` `.dg-cards` `.dg-card` `.dg-card__hd` `.dg-card__body` `.dg-card__dl` `.dg-card__ft` `.dg-card__toggle` `.dg-pager` `.dg-sizes` `.dg-sizes__lbl` `.dg-sizes__btn` `.dg-sizes-select` `.dg-pager__nav` `.dg-pager__sum` `.dg-page` `.dg-page--gap` `.dg-bulk` `.dg-bulk__info` `.dg-bulk__all` `.dg-bulk__actions` `.dg-bulk__div` `.dg-bulk__close` `.dg-batch` `.dg-batch__info` `.dg-batch__err` `.dg-batch__actions` `.dg-detail` `.dg-editor` `.dg-editor__row` `.dg-editor__field` `.dg-editor__ok` `.dg-editor__spin` `.dg-editor__err` `.dg-inline__field` `.dg-filter` `.dg-filter__hd` `.dg-filter__ft` `.dg-filter__search` `.dg-filter__list` `.dg-filter__opt` `.dg-filter__opt--all` `.dg-filter__val` `.dg-filter__count` `.dg-filter__none` `.dg-filter__form` `.dg-filter__lbl` `.dg-cc__sec` `.dg-cc__title` `.dg-cc__hint` `.dg-cc__empty` `.dg-cc__zone` `.dg-cc__item` `.dg-cc__grip` `.dg-cc__lvl` `.dg-cc__name` `.dg-cc__btns` `.mk-spacer`
 - Variação `density`: sm → `.dg--sm`, md → `.dg--md`, lg → `.dg--lg`
 - Variação `tone`: success → `.dg-row--success`, warning → `.dg-row--warning`, danger → `.dg-row--danger`, info → `.dg-row--info`, neutral → `.dg-row--neutral`
@@ -377,27 +366,24 @@ o `style` só leva as variáveis de dado listadas em cada um.
 - Variável `--depth`: nível do agrupamento (recuo)
 - Variável `--skel-w`: largura da barra de espera
 - Tokens do kit: `--accent` `--accent-text` `--blue-100` `--blue-200` `--blue-300` `--blue-50` `--blue-500` `--blue-700` `--blue-900` `--card-bd` `--danger-100` `--danger-500` `--danger-600` `--danger-800` `--dg-font` `--dg-pad-x` `--dg-pad-y` `--info-100` `--info-500` `--on-strong` `--on-strong-hover` `--on-strong-line` `--orange-100` `--orange-500` `--paper` `--r-lg` `--r-md` `--r-pill` `--r-sm` `--r-xl` `--row-stripe` `--sh1` `--sh2` `--sh3` `--success-100` `--success-500` `--success-800` `--text` `--text-2` `--warning-100` `--warning-500`
-- Tokens do tema Teal: `--tk-bg` `--tk-bg-high` `--tk-bg-highest` `--tk-bg-low` `--tk-bg-lowest` `--tk-border` `--tk-border-soft` `--tk-border-strong` `--tk-error` `--tk-error-fg` `--tk-error-subtle` `--tk-fg` `--tk-fg-high` `--tk-fg-highest` `--tk-focus` `--tk-info-subtle` `--tk-on-primary` `--tk-primary` `--tk-primary-strong` `--tk-r-full` `--tk-r-lg` `--tk-r-md` `--tk-r-sm` `--tk-screen-fg` `--tk-shadow-sm` `--tk-shadow-xl` `--tk-success-fg` `--tk-success-subtle` `--tk-warning-subtle`
 - Usa: Popover, Menu, SidePanel, Modal, Button, Badge, Icon
 
 ## Sobreposição
 
 ### Modal
 
-- Arquivo: `src/components/Overlay.tsx` · CSS: `src/styles/kit.css` `src/react.css` `src/themes/teal/teal.css` · Demo: `#/modal`
+- Arquivo: `src/components/Overlay.tsx` · CSS: `src/styles/kit.css` `src/react.css` · Demo: `#/modal`
 - Raiz: `.modal` · Partes: `.modal-bg` `.mk-overlay` `.ill` `.mk-modal-desc` `.mk-modal-actions`
 - Variação `tone`: danger → `.ill-danger`, warning → `.ill-warning`, success → `.ill-success`, info → `.ill-info`
 - Tokens do kit: `--card-bd` `--danger-100` `--danger-800` `--info-100` `--info-800` `--r-lg` `--r-xl` `--sh3` `--success-100` `--success-800` `--warning-100` `--warning-800`
-- Tokens do tema Teal: `--tk-bg-low` `--tk-border-soft` `--tk-fg` `--tk-fg-high` `--tk-font-body` `--tk-overlay` `--tk-r-xl` `--tk-shadow-lg`
 - Usa: Icon
 
 ### Tooltip
 
-- Arquivo: `src/components/Overlay.tsx` · CSS: `src/styles/kit.css` `src/react.css` `src/themes/teal/teal.css` · Demo: `#/modal`
+- Arquivo: `src/components/Overlay.tsx` · CSS: `src/styles/kit.css` `src/react.css` · Demo: `#/modal`
 - Raiz: `.tip`
 - Estados: `.is-hidden`
 - Tokens do kit: `--blue-900` `--r-sm`
-- Tokens do tema Teal: `--tk-bg-lowest` `--tk-fg` `--tk-r-sm`
 
 ### ConfirmProvider
 
@@ -407,12 +393,11 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Drawer
 
-- Arquivo: `src/components/Drawer.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
+- Arquivo: `src/components/Drawer.tsx` · CSS: `src/extras.css` · Demo: `#/gaveta`
 - Raiz: `.mk-drawer` · Partes: `.mk-drawer-bg` `.mk-drawer-hd` `.mk-drawer-body` `.mk-drawer-ft`
 - Variação `side`: left → `.is-left`, right → `.is-right`, bottom → `.is-bottom`
 - Variável `--drawer-size`: largura (laterais) ou altura (baixo)
 - Tokens do kit: `--blue-100` `--overlay` `--paper` `--r-xl` `--sh3`
-- Tokens do tema Teal: `--tk-bg-lowest` `--tk-border-soft` `--tk-r-xl` `--tk-shadow-xl`
 - Usa: Button, Icon
 
 ### Dropdown
@@ -424,50 +409,45 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Popover
 
-- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
+- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` · Demo: `#/gaveta`
 - Raiz: `.dg-pop`
 - Variável `--pop-top`: posição vertical calculada
 - Variável `--pop-left`: posição horizontal calculada
 - Tokens do kit: `--card-bd` `--paper` `--r-md` `--sh3`
-- Tokens do tema Teal: `--tk-border-soft` `--tk-r-md` `--tk-shadow-md`
 
 ### Menu
 
-- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
+- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` · Demo: `#/gaveta`
 - Raiz: `.dg-menu` · Partes: `.dg-menu__item` `.dg-menu__divider`
 - Estados: `.is-danger`
 - Tokens do kit: `--blue-100` `--danger-100` `--danger-600` `--r-sm` `--text`
-- Tokens do tema Teal: `--tk-bg` `--tk-border-soft` `--tk-error-fg` `--tk-error-subtle` `--tk-fg` `--tk-r-sm`
 - Usa: Popover, Icon
 
 ### SidePanel
 
-- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` `src/themes/teal/teal.css` · Demo: `#/gaveta`
+- Arquivo: `src/components/Popover.tsx` · CSS: `src/datagrid.css` · Demo: `#/gaveta`
 - Raiz: `.dg-panel` · Partes: `.dg-panel-bg` `.dg-panel__hd` `.dg-panel__body` `.dg-panel__ft`
 - Variável `--panel-w`: largura do painel
 - Tokens do kit: `--blue-100` `--overlay` `--paper` `--r-xl` `--sh3`
-- Tokens do tema Teal: `--tk-bg-low` `--tk-bg-lowest` `--tk-border-soft` `--tk-font-body` `--tk-overlay` `--tk-shadow-lg`
 - Usa: Button, Icon
 
 ## Estrutura
 
 ### Accordion
 
-- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/sanfona`
+- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` · Demo: `#/sanfona`
 - Raiz: `.mk-acc` · Partes: `.mk-acc-item` `.mk-acc-h` `.mk-acc-hd` `.mk-acc-chev` `.mk-acc-panel`
 - Estados: `.is-open`
 - Tokens do kit: `--blue-100` `--blue-300` `--blue-50` `--blue-500` `--blue-700` `--card-bd` `--focus-glow` `--paper` `--r-lg` `--sh1` `--text` `--text-2`
-- Tokens do tema Teal: `--tk-border` `--tk-border-soft` `--tk-focus` `--tk-shadow-sm`
 - Usa: Icon
 
 ### Divider
 
-- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/sanfona`
+- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` · Demo: `#/sanfona`
 - Raiz: `.mk-divider`
 - Variação `vertical`: true → `.mk-divider-v`
 - Variação `label`: true → `.mk-divider-l`
 - Tokens do kit: `--blue-200` `--text-2`
-- Tokens do tema Teal: `--tk-border`
 
 ### Kbd
 
@@ -477,12 +457,11 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### List
 
-- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/listas`
+- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` · Demo: `#/listas`
 - Raiz: `.mk-list`
 - Variação `bordered`: true → `.is-bordered`
 - Variação `divided`: true → `.is-divided`
 - Tokens do kit: `--blue-100` `--card-bd` `--paper` `--r-lg` `--sh1`
-- Tokens do tema Teal: `--tk-border` `--tk-border-soft` `--tk-shadow-sm`
 - Usa: ListItem
 
 ### ListItem
@@ -511,38 +490,35 @@ o `style` só leva as variáveis de dado listadas em cada um.
 
 ### Stepper
 
-- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/etapas`
+- Arquivo: `src/components/Layout.tsx` · CSS: `src/extras.css` · Demo: `#/etapas`
 - Raiz: `.mk-steps` · Partes: `.mk-step` `.mk-step-in` `.mk-step-n` `.mk-step-txt`
 - Variação `vertical`: true → `.is-vertical`
 - Variação `state`: done → `.is-done`, current → `.is-current`, todo → `.is-todo`, error → `.is-error`
 - Tokens do kit: `--accent` `--blue-200` `--blue-300` `--blue-700` `--danger-100` `--danger-50` `--danger-500` `--danger-800` `--on-strong` `--orange-100` `--paper` `--r-sm` `--text` `--text-2`
-- Tokens do tema Teal: `--tk-bg-lowest` `--tk-border` `--tk-error` `--tk-error-fg` `--tk-error-subtle` `--tk-focus` `--tk-on-primary` `--tk-primary`
 - Usa: Icon
 
 ### Tree
 
-- Arquivo: `src/components/Tree.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/arvore`
+- Arquivo: `src/components/Tree.tsx` · CSS: `src/extras.css` · Demo: `#/arvore`
 - Raiz: `.mk-tree` · Partes: `.mk-tree-item` `.mk-tree-row` `.mk-tree-tg` `.mk-tree-ico` `.mk-tree-lbl`
 - Estados: `.is-sel` `.is-disabled` `.is-leaf`
 - Variável `--level`: nível do nó (recuo), começa em 1
 - Tokens do kit: `--accent` `--blue-100` `--blue-300` `--blue-50` `--blue-700` `--r-sm` `--text-2`
-- Tokens do tema Teal: `--tk-bg` `--tk-focus` `--tk-on-primary` `--tk-primary`
 - Usa: Icon
 
 ## Carregamento
 
 ### Spinner
 
-- Arquivo: `src/components/Status.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/carregamento`
+- Arquivo: `src/components/Status.tsx` · CSS: `src/extras.css` · Demo: `#/carregamento`
 - Raiz: `.mk-spinner` · Partes: `.mk-spinner-c` `.mk-spinner-l`
 - Variação `size`: sm → `.is-sm`, md → `.is-md`, lg → `.is-lg`
 - Variação `tone`: blue → `.tone-blue`, accent → `.tone-accent`, white → `.tone-white`
 - Tokens do kit: `--accent` `--blue-100` `--blue-700` `--on-strong` `--on-strong-track` `--orange-100` `--text-2`
-- Tokens do tema Teal: `--tk-bg-high` `--tk-primary`
 
 ### Skeleton
 
-- Arquivo: `src/components/Status.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/carregamento`
+- Arquivo: `src/components/Status.tsx` · CSS: `src/extras.css` · Demo: `#/carregamento`
 - Raiz: `.mk-skel` · Partes: `.mk-skel-lines`
 - Variação `variant`: text → `.is-text`, rect → `.is-rect`, circle → `.is-circle`
 - Variação `width`: custom → `.has-w`
@@ -550,16 +526,14 @@ o `style` só leva as variáveis de dado listadas em cada um.
 - Variável `--skel-w`: largura
 - Variável `--skel-h`: altura
 - Tokens do kit: `--blue-100` `--blue-50` `--r-md` `--r-pill` `--r-sm`
-- Tokens do tema Teal: `--tk-bg` `--tk-bg-low`
 
 ### Meter
 
-- Arquivo: `src/components/Status.tsx` · CSS: `src/extras.css` `src/themes/teal/teal.css` · Demo: `#/carregamento`
+- Arquivo: `src/components/Status.tsx` · CSS: `src/extras.css` · Demo: `#/carregamento`
 - Raiz: `.mk-meter` · Partes: `.mk-meter-hd` `.mk-meter-bar`
 - Variação `tone`: neutral → `.tone-neutral`, ok → `.tone-ok`, warn → `.tone-warn`, bad → `.tone-bad`
 - Variável `--pct`: posição do valor na faixa, em %
 - Tokens do kit: `--blue-100` `--blue-500` `--danger-500` `--danger-800` `--r-pill` `--success-500` `--text-2` `--warning-500`
-- Tokens do tema Teal: `--tk-bg-high` `--tk-primary`
 
 ## Layout
 

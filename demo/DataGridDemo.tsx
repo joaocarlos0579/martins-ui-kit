@@ -124,10 +124,6 @@ export function DataGridDemo() {
 
   return (
     <>
-      <p className="t-small dgd-alt">
-        A mesma grade no tema Teal, com painel de propriedades e uma despensa de exemplo:{' '}
-        <a href="./teal.html">abrir a página Teal</a>.
-      </p>
       <div className="demo dgd-controls">
         <div className="dgd-group">
           <span className="t-cap">Colunas de comando</span>

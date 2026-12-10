@@ -3,7 +3,7 @@
  *
  * Cada componente público está aqui com as classes CSS que aplica, as variações (prop → valor → classe),
  * os estados e as variáveis CSS de dado que passa. É o ponto de partida para customizar um componente:
- * um tema (como o Teal, em `src/themes/teal/teal.css`) sobrescreve essas classes e os tokens de `kit.css`.
+ * um tema (como o Escuro, em `src/themes/escuro/escuro.css`) sobrescreve essas classes e os tokens de `kit.css`.
  *
  * Regras que o kit segue (conferidas por `npm run check:map`):
  * - o componente não tem estilo fixo: aparência só por classe e token; `style` só leva variáveis de dado (`--x`);

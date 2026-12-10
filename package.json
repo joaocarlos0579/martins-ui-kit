@@ -12,7 +12,7 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
-    "./themes/teal.css": "./dist/themes/teal/teal.css"
+    "./themes/escuro.css": "./dist/themes/escuro/escuro.css"
   },
   "files": [
     "dist"

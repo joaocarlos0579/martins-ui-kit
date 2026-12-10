@@ -80,3 +80,11 @@
 .sh .stars svg{filter:drop-shadow(0 4px 0 rgba(160,110,0,.35))}
 .rew{display:flex;gap:10px;margin:12px 0 16px}.rew div{flex:1;background:var(--blue-50);border-radius:var(--r-md);padding:10px 6px}.rew b{display:block;font-size:19px;font-weight:600}.rew span{font-size:11px;font-weight:600;color:var(--text-2)}
 .fl .rew div{background:var(--blue-100)}
+
+/* ---------- tema Escuro: moldura do celular escura e superfícies das telas ---------- */
+html.dark :is(.phone,.notch){background:#000}
+html.dark .phone{box-shadow:0 0 0 1px var(--border),var(--sh3)}
+html.dark :is(.nav-b,.lrow,.sheet,.pill,.gbtn.lgt,.gpill,.gcard){background:var(--paper)}
+html.dark .gbtn.lgt{color:var(--text)}
+html.dark .lvl{background:var(--blue-100)}
+html.dark .maptop .btn-icon{background:var(--paper)!important}

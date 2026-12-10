@@ -6,7 +6,7 @@
 //  4. o componente tem estilo fixo: `style` com propriedade que não é variável CSS (`--x`), ou cor no código;
 //  5. o CSS dos componentes tem cor fixa em vez de token;
 //  6. o componente não aparece no demo, ou a seção indicada não existe;
-//  7. um token de cor usado pelos componentes não é redefinido pelo tema Teal.
+//  7. um token de cor usado pelos componentes não é redefinido pelo tema Escuro.
 // Com --doc, também escreve docs/mapa-de-componentes.md.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -136,18 +136,18 @@ for (const [n, e] of Object.entries(MAP)) {
   if (!sectionIds.has(e.demo)) fail('demo', `${n}: a seção #/${e.demo} não existe em demo/sections.tsx`);
 }
 
-// ---------- 7. tema Teal cobre os tokens de cor ----------
+// ---------- 7. tema Escuro cobre os tokens de cor ----------
 const kit = stripCss(read('src/styles/kit.css'));
 const rootBlock = kit.match(/:root\{([\s\S]*?)\}/)[1];
 const colorTokens = [...rootBlock.matchAll(/(--[\w-]+):([^;]+);/g)]
   .filter(([, , v]) => /#|rgba?\(|var\(--(blue|orange|yellow|white)/.test(v))
   .map(([, k]) => k);
 const usedByComponents = new Set(COMPONENT_CSS.flatMap((f) => [...read(f).matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])));
-const teal = stripCss(read('src/themes/teal/teal.css'));
-const tealDefined = new Set([...teal.matchAll(/html\.tk\{([\s\S]*?)\}/g)].flatMap((b) => [...b[1].matchAll(/(--[\w-]+):/g)].map((m) => m[1])));
+const escuro = stripCss(read('src/themes/escuro/escuro.css'));
+const escuroDefined = new Set([...escuro.matchAll(/html\.dark\{([\s\S]*?)\}/g)].flatMap((b) => [...b[1].matchAll(/(--[\w-]+):/g)].map((m) => m[1])));
 for (const t of colorTokens) {
-  if (usedByComponents.has(t) && !tealDefined.has(t) && t !== '--white') {
-    fail('teal', `o token ${t} é usado pelos componentes e o tema Teal não o redefine (html.tk{...})`);
+  if (usedByComponents.has(t) && !escuroDefined.has(t) && t !== '--white') {
+    fail('escuro', `o token ${t} é usado pelos componentes e o tema Escuro não o redefine (html.dark{...})`);
   }
 }
 
@@ -158,12 +158,12 @@ if (errors.length) {
   console.error(`\n${errors.length} problema(s). ${total} componentes no mapa.`);
   process.exitCode = 1;
 } else {
-  console.log(`Mapa OK: ${total} de ${exported.size} componentes mapeados (100%), classes no CSS do kit, sem estilo fixo, todos no demo e no tema Teal.`);
+  console.log(`Mapa OK: ${total} de ${exported.size} componentes mapeados (100%), classes no CSS do kit, sem estilo fixo, todos no demo e no tema Escuro.`);
 }
 
 // ---------- documento ----------
 if (process.argv.includes('--doc')) {
-  const allCss = Object.fromEntries(KIT_CSS.concat('src/themes/teal/teal.css').map((f) => [f, stripCss(read(f))]));
+  const allCss = Object.fromEntries(KIT_CSS.map((f) => [f, stripCss(read(f))]));
   const tokensOf = (e) => {
     const cls = classesOf(e);
     const out = new Set();
@@ -182,7 +182,7 @@ if (process.argv.includes('--doc')) {
   let md = '# Mapa de componentes\n\n';
   md += 'Gerado por `npm run map:doc` a partir de `src/components.map.ts`. Não edite à mão.\n\n';
   md += 'Para customizar um componente, sobrescreva as classes abaixo (ou os tokens que elas usam) num CSS carregado depois de `styles.css`,\n';
-  md += 'como faz o tema Teal (`src/themes/teal/teal.css`, ligado por `<html class="tk">`). Os componentes não têm estilo fixo no código:\n';
+  md += 'como faz o tema Escuro (`src/themes/escuro/escuro.css`, ligado por `<html class="dark">`). Os componentes não têm estilo fixo no código:\n';
   md += 'o `style` só leva as variáveis de dado listadas em cada um.\n\n';
   md += `${total} componentes.\n`;
   for (const [g, items] of Object.entries(groups)) {
@@ -199,10 +199,7 @@ if (process.argv.includes('--doc')) {
       if (e.states?.length) md += `- Estados: ${code(e.states.map((c) => `.${c}`))}\n`;
       for (const [v, d] of Object.entries(e.vars ?? {})) md += `- Variável \`${v}\`: ${d}\n`;
       const tk = tokensOf(e);
-      const kitTk = tk.filter((t) => !t.startsWith('--tk-'));
-      const tealTk = tk.filter((t) => t.startsWith('--tk-'));
-      if (kitTk.length) md += `- Tokens do kit: ${code(kitTk)}\n`;
-      if (tealTk.length) md += `- Tokens do tema Teal: ${code(tealTk)}\n`;
+      if (tk.length) md += `- Tokens do kit: ${code(tk)}\n`;
       if (e.uses?.length) md += `- Usa: ${e.uses.join(', ')}\n`;
     }
   }

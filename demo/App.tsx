@@ -13,15 +13,15 @@ export function App() {
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [shadow, setShadow] = useState<'on' | 'off'>('on');
-  const [theme, setTheme] = useState<'martins' | 'teal'>(() => (localStorage.getItem('mk-demo-theme') === 'teal' ? 'teal' : 'martins'));
+  const [theme, setTheme] = useState<'martins' | 'escuro'>(() => (localStorage.getItem('mk-demo-theme') === 'escuro' ? 'escuro' : 'martins'));
   const search = useRef<HTMLInputElement>(null);
 
   // Sombra global, como o seletor do kit.
   useEffect(() => { document.documentElement.setAttribute('data-shadow', shadow); }, [shadow]);
 
-  // Tema: Teal liga a classe tk no <html> e reveste todos os componentes.
+  // Tema: Escuro liga a classe dark no <html> e troca as cores de todos os componentes.
   useEffect(() => {
-    document.documentElement.classList.toggle('tk', theme === 'teal');
+    document.documentElement.classList.toggle('dark', theme === 'escuro');
     localStorage.setItem('mk-demo-theme', theme);
   }, [theme]);
 
@@ -107,7 +107,7 @@ export function App() {
               label="Tema"
               value={theme}
               onChange={setTheme}
-              options={[{ value: 'martins', label: 'Arte de Programar' }, { value: 'teal', label: 'Teal' }]}
+              options={[{ value: 'martins', label: 'Arte de Programar' }, { value: 'escuro', label: 'Escuro' }]}
             />
             <span className="t-small" style={{ fontWeight: 600 }}>Sombras</span>
             <Segmented
